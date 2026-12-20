@@ -1,0 +1,47 @@
+/* Système de langues (EN / FR / AR) — les textes sont dans data/translations.json */
+import { DEFAULT_LANG } from './config.js';
+
+let translations = {};
+let currentLang = DEFAULT_LANG;
+
+export const getLang = () => currentLang;
+export const langKey = (lang) => lang.charAt(0).toUpperCase() + lang.slice(1);
+export const t = (key) => (translations[currentLang] || {})[key];
+
+export async function loadTranslations(){
+  const res = await fetch('data/translations.json', { cache: 'no-cache' });
+  translations = await res.json();
+}
+
+export function applyTranslations(){
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const val = translations[currentLang][el.getAttribute('data-i18n')];
+    if(val !== undefined) el.innerHTML = val;
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+  });
+
+  // Police arabe pour les titres quand l'arabe est actif
+  document.querySelectorAll('[data-i18n^="hero.title"], [data-i18n^="triptyque.title"], [data-i18n^="gallery.title"], [data-i18n^="about.title"]').forEach(el => {
+    el.classList.toggle('font-display-ar', currentLang === 'ar');
+  });
+}
+
+/* Change la langue, puis prévient les autres modules (galerie, lightbox) via l'événement "langchange". */
+export function setLanguage(lang){
+  if(!translations[lang]) return;
+  currentLang = lang;
+  applyTranslations();
+  document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+}
+
+export function initLanguageButtons(){
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+}
