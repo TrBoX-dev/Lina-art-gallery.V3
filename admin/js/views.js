@@ -36,17 +36,20 @@ function thumbSrc(state, a){ return state.thumbs[a.id] || (SITE_BASE + a.thumb);
 function item(state, a, i, n){
   const chips = a.sold ? `<span class="chip sold">Vendu</span>` : '';
   const price = esc(a.price || '');
-  const inner = `
-    <span class="thumb">${icon('image', 26)}<img src="${esc(thumbSrc(state, a))}" alt="" loading="lazy" onerror="this.remove()"></span>
-    <span class="meta"><strong>${esc(a.titleFr || a.titleEn || a.id)}</strong><small>${esc(a.dims || '')}</small><small class="price">${price}</small>${chips}</span>`;
+  const thumb = `<span class="thumb">${icon('image', 26)}<img src="${esc(thumbSrc(state, a))}" alt="" loading="lazy" onerror="this.remove()"></span>`;
   if(state.order){
-    return `<li class="card order">${inner}
+    return `<li class="card order">${thumb}
+      <span class="meta"><strong>${esc(a.titleFr || a.titleEn || a.id)}</strong><small>${esc(a.dims || '')}</small>${chips}</span>
       <span class="arrows">
         <button class="round" aria-label="Monter" data-act="up" data-id="${esc(a.id)}" ${i === 0 ? 'disabled' : ''}>${icon('arrow-up', 22)}</button>
         <button class="round" aria-label="Descendre" data-act="down" data-id="${esc(a.id)}" ${i === n - 1 ? 'disabled' : ''}>${icon('arrow-down', 22)}</button>
       </span></li>`;
   }
-  return `<li><button class="card" data-act="edit" data-id="${esc(a.id)}">${inner}${icon('chevron-right', 22, 'chev')}</button></li>`;
+  return `<li class="card" data-act="edit" data-id="${esc(a.id)}" role="button" tabindex="0">${thumb}
+    <span class="meta"><strong>${esc(a.titleFr || a.titleEn || a.id)}</strong><small>${esc(a.dims || '')}</small>
+      <button class="pricebtn" data-act="price" data-id="${esc(a.id)}" aria-label="Modifier le prix">${icon('banknote', 18)}<b>${price}</b>${icon('pencil', 16)}</button>
+      ${chips}</span>
+    <button class="round pen" data-act="edit" data-id="${esc(a.id)}" aria-label="Modifier ce tableau">${icon('pencil', 24)}</button></li>`;
 }
 
 export function list(state){
@@ -147,3 +150,51 @@ export const confirmBox = (c) => `
   </div></div>`;
 
 export const toast = (t) => `<div class="toast ${t.kind || ''}" role="status">${icon(t.kind === 'ok' ? 'circle-check' : 'circle-alert', 22)}<span>${esc(t.text)}</span></div>`;
+
+/* ---- Écran de modification : tout au même endroit, chaque champ avec son crayon ---- */
+const sec = (ic, label, body) => `
+  <section class="sec">
+    <div class="sec-h"><span class="sec-ic">${icon(ic, 22)}</span><label>${label}</label><span class="pen-badge">${icon('pencil', 18)}</span></div>
+    ${body}
+  </section>`;
+
+export function editForm(state){
+  const d = state.draft;
+  const src = d.photo ? d.photo.previewUrl : (d.existing ? (state.thumbs[d.id] || SITE_BASE + d.existing.thumb) : '');
+  return `
+  <header class="top"><div class="top-in">
+    <button class="round light" aria-label="Retour" data-act="back">${icon('chevron-left', 24)}</button>
+    <h1 class="display">Modifier</h1>
+    <span class="spacer"></span>
+  </div></header>
+  <main class="screen wiz form">
+    <section class="sec photo-sec">
+      <input id="photoInput" class="vh" type="file" accept="image/*" data-field="photo">
+      <label for="photoInput" class="photo-edit"><img src="${esc(src)}" alt="Photo du tableau"><span class="photo-pen">${icon('pencil', 20)} Changer la photo</span></label>
+    </section>
+    ${sec('pen-line', 'Nom du tableau', `<input class="big-input" data-field="titleFr" value="${esc(d.titleFr)}" maxlength="80" autocomplete="off">`)}
+    ${sec('banknote', 'Prix', `<div class="unit big"><input data-field="price" inputmode="numeric" value="${esc(d.price)}" placeholder="1500"><em>DT</em></div>`)}
+    ${sec('align-left', 'Description', `<textarea class="big-input area" data-field="descFr" rows="6" maxlength="900">${esc(d.descFr)}</textarea>`)}
+    ${sec('ruler', 'Taille (cm)', `<div class="pair">
+        <label class="mini"><span>Largeur</span><div class="unit"><input data-field="width" inputmode="decimal" value="${esc(d.width)}"><em>cm</em></div></label>
+        <span class="times">×</span>
+        <label class="mini"><span>Hauteur</span><div class="unit"><input data-field="height" inputmode="decimal" value="${esc(d.height)}"><em>cm</em></div></label></div>`)}
+    ${sec('tag', 'Type de tableau', `<div class="tiles compact">${CATEGORIES.map(c => `<button class="tile ${d.category === c.id ? 'on' : ''}" data-act="cat" data-id="${c.id}"><b>${c.emoji}</b><span>${c.label}</span></button>`).join('')}</div>`)}
+    <button class="switch-row ${d.sold ? 'on' : ''}" data-act="sold" role="switch" aria-checked="${d.sold ? 'true' : 'false'}">
+      <span>Ce tableau est vendu</span><i class="switch"><i></i></i>
+    </button>
+    <button class="btn danger-ghost" data-act="delete">${icon('trash-2', 22)} Supprimer ce tableau</button>
+  </main>
+  <footer class="cta">
+    <button id="nextBtn" class="btn ok" data-act="next">${icon('check', 24)} Enregistrer</button>
+  </footer>`;
+}
+
+export const priceModal = (p) => `
+  <div class="overlay"><div class="box ask">
+    <h3 class="display">Modifier le prix</h3>
+    <p class="sub">${esc(p.title)}</p>
+    <div class="unit big"><input id="quickPrice" data-field="quickPrice" inputmode="numeric" value="${esc(p.value)}" placeholder="1500"><em>DT</em></div>
+    <button class="btn ok" data-act="price-save">${icon('check', 24)} Enregistrer</button>
+    <button class="btn ghost" data-act="price-cancel">Annuler</button>
+  </div></div>`;

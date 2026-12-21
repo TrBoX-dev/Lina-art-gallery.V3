@@ -11,7 +11,7 @@ const store = {
   del(){ try{ localStorage.removeItem(TOKEN_KEY); }catch(_){} }
 };
 
-const state = { token: store.get(), list: [], order: null, draft: null, step: 0, done: null, busy: '', confirm: null, toast: null, thumbs: {} };
+const state = { token: store.get(), list: [], order: null, draft: null, initial: '', priceEdit: null, step: 0, done: null, busy: '', confirm: null, toast: null, thumbs: {} };
 
 /* ---------- utilitaires ---------- */
 const slugify = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '-').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '') || 'tableau';
@@ -38,15 +38,18 @@ function render(){
   let html;
   if(!state.token) html = V.setup();
   else if(state.done) html = V.done(state);
+  else if(state.draft && !state.draft.isNew) html = V.editForm(state);
   else if(state.draft) html = V.wizard(state);
   else html = V.list(state);
-  html += (state.busy ? V.busy(state.busy) : '') + (state.confirm ? V.confirmBox(state.confirm) : '') + (state.toast ? V.toast(state.toast) : '');
+  html += (state.priceEdit ? V.priceModal(state.priceEdit) : '') + (state.busy ? V.busy(state.busy) : '') + (state.confirm ? V.confirmBox(state.confirm) : '') + (state.toast ? V.toast(state.toast) : '');
   root.innerHTML = html;
   syncNext();
+  if(state.priceEdit){ const q = document.getElementById('quickPrice'); if(q){ q.focus(); q.select(); } }
 }
 
 function stepValid(){
   const d = state.draft; if(!d) return false;
+  if(!d.isNew) return !!(d.photo || d.existing) && d.titleFr.trim().length >= 2 && parseFloat(num(d.width)) > 0 && parseFloat(num(d.height)) > 0 && parseInt(String(d.price).replace(/\D/g, ''), 10) > 0 && !!d.category;
   switch(V.STEPS[state.step].key){
     case 'photo': return !!(d.photo || d.existing);
     case 'title': return d.titleFr.trim().length >= 2;
@@ -71,16 +74,19 @@ async function loadList(){
 
 /* ---------- brouillon ---------- */
 function startNew(){
-  state.done = null; state.order = null;
+  state.toast = null; state.done = null; state.order = null;
   state.draft = { isNew: true, id: null, titleFr: '', descFr: '', width: '', height: '', price: '', category: '', sold: false, photo: null, existing: null };
   state.step = 0; render();
 }
 function startEdit(id){
+  state.toast = null;
   const a = state.list.find(x => x.id === id); if(!a) return;
   const m = String(a.dims || '').match(/(\d+(?:[.,]\d+)?)\s*[×xX]\s*(\d+(?:[.,]\d+)?)/);
   state.draft = { isNew: false, id: a.id, titleFr: a.titleFr || '', descFr: a.descFr || '', width: m ? m[1] : '', height: m ? m[2] : '', price: String(a.price || '').replace(/\D/g, ''), category: a.category, sold: !!a.sold, photo: null, existing: { img: a.img, thumb: a.thumb } };
-  state.step = 0; render();
+  state.step = 0; state.initial = snapshot(); render(); window.scrollTo(0, 0);
 }
+const snapshot = () => JSON.stringify([state.draft.titleFr, state.draft.descFr, state.draft.width, state.draft.height, state.draft.price, state.draft.category, state.draft.sold]);
+const dirty = () => !!state.draft && (!!state.draft.photo || snapshot() !== state.initial);
 const draftTouched = () => { const d = state.draft; return !!(d && (d.photo || d.titleFr || d.descFr || d.width || d.price)); };
 
 /* ---------- publication ---------- */
@@ -124,6 +130,17 @@ async function publish(){
   state.busy = ''; render();
 }
 
+async function savePrice(){
+  const p = state.priceEdit; const n = parseInt(String(p.value).replace(/\D/g, ''), 10);
+  if(!(n > 0)){ showToast('Entrez un prix valide.'); return; }
+  const price = fmtPrice(n);
+  state.priceEdit = null; state.busy = 'Enregistrement…'; render();
+  try{
+    state.list = await gh.updateArtworks(state.token, 'Admin : nouveau prix', (cur) => ({ list: cur.map(x => x.id === p.id ? { ...x, price } : x), files: [] }));
+    state.busy = ''; render(); showToast('Prix modifié : ' + price, 'ok');
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
+}
+
 async function removeArt(id){
   state.busy = 'Suppression…'; render();
   try{
@@ -164,15 +181,22 @@ root.addEventListener('click', async (ev) => {
     catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
   }
   else if(act === 'logout'){ state.confirm = { text: 'Se déconnecter ?', yes: 'Oui, me déconnecter', no: 'Non', danger: false, run: () => { store.del(); state.token = ''; state.list = []; render(); } }; render(); }
+  else if(act === 'price'){ const x = state.list.find(q => q.id === id); if(!x) return; state.priceEdit = { id, title: x.titleFr || x.id, value: String(x.price || '').replace(/\D/g, '') }; render(); }
+  else if(act === 'price-cancel'){ state.priceEdit = null; render(); }
+  else if(act === 'price-save') savePrice();
   else if(act === 'go-list'){ state.done = null; state.draft = null; render(); }
   else if(act === 'new') startNew();
   else if(act === 'edit') startEdit(id);
   else if(act === 'back'){
-    if(state.step > 0){ state.step--; render(); }
+    if(state.draft && !state.draft.isNew){
+      if(dirty()){ state.confirm = { text: 'Abandonner les modifications ?', yes: 'Oui, abandonner', no: 'Non, continuer', danger: true, run: () => { state.draft = null; render(); } }; render(); }
+      else { state.draft = null; render(); }
+    }
+    else if(state.step > 0){ state.step--; render(); }
     else if(draftTouched() && state.draft.isNew){ state.confirm = { text: 'Abandonner ce tableau ?', yes: 'Oui, abandonner', no: 'Non, continuer', danger: true, run: () => { state.draft = null; render(); } }; render(); }
     else { state.draft = null; render(); }
   }
-  else if(act === 'next'){ if(!stepValid()) return; if(state.step < V.STEPS.length - 1){ state.step++; render(); window.scrollTo(0, 0); } else publish(); }
+  else if(act === 'next'){ if(!stepValid()) return; if(state.draft && !state.draft.isNew){ publish(); return; } if(state.step < V.STEPS.length - 1){ state.step++; render(); window.scrollTo(0, 0); } else publish(); }
   else if(act === 'cat'){ state.draft.category = id; render(); }
   else if(act === 'sold'){ state.draft.sold = !state.draft.sold; render(); }
   else if(act === 'delete'){ state.confirm = { text: 'Supprimer définitivement ce tableau ?', yes: 'Oui, supprimer', no: 'Non', danger: true, run: () => removeArt(state.draft.id) }; render(); }
@@ -189,6 +213,7 @@ root.addEventListener('click', async (ev) => {
 });
 
 root.addEventListener('input', (ev) => {
+  if(ev.target.dataset && ev.target.dataset.field === 'quickPrice' && state.priceEdit){ state.priceEdit.value = ev.target.value; return; }
   const f = ev.target.dataset && ev.target.dataset.field; if(!f || !state.draft || f === 'photo' || f === 'token') return;
   state.draft[f] = ev.target.value; syncNext();
 });
@@ -204,6 +229,8 @@ root.addEventListener('change', async (ev) => {
 
 root.addEventListener('keydown', (ev) => {
   if(ev.key === 'Enter' && ev.target.id === 'tokenInput') root.querySelector('[data-act="connect"]').click();
+  if(ev.key === 'Enter' && ev.target.id === 'quickPrice') root.querySelector('[data-act="price-save"]').click();
+  if((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('card') && ev.target.dataset.act === 'edit'){ ev.preventDefault(); ev.target.click(); }
 });
 
 /* ---------- démarrage ---------- */
