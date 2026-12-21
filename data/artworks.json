@@ -385,11 +385,12 @@
     "titleEn": "The Soul of Sidi Bou Said",
     "titleFr": "L'Ame de Sidi Bou Saïd",
     "titleAr": "روح سيدي بوسعيد",
-    "dims": "90 x 70 cm",
-    "price": "949 DT",
+    "dims": "90 × 70 cm",
+    "price": "899 DT",
     "descEn": "Original painting capturing the enchanting atmosphere and traditional architecture of Sidi Bou Said's picturesque alleys. Signed by LINA.S with a wooden frame.",
     "descFr": "Peinture originale capturant l'atmosphère enchanteresse et l'architecture typique des ruelles de Sidi Bou Saïd. Signée par LINA.S avec un cadre en bois.",
-    "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق."
+    "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق.",
+    "sold": false
   },
   {
     "id": "sidi-bou-said-shore",
