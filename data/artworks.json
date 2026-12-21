@@ -42,6 +42,22 @@
     "descAr": "اللوحة الثالثة من الثلاثية — أناقة برتقالية بزخارف هندسية، تحمل بيدها زهرة لسان الثور البيضاء بلطف."
   },
   {
+    "id": "l-art-du-tissage",
+    "category": "patrimoine",
+    "img": "images/paintings/l-art-du-tissage.webp",
+    "thumb": "images/paintings/thumbs/l-art-du-tissage.webp",
+    "titleEn": "",
+    "titleFr": "L’Art du Tissage",
+    "titleAr": "",
+    "dims": "100 × 120 cm",
+    "price": "1 699 DT",
+    "descEn": "",
+    "descFr": "",
+    "descAr": "",
+    "sold": false,
+    "needsTranslation": true
+  },
+  {
     "id": "desert-camel-woman",
     "category": "desert",
     "img": "images/paintings/desert-camel-woman.webp",
