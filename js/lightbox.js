@@ -62,11 +62,13 @@ function refreshContent(art){
   titleEl.textContent = title;
   titleEl.className = `font-display${lang === 'ar' ? '-ar' : ''} italic text-2xl gold-text mb-5`;
   document.getElementById('lbDims').textContent = art.dims;
-  document.getElementById('lbPrice').textContent = art.price;
+  document.getElementById('lbPrice').textContent = art.sold ? t('art.sold') : art.price;
   const descEl = document.getElementById('lbDesc');
   descEl.textContent = desc;
   descEl.className = (lang === 'ar' ? 'font-body-ar ' : '') + 'text-[13.5px] leading-relaxed text-charcoal/70 mb-7';
-  document.getElementById('lbWhatsapp').href = whatsappLink(art);
+  const wa = document.getElementById('lbWhatsapp');
+  wa.href = whatsappLink(art);
+  wa.style.display = art.sold ? 'none' : '';
   document.title = `${title} — ${SITE_NAME}`;
 }
 

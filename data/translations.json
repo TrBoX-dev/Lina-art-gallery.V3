@@ -46,7 +46,8 @@
     "footer.tagline": "Original oil paintings celebrating Tunisian heritage and African identity.",
     "footer.navHeading": "Navigation",
     "footer.location": "Tunis, Tunisia",
-    "footer.rights": "All rights reserved"
+    "footer.rights": "All rights reserved",
+    "art.sold": "Sold"
   },
   "fr": {
     "nav.gallery": "Galerie",
@@ -95,7 +96,8 @@
     "footer.tagline": "Peintures à l'huile originales célébrant le patrimoine tunisien et l'identité africaine.",
     "footer.navHeading": "Navigation",
     "footer.location": "Tunis, Tunisie",
-    "footer.rights": "Tous droits réservés"
+    "footer.rights": "Tous droits réservés",
+    "art.sold": "Vendu"
   },
   "ar": {
     "nav.gallery": "المعرض",
@@ -144,6 +146,7 @@
     "footer.tagline": "لوحات زيتية أصيلة تحتفي بالتراث التونسي والهوية الإفريقية.",
     "footer.navHeading": "روابط",
     "footer.location": "تونس",
-    "footer.rights": "جميع الحقوق محفوظة"
+    "footer.rights": "جميع الحقوق محفوظة",
+    "art.sold": "مباعة"
   }
 }

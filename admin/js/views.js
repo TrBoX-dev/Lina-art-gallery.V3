@@ -1,0 +1,149 @@
+/* Écrans de l'administration (HTML). Tout le texte est en français, court et accompagné d'icônes. */
+import { icon } from './icons.js';
+import { CATEGORIES, SITE_BASE } from './config.js';
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const STEPS = [
+  { key: 'photo', icon: 'camera',     title: 'La photo du tableau', hint: 'Prenez une photo ou choisissez-en une dans la galerie.' },
+  { key: 'title', icon: 'pen-line',   title: 'Le nom du tableau',   hint: 'Écrivez le titre en français.' },
+  { key: 'desc',  icon: 'align-left', title: 'La description',      hint: 'Quelques phrases sur le tableau (facultatif).' },
+  { key: 'size',  icon: 'ruler',      title: 'Taille et prix',      hint: 'Largeur et hauteur en centimètres, puis le prix.' },
+  { key: 'cat',   icon: 'tag',        title: 'Le type de tableau',  hint: 'Touchez le thème qui correspond.' }
+];
+
+const tabbar = (active) => `
+  <nav class="tabbar" aria-label="Menu">
+    <button class="tab ${active === 'list' ? 'on' : ''}" data-act="go-list">${icon('image', 28)}<span>Mes tableaux</span></button>
+    <button class="tab add" data-act="new">${icon('circle-plus', 28)}<span>Ajouter</span></button>
+  </nav>`;
+
+export function setup(){
+  return `
+  <main class="screen center">
+    <div class="brand">L</div>
+    <h1 class="display">Galerie Lina</h1>
+    <p class="muted">Entrez le code d’accès pour connecter l’administration.</p>
+    <label class="field">${icon('lock', 22)}
+      <input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code d’accès" data-field="token">
+    </label>
+    <button class="btn primary" data-act="connect">Se connecter</button>
+  </main>`;
+}
+
+function thumbSrc(state, a){ return state.thumbs[a.id] || (SITE_BASE + a.thumb); }
+
+function item(state, a, i, n){
+  const chips = a.sold ? `<span class="chip sold">Vendu</span>` : '';
+  const price = esc(a.price || '');
+  const inner = `
+    <span class="thumb">${icon('image', 26)}<img src="${esc(thumbSrc(state, a))}" alt="" loading="lazy" onerror="this.remove()"></span>
+    <span class="meta"><strong>${esc(a.titleFr || a.titleEn || a.id)}</strong><small>${esc(a.dims || '')}</small><small class="price">${price}</small>${chips}</span>`;
+  if(state.order){
+    return `<li class="card order">${inner}
+      <span class="arrows">
+        <button class="round" aria-label="Monter" data-act="up" data-id="${esc(a.id)}" ${i === 0 ? 'disabled' : ''}>${icon('arrow-up', 22)}</button>
+        <button class="round" aria-label="Descendre" data-act="down" data-id="${esc(a.id)}" ${i === n - 1 ? 'disabled' : ''}>${icon('arrow-down', 22)}</button>
+      </span></li>`;
+  }
+  return `<li><button class="card" data-act="edit" data-id="${esc(a.id)}">${inner}${icon('chevron-right', 22, 'chev')}</button></li>`;
+}
+
+export function list(state){
+  const arts = state.order
+    ? state.order.map(id => state.list.find(a => a.id === id)).filter(Boolean)
+    : state.list.filter(a => a.category !== 'triptyques');
+  return `
+  <header class="top"><div class="top-in">
+    <h1 class="display">Mes tableaux <span class="count">${arts.length}</span></h1>
+    ${state.order
+      ? `<button class="round light" aria-label="Annuler" data-act="order-cancel">${icon('x', 22)}</button>`
+      : `<button class="round light" aria-label="Changer l’ordre" data-act="order-start">${icon('arrow-up-down', 22)}</button>
+         <button class="round light" aria-label="Se déconnecter" data-act="logout">${icon('log-out', 22)}</button>`}
+  </div></header>
+  <main class="screen with-tabs">
+    ${state.order ? `<p class="notice">${icon('arrow-up-down', 20)} Utilisez les flèches, puis touchez « Enregistrer l’ordre ».</p>` : ''}
+    <ul class="cards">${arts.map((a, i) => item(state, a, i, arts.length)).join('')}</ul>
+    ${state.order ? `<div class="sticky-cta"><button class="btn ok" data-act="order-save">${icon('check', 24)} Enregistrer l’ordre</button></div>` : ''}
+  </main>
+  ${state.order ? '' : tabbar('list')}`;
+}
+
+function stepBody(state){
+  const d = state.draft, k = STEPS[state.step].key;
+  if(k === 'photo'){
+    const src = d.photo ? d.photo.previewUrl : (d.existing ? (state.thumbs[d.id] || SITE_BASE + d.existing.thumb) : '');
+    return `
+      <input id="photoInput" class="vh" type="file" accept="image/*" data-field="photo">
+      <label for="photoInput" class="photo-drop ${src ? 'has' : ''}">
+        ${src ? `<img src="${esc(src)}" alt="Photo du tableau">` : `${icon('camera', 56)}<span>Toucher pour ajouter la photo</span>`}
+      </label>
+      ${src ? `<label for="photoInput" class="btn ghost">${icon('camera', 22)} Changer la photo</label>` : ''}`;
+  }
+  if(k === 'title'){
+    return `<input class="big-input" data-field="titleFr" value="${esc(d.titleFr)}" placeholder="Ex. : La ruelle bleue" maxlength="80" autocomplete="off" enterkeyhint="done">`;
+  }
+  if(k === 'desc'){
+    return `<textarea class="big-input area" data-field="descFr" rows="8" placeholder="Décrivez le tableau : sujet, couleurs, inspiration…" maxlength="900">${esc(d.descFr)}</textarea>`;
+  }
+  if(k === 'size'){
+    return `
+      <div class="pair">
+        <label class="mini"><span>Largeur</span><div class="unit"><input data-field="width" inputmode="decimal" value="${esc(d.width)}" placeholder="80"><em>cm</em></div></label>
+        <span class="times">×</span>
+        <label class="mini"><span>Hauteur</span><div class="unit"><input data-field="height" inputmode="decimal" value="${esc(d.height)}" placeholder="60"><em>cm</em></div></label>
+      </div>
+      <label class="mini wide"><span>Prix</span><div class="unit"><input data-field="price" inputmode="numeric" value="${esc(d.price)}" placeholder="1500"><em>DT</em></div></label>`;
+  }
+  return `
+    <div class="tiles">
+      ${CATEGORIES.map(c => `<button class="tile ${d.category === c.id ? 'on' : ''}" data-act="cat" data-id="${c.id}"><b>${c.emoji}</b><span>${c.label}</span></button>`).join('')}
+    </div>
+    <button class="switch-row ${d.sold ? 'on' : ''}" data-act="sold" role="switch" aria-checked="${d.sold ? 'true' : 'false'}">
+      <span>Ce tableau est vendu</span><i class="switch"><i></i></i>
+    </button>
+    ${d.isNew ? '' : `<button class="btn danger-ghost" data-act="delete">${icon('trash-2', 22)} Supprimer ce tableau</button>`}`;
+}
+
+export function wizard(state){
+  const s = STEPS[state.step], last = state.step === STEPS.length - 1;
+  return `
+  <header class="top"><div class="top-in">
+    <button class="round light" aria-label="Retour" data-act="back">${icon('chevron-left', 24)}</button>
+    <div class="dots" aria-label="Étape ${state.step + 1} sur ${STEPS.length}">${STEPS.map((_, i) => `<i class="${i === state.step ? 'now' : i < state.step ? 'past' : ''}"></i>`).join('')}</div>
+    <span class="spacer"></span>
+  </div></header>
+  <main class="screen wiz">
+    <div class="step-ic">${icon(s.icon, 34)}</div>
+    <h2 class="display">${s.title}</h2>
+    <p class="muted">${s.hint}</p>
+    <div class="step-body">${stepBody(state)}</div>
+  </main>
+  <footer class="cta">
+    <button id="nextBtn" class="btn ${last ? 'ok' : 'primary'}" data-act="next">
+      ${last ? `${icon('check', 24)} ${state.draft.isNew ? 'Publier' : 'Enregistrer'}` : `Continuer ${icon('chevron-right', 24)}`}
+    </button>
+  </footer>`;
+}
+
+export function done(state){
+  return `
+  <main class="screen center done">
+    <div class="big-ok">${icon('circle-check', 88)}</div>
+    <h2 class="display">${esc(state.done.message)}</h2>
+    <p class="muted">${esc(state.done.sub)}</p>
+    <button class="btn primary" data-act="go-list">Voir mes tableaux</button>
+    ${state.done.again ? `<button class="btn ghost" data-act="new">${icon('circle-plus', 22)} Ajouter un autre tableau</button>` : ''}
+  </main>`;
+}
+
+export const busy = (text) => `<div class="overlay"><div class="box"><i class="spin"></i><p>${esc(text)}</p></div></div>`;
+
+export const confirmBox = (c) => `
+  <div class="overlay"><div class="box ask">
+    <p>${esc(c.text)}</p>
+    <button class="btn ${c.danger ? 'danger' : 'primary'}" data-act="confirm-yes">${esc(c.yes)}</button>
+    <button class="btn ghost" data-act="confirm-no">${esc(c.no)}</button>
+  </div></div>`;
+
+export const toast = (t) => `<div class="toast ${t.kind || ''}" role="status">${icon(t.kind === 'ok' ? 'circle-check' : 'circle-alert', 22)}<span>${esc(t.text)}</span></div>`;

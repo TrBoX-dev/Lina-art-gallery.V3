@@ -1,6 +1,6 @@
 /* Affichage de la galerie : triptyque, grille des tableaux et filtres par catégorie */
 import { WHATSAPP_NUMBER } from './config.js';
-import { getLang, langKey } from './i18n.js';
+import { getLang, langKey, t } from './i18n.js';
 import { revealObserver } from './ui.js';
 import { createIcons } from './icons.js';
 
@@ -76,13 +76,13 @@ function renderGallery(){
       <div class="frame-zoom rounded-2xl overflow-hidden painting-shadow relative">
         <img src="${art.thumb || art.img}" alt="${title}" loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        <span class="absolute top-3 left-3 price-tag text-[10px] tracked uppercase px-3 py-1.5 rounded-full font-semibold" data-role="price">${art.price}</span>
+        <span class="absolute top-3 left-3 price-tag text-[10px] tracked uppercase px-3 py-1.5 rounded-full font-semibold" data-role="price">${art.sold ? t('art.sold') : art.price}</span>
         <span class="absolute bottom-3 left-3 bg-ivory/90 backdrop-blur text-[var(--charcoal)] text-[10px] tracked uppercase px-3 py-1.5 rounded-full">${art.dims}</span>
         <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-ivory/90 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
       </div>
       <div class="mt-4 flex items-center justify-between gap-3">
         <p data-role="title" class="font-display${arClass()} italic text-[14px] text-charcoal/70">${title}</p>
-        <p data-role="price-inline" class="text-[13px] font-semibold whitespace-nowrap" style="color:#D4AF37">${art.price}</p>
+        <p data-role="price-inline" class="text-[13px] font-semibold whitespace-nowrap" style="color:#D4AF37">${art.sold ? t('art.sold') : art.price}</p>
       </div>
     `;
     grid.appendChild(card);
@@ -100,6 +100,9 @@ function updateCardTitles(){
     titleEl.textContent = titleOf(art);
     titleEl.classList.toggle('font-display-ar', getLang() === 'ar');
     titleEl.classList.toggle('font-display', getLang() !== 'ar');
+    if(art.sold){
+      card.querySelectorAll('[data-role="price"], [data-role="price-inline"]').forEach(el => { el.textContent = t('art.sold'); });
+    }
   });
 }
 
