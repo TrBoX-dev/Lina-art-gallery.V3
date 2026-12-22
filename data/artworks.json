@@ -46,16 +46,15 @@
     "category": "patrimoine",
     "img": "images/paintings/au-cur-de-la-medina.jpg",
     "thumb": "images/paintings/thumbs/au-cur-de-la-medina.jpg",
-    "titleEn": "",
+    "titleEn": "In the Heart of the Medina",
     "titleFr": "Au cœur de la médina",
-    "titleAr": "",
+    "titleAr": "في قلب المدينة العتيقة",
     "dims": "80 × 100 cm",
     "price": "999 DT",
-    "descEn": "",
+    "descEn": "This artwork depicts a traditional alleyway with oriental accents, brought to life by two women dressed in traditional attire. In the foreground, the cobblestones, ochre facades, colorful fabrics, and artisanal storefronts compose an authentic setting. In the background, the archways, lush vegetation, and the green-roofed minaret stand out against a luminous blue sky. The harmony of warm colors and architectural details evokes the richness of Tunisian heritage, tradition, and the gentleness of daily life.",
     "descFr": "Cette œuvre représente une ruelle traditionnelle aux accents orientaux, animée par la présence de deux femmes vêtues d’habits traditionnels. Au premier plan, les pavés, les façades ocre, les étoffes colorées et les devantures artisanales composent un décor authentique. À l’arrière-plan, les arcades, la végétation luxuriante et le minaret à toiture verte se détachent sur un ciel bleu lumineux. L’harmonie des couleurs chaudes et des détails architecturaux évoque la richesse du patrimoine tunisien, la tradition et la douceur de la vie quotidienne.",
-    "descAr": "",
-    "sold": false,
-    "needsTranslation": true
+    "descAr": "تجسد هذه اللوحة زقاقاً تقليدياً بلمسات شرقية، تضفي عليه الحيوية امرأتان مرتديتان أزياء تقليدية. في المقدمة، تشكل الأحجار المرصوفة، والواجهات ذات اللون الأصفر الترابي، والأقمشة الملونة، واجهات الحرفيين مشهداً أصيلاً. وفي الخلفية، تبرز الأقواس، والنباتات الكثيفة، والمئذنة ذات السقف الأخضر بوضوح أمام سماء زرقاء مشحونة بالضوء. يجسد انسجام الألوان الدافئة والتفاصيل المعمارية ثراء التراث التونسي وعراقة التقاليد وروعة الحياة اليومية وهدوءها.",
+    "sold": false
   },
   {
     "id": "l-art-du-tissage",
