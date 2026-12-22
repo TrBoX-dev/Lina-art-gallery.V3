@@ -187,6 +187,34 @@
     "descAr": "داخل الخيمة التقليدية، تطحن امرأة بدوية متزينة بالحلي الذهبية الحَبّ بحركة موروثة، محاطة بجرار من الفخار."
   },
   {
+    "id": "spice-grinder",
+    "category": "patrimoine",
+    "img": "images/paintings/spice-grinder.webp",
+    "thumb": "images/paintings/thumbs/spice-grinder.webp",
+    "titleEn": "The Star of Djerba",
+    "titleFr": "L'Étoile de Djerba",
+    "titleAr": "نجمة جربة",
+    "dims": "100 × 80 cm",
+    "price": "2 699 DT",
+    "descEn": "Beneath her woven straw hat, a countrywoman in striped sleeves grinds spices by hand, surrounded by olives, clay jars and a vividly striped blanket.",
+    "descFr": "Sous son chapeau de paille tressée, une femme des campagnes aux manches rayées moud les épices à la main, entourée d'olives, de jarres d'argile et d'une couverture aux rayures vives.",
+    "descAr": "تحت قبعتها القشية المنسوجة، تطحن امرأة ريفية بأكمام مخططة التوابل بيدها، محاطة بالزيتون وجرار الفخار وبطانية زاهية الألوان."
+  },
+  {
+    "id": "marchand-pasteques",
+    "category": "patrimoine",
+    "img": "images/paintings/marchand-pasteques.webp",
+    "thumb": "images/paintings/thumbs/marchand-pasteques.webp",
+    "titleEn": "The Watermelon Vendor",
+    "titleFr": "Le Marchand de Pastèques",
+    "titleAr": "بائع الدلاع",
+    "dims": "80 × 100 cm",
+    "price": "2 599 DT",
+    "descEn": "A street vendor stands proudly beside his cart of ripe watermelons, a familiar scene of Tunisian summer markets rendered in warm, sun-soaked tones.",
+    "descFr": "Un vendeur ambulant se tient fièrement près de son étal de pastèques mûres, une scène familière des marchés d'été tunisiens rendue dans des tons chauds et ensoleillés.",
+    "descAr": "بائع متجول يقف بفخر بجانب عربته المليئة بالدلاع الناضج، في مشهد مألوف من أسواق الصيف التونسية بألوان دافئة مشمسة."
+  },
+  {
     "id": "rearing-horse",
     "category": "chevaux",
     "img": "images/paintings/rearing-horse.webp",
@@ -213,6 +241,34 @@
     "descEn": "Two figures wrapped in traditional white veils pass beneath a monumental golden archway, their silhouettes dissolving into warm desert light.",
     "descFr": "Deux silhouettes enveloppées de voiles blancs traditionnels passent sous une arche monumentale dorée, se fondant dans une chaude lumière désertique.",
     "descAr": "سيدتان ملتفتان بأوشحة بيضاء تقليدية تعبران تحت قوس ذهبي ضخم، وتذوب ظلالهما في ضوء صحراوي دافئ."
+  },
+  {
+    "id": "preparation-couscous",
+    "category": "patrimoine",
+    "img": "images/paintings/preparation-couscous.webp",
+    "thumb": "images/paintings/thumbs/preparation-couscous.webp",
+    "titleEn": "Preparing Couscous",
+    "titleFr": "Préparation du Couscous",
+    "titleAr": "تحضير الكسكسي",
+    "dims": "80 × 100 cm",
+    "price": "2 699 DT",
+    "descEn": "A woman's hands work the semolina with practiced care, capturing the timeless, communal ritual of preparing couscous by hand.",
+    "descFr": "Les mains d'une femme travaillent la semoule avec un soin expert, capturant le rituel intemporel et communautaire de la préparation du couscous à la main.",
+    "descAr": "يدا امرأة تعملان السميد بعناية متمرسة، لتجسدا الطقس الجماعي الخالد لتحضير الكسكسي باليد."
+  },
+  {
+    "id": "sidi-bou-said-shore",
+    "category": "paysages",
+    "img": "images/paintings/sidi-bou-said-shore.webp",
+    "thumb": "images/paintings/thumbs/sidi-bou-said-shore.webp",
+    "titleEn": "Alleyways of Sidi Bou Said",
+    "titleFr": "Ruelle de Sidi Bou Saïd",
+    "titleAr": "أزقة سيدي بوسعيد الساحلية",
+    "dims": "120 x 100 cm",
+    "price": "2 499 DT",
+    "descEn": "The iconic blue and white cliffside village meets the shimmering Mediterranean, a serene coastal view bathed in soft afternoon light.",
+    "descFr": "Le célèbre village aux tons bleu et blanc surplombant la falaise rencontre la Méditerranée scintillante, une vue côtière sereine baignée d'une douce lumière d'après-midi.",
+    "descAr": "القرية الشهيرة بألوانها الزرقاء والبيضاء المطلة على المنحدر تلتقي بالبحر الأبيض المتوسط المتلألئ، في منظر ساحلي هادئ تغمره أضواء بعد الظهر الناعمة."
   },
   {
     "id": "medina-camels",
@@ -355,20 +411,6 @@
     "descAr": "متشحة بصدرية مطرزة بعناية وتنورة أرجوانية منسدلة، تشعل امرأة المبخرة تحت قوس أندلسي مخطط."
   },
   {
-    "id": "spice-grinder",
-    "category": "patrimoine",
-    "img": "images/paintings/spice-grinder.webp",
-    "thumb": "images/paintings/thumbs/spice-grinder.webp",
-    "titleEn": "The Star of Djerba",
-    "titleFr": "L'Étoile de Djerba",
-    "titleAr": "نجمة جربة",
-    "dims": "100 × 80 cm",
-    "price": "2 699 DT",
-    "descEn": "Beneath her woven straw hat, a countrywoman in striped sleeves grinds spices by hand, surrounded by olives, clay jars and a vividly striped blanket.",
-    "descFr": "Sous son chapeau de paille tressée, une femme des campagnes aux manches rayées moud les épices à la main, entourée d'olives, de jarres d'argile et d'une couverture aux rayures vives.",
-    "descAr": "تحت قبعتها القشية المنسوجة، تطحن امرأة ريفية بأكمام مخططة التوابل بيدها، محاطة بالزيتون وجرار الفخار وبطانية زاهية الألوان."
-  },
-  {
     "id": "le-cheval-blanc",
     "category": "chevaux",
     "img": "images/paintings/le-cheval-blanc.webp",
@@ -381,34 +423,6 @@
     "descEn": "A powerful white horse rendered in sweeping, luminous brushstrokes, its mane caught mid-motion against a warm, open backdrop.",
     "descFr": "Un puissant cheval blanc rendu en larges coups de pinceau lumineux, sa crinière saisie en plein mouvement sur un fond chaud et dégagé.",
     "descAr": "حصان أبيض قوي برسم لوحي متدفق ومضيء، وقد التقطت لبدته وهي في حركة على خلفية دافئة ومفتوحة."
-  },
-  {
-    "id": "marchand-pasteques",
-    "category": "patrimoine",
-    "img": "images/paintings/marchand-pasteques.webp",
-    "thumb": "images/paintings/thumbs/marchand-pasteques.webp",
-    "titleEn": "The Watermelon Vendor",
-    "titleFr": "Le Marchand de Pastèques",
-    "titleAr": "بائع الدلاع",
-    "dims": "80 × 100 cm",
-    "price": "2 599 DT",
-    "descEn": "A street vendor stands proudly beside his cart of ripe watermelons, a familiar scene of Tunisian summer markets rendered in warm, sun-soaked tones.",
-    "descFr": "Un vendeur ambulant se tient fièrement près de son étal de pastèques mûres, une scène familière des marchés d'été tunisiens rendue dans des tons chauds et ensoleillés.",
-    "descAr": "بائع متجول يقف بفخر بجانب عربته المليئة بالدلاع الناضج، في مشهد مألوف من أسواق الصيف التونسية بألوان دافئة مشمسة."
-  },
-  {
-    "id": "preparation-couscous",
-    "category": "patrimoine",
-    "img": "images/paintings/preparation-couscous.webp",
-    "thumb": "images/paintings/thumbs/preparation-couscous.webp",
-    "titleEn": "Preparing Couscous",
-    "titleFr": "Préparation du Couscous",
-    "titleAr": "تحضير الكسكسي",
-    "dims": "80 × 100 cm",
-    "price": "2 699 DT",
-    "descEn": "A woman's hands work the semolina with practiced care, capturing the timeless, communal ritual of preparing couscous by hand.",
-    "descFr": "Les mains d'une femme travaillent la semoule avec un soin expert, capturant le rituel intemporel et communautaire de la préparation du couscous à la main.",
-    "descAr": "يدا امرأة تعملان السميد بعناية متمرسة، لتجسدا الطقس الجماعي الخالد لتحضير الكسكسي باليد."
   },
   {
     "id": "golden-medina-alley",
@@ -453,20 +467,6 @@
     "descFr": "Peinture originale capturant l'atmosphère enchanteresse et l'architecture typique des ruelles de Sidi Bou Saïd. Signée par LINA.S avec un cadre en bois.",
     "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق.",
     "sold": false
-  },
-  {
-    "id": "sidi-bou-said-shore",
-    "category": "paysages",
-    "img": "images/paintings/sidi-bou-said-shore.webp",
-    "thumb": "images/paintings/thumbs/sidi-bou-said-shore.webp",
-    "titleEn": "Alleyways of Sidi Bou Said",
-    "titleFr": "Ruelle de Sidi Bou Saïd",
-    "titleAr": "أزقة سيدي بوسعيد الساحلية",
-    "dims": "120 x 100 cm",
-    "price": "2 499 DT",
-    "descEn": "The iconic blue and white cliffside village meets the shimmering Mediterranean, a serene coastal view bathed in soft afternoon light.",
-    "descFr": "Le célèbre village aux tons bleu et blanc surplombant la falaise rencontre la Méditerranée scintillante, une vue côtière sereine baignée d'une douce lumière d'après-midi.",
-    "descAr": "القرية الشهيرة بألوانها الزرقاء والبيضاء المطلة على المنحدر تلتقي بالبحر الأبيض المتوسط المتلألئ، في منظر ساحلي هادئ تغمره أضواء بعد الظهر الناعمة."
   },
   {
     "id": "weaver-at-loom",
