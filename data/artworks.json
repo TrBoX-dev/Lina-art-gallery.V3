@@ -46,16 +46,15 @@
     "category": "patrimoine",
     "img": "images/paintings/l-art-du-tissage.webp",
     "thumb": "images/paintings/thumbs/l-art-du-tissage.webp",
-    "titleEn": "",
+    "titleEn": "The Art of Weaving",
     "titleFr": "L’Art du Tissage",
-    "titleAr": "",
+    "titleAr": "فن النسيج",
     "dims": "100 × 120 cm",
     "price": "1 699 DT",
     "descEn": "",
     "descFr": "",
     "descAr": "",
-    "sold": false,
-    "needsTranslation": true
+    "sold": false
   },
   {
     "id": "desert-camel-woman",
