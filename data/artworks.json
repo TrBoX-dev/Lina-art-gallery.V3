@@ -42,6 +42,21 @@
     "descAr": "اللوحة الثالثة من الثلاثية — أناقة برتقالية بزخارف هندسية، تحمل بيدها زهرة لسان الثور البيضاء بلطف."
   },
   {
+    "id": "charme-de-sidi-bou-said",
+    "category": "patrimoine",
+    "img": "images/paintings/charme-de-sidi-bou-said.jpg",
+    "thumb": "images/paintings/thumbs/charme-de-sidi-bou-said.jpg",
+    "titleEn": "The Charm of Sidi Bou Said",
+    "titleFr": "Charme de Sidi Bou Saïd",
+    "titleAr": "سحر سيدي بوسعيد",
+    "dims": "70 × 90 cm",
+    "price": "899 DT",
+    "descEn": "This artwork depicts a picturesque alleyway with Mediterranean architecture, enhanced by a majestic arched blue door adorned with traditional patterns. In the foreground, a stone staircase guides the eye toward this entrance, while white facades, punctuated by blue windows and doors, structure the composition. In the background, a luminous sky blends with cascading bougainvillea in shades of pink and green. The harmony of colors evokes the serenity, authenticity, and timeless charm of Mediterranean villages.",
+    "descFr": "Cette œuvre représente une ruelle pittoresque à l’architecture méditerranéenne, sublimée par une majestueuse porte bleue en arc, ornée de motifs traditionnels. Au premier plan, un escalier en pierre guide le regard vers cette entrée, tandis que les façades blanches, ponctuées de fenêtres et de portes bleues, structurent la composition. À l’arrière-plan, un ciel lumineux se mêle aux cascades de bougainvilliers aux nuances de rose et de vert. L’harmonie des couleurs évoque la sérénité, l’authenticité et le charme intemporel des villages méditerranéens.",
+    "descAr": "تجسد هذه اللوحة زقاقاً ساحراً يتميز بعماره المتوسطي، وتزينه بوابة زرقاء مقوسة مهيبة مزخرفة بنقوش تقليدية. وفي المقدمة، يقود درج حجري العين نحو هذا المدخل، بينما تضفي الواجهات البيضاء، التي تتخللها نوافذ وأبواب زرقاء، هيكلة متناسقة على التكوين. وفي الخلفية، تمتزج سماء مشعة بشلالات من أزهار الجهنمية بدرجات اللونين الوردي والأخضر. يثير انسجام الألوان السحر والأصالة والجاذبية الأبدية للقرى المتوسطية.",
+    "sold": false
+  },
+  {
     "id": "l-art-du-tissage",
     "category": "patrimoine",
     "img": "images/paintings/l-art-du-tissage.webp",
