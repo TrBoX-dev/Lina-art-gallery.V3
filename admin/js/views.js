@@ -141,7 +141,7 @@ export function done(state){
   </main>`;
 }
 
-export const busy = (text) => `<div class="overlay"><div class="box"><i class="spin"></i><p>${esc(text)}</p></div></div>`;
+export const busy = (text, cancelable) => `<div class="overlay"><div class="box"><i class="spin"></i><p>${esc(text)}</p>${cancelable ? `<button class="btn ghost" data-act="cancel-busy">Annuler</button>` : ''}</div></div>`;
 
 export const confirmBox = (c) => `
   <div class="overlay"><div class="box ask">

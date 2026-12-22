@@ -3,7 +3,7 @@ import * as gh from './github.js';
 import { processPhoto } from './images.js';
 import * as V from './views.js';
 import { TOKEN_KEY, SETTINGS_PATH } from './config.js';
-import { translate, getKey, setKey } from './translate.js';
+import { translate, getKey, setKey, getLastInfo } from './translate.js';
 import { loadStats, getGcKey, setGcKey } from './stats.js';
 
 const root = document.getElementById('app');
@@ -17,7 +17,7 @@ try{ localStorage.setItem('skipgc', 't'); }catch(_){}
 
 const state = {
   token: store.get(), list: [], view: 'list', order: null, draft: null, initial: '', priceEdit: null, step: 0, done: null,
-  busy: '', confirm: null, toast: null, thumbs: {}, trDraft: null,
+  busy: '', abort: null, confirm: null, toast: null, thumbs: {}, trDraft: null,
   settings: { gemini: '', gcCode: '', gcKey: '', hasGemini: !!getKey(), hasGc: false },
   stats: { code: '', loading: false, error: '', today: 0, week: 0, month: 0, days: [], top: [] }
 };
@@ -37,16 +37,17 @@ function friendly(e){
   return 'Un problème est survenu. Réessayez dans un instant.';
 }
 function friendlyTr(e){
+  if(e && e.timeout) return 'Google met trop de temps à répondre. Réessayez dans un instant.';
   if(e instanceof TypeError) return 'Pas de connexion internet. Réessayez.';
   if(e && (e.status === 400 || e.status === 401 || e.status === 403)) return 'Clé de traduction invalide.';
   if(e && e.status === 429) return 'Limite gratuite atteinte. Réessayez plus tard.';
   return 'La traduction n’a pas fonctionné. Réessayez.';
 }
 
-function showToast(text, kind){
+function showToast(text, kind, ms = 4500){
   state.toast = { text, kind };
   render();
-  setTimeout(() => { state.toast = null; root.querySelector('.toast')?.remove(); }, 4500);
+  setTimeout(() => { state.toast = null; root.querySelector('.toast')?.remove(); }, ms);
 }
 
 /* ---------- affichage ---------- */
@@ -64,7 +65,7 @@ function screen(){
 }
 function render(){
   const html = screen()
-    + (state.priceEdit ? V.priceModal(state.priceEdit) : '') + (state.busy ? V.busy(state.busy) : '')
+    + (state.priceEdit ? V.priceModal(state.priceEdit) : '') + (state.busy ? V.busy(state.busy, !!state.abort) : '')
     + (state.confirm ? V.confirmBox(state.confirm) : '') + (state.toast ? V.toast(state.toast) : '');
   root.innerHTML = html;
   syncNext();
@@ -161,7 +162,7 @@ async function publish(){
   let tr = null;
   if(Object.keys(need).length && getKey()){
     state.busy = 'Traduction en cours…'; render();
-    try{ tr = await translate(getKey(), need); }catch(_){ tr = null; }
+    try{ tr = await translate(getKey(), need, { deadline: 35000, perCall: 18000 }); }catch(_){ tr = null; }
   }
   const pending = Object.keys(need).length > 0 && !tr;
 
@@ -247,14 +248,22 @@ async function saveOrder(){
 async function saveGemini(){
   const key = state.settings.gemini.trim();
   if(!key){ showToast(state.settings.hasGemini ? 'La clé est déjà enregistrée.' : 'Collez la clé Gemini.'); return; }
+  const ac = new AbortController(); state.abort = ac;
   state.busy = 'Test de la traduction…'; render();
   try{
-    const r = await translate(key, { title: 'Le joueur de oud' });
+    const r = await translate(key, { title: 'Le joueur de oud' }, { signal: ac.signal });
     if(!r.titleEn) throw new Error('empty');
     setKey(key); state.settings.gemini = ''; refreshFlags();
-    state.busy = ''; render(); showToast(`Traduction activée : « ${r.titleEn} »`, 'ok');
+    const info = getLastInfo();
+    state.abort = null; state.busy = ''; render();
+    showToast(`Traduction activée (${info.model}, ${(info.ms / 1000).toFixed(1)} s) : « ${r.titleEn} »`, 'ok', 8000);
     translatePending();
-  }catch(e){ state.busy = ''; render(); showToast(friendlyTr(e)); }
+  }catch(e){
+    state.abort = null; state.busy = ''; render();
+    if(e.cancelled){ showToast('Test annulé.'); return; }
+    const detail = e.status ? ` [${e.status}${e.detail ? ' — ' + String(e.detail).slice(0, 110) : ''}]` : '';
+    showToast(friendlyTr(e) + detail, '', 10000);
+  }
 }
 
 /* ---------- réglages : statistiques ---------- */
@@ -323,6 +332,7 @@ root.addEventListener('click', async (ev) => {
   else if(act === 'go-trlist'){ state.view = 'trlist'; render(); }
   else if(act === 'go-stats'){ state.done = null; state.draft = null; state.view = 'stats'; loadStatsNow(); }
   else if(act === 'stats-reload') loadStatsNow();
+  else if(act === 'cancel-busy'){ if(state.abort) state.abort.abort(); }
   else if(act === 'save-gemini') saveGemini();
   else if(act === 'save-gc') saveGc();
   else if(act === 'tr-edit') openTr(id);
