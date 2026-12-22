@@ -79,6 +79,8 @@ function open(art, { updateHistory = true } = {}){
   lightbox.classList.add('flex');
   document.body.style.overflow = 'hidden';
   if(updateHistory) pushArtworkURL(art);
+  // Statistiques : compte l'ouverture du tableau (si GoatCounter est actif)
+  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'tableau/' + art.id, title: art.titleFr || art.id, event: true }); }catch(_){}
 }
 
 function close({ updateHistory = true } = {}){

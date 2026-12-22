@@ -16,6 +16,7 @@ const tabbar = (active) => `
   <nav class="tabbar" aria-label="Menu">
     <button class="tab ${active === 'list' ? 'on' : ''}" data-act="go-list">${icon('image', 28)}<span>Mes tableaux</span></button>
     <button class="tab add" data-act="new">${icon('circle-plus', 28)}<span>Ajouter</span></button>
+    <button class="tab ${active === 'stats' ? 'on' : ''}" data-act="go-stats">${icon('chart-column', 28)}<span>Visites</span></button>
   </nav>`;
 
 export function setup(){
@@ -34,7 +35,7 @@ export function setup(){
 function thumbSrc(state, a){ return state.thumbs[a.id] || (SITE_BASE + a.thumb); }
 
 function item(state, a, i, n){
-  const chips = a.sold ? `<span class="chip sold">Vendu</span>` : '';
+  const chips = (a.sold ? `<span class="chip sold">Vendu</span>` : '') + (a.needsTranslation ? `<span class="chip wait">Traduction en attente</span>` : '');
   const price = esc(a.price || '');
   const thumb = `<span class="thumb">${icon('image', 26)}<img src="${esc(thumbSrc(state, a))}" alt="" loading="lazy" onerror="this.remove()"></span>`;
   if(state.order){
@@ -62,7 +63,7 @@ export function list(state){
     ${state.order
       ? `<button class="round light" aria-label="Annuler" data-act="order-cancel">${icon('x', 22)}</button>`
       : `<button class="round light" aria-label="Changer l’ordre" data-act="order-start">${icon('arrow-up-down', 22)}</button>
-         <button class="round light" aria-label="Se déconnecter" data-act="logout">${icon('log-out', 22)}</button>`}
+         <button class="round light" aria-label="Réglages" data-act="go-settings">${icon('settings', 22)}</button>`}
   </div></header>
   <main class="screen with-tabs">
     ${state.order ? `<p class="notice">${icon('arrow-up-down', 20)} Utilisez les flèches, puis touchez « Enregistrer l’ordre ».</p>` : ''}
@@ -198,3 +199,101 @@ export const priceModal = (p) => `
     <button class="btn ok" data-act="price-save">${icon('check', 24)} Enregistrer</button>
     <button class="btn ghost" data-act="price-cancel">Annuler</button>
   </div></div>`;
+
+/* ---- Réglages ---- */
+const back = (title) => `
+  <header class="top"><div class="top-in">
+    <button class="round light" aria-label="Retour" data-act="go-list">${icon('chevron-left', 24)}</button>
+    <h1 class="display">${title}</h1><span class="spacer"></span>
+  </div></header>`;
+
+export function settings(state){
+  const s = state.settings, pending = state.list.filter(a => a.needsTranslation).length;
+  return `${back('Réglages')}
+  <main class="screen form">
+    <section class="sec">
+      <div class="sec-h"><span class="sec-ic">${icon('languages', 22)}</span><label>Traduction automatique</label>${s.hasGemini ? `<span class="ok-pill">${icon('check', 16)} Active</span>` : ''}</div>
+      <p class="help">Clé gratuite Google Gemini. Elle reste sur cet appareil.</p>
+      <label class="field wide">${icon('key-round', 22)}<input type="password" data-field="gemini" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${s.hasGemini ? '•••••••• (déjà enregistrée)' : 'Clé Gemini'}" value="${esc(s.gemini)}"></label>
+      <button class="btn primary" data-act="save-gemini">${icon('sparkles', 22)} Enregistrer et tester</button>
+    </section>
+    <button class="btn ghost big" data-act="go-trlist">${icon('languages', 22)} Vérifier les traductions${pending ? ` <span class="count">${pending}</span>` : ''}</button>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-ic">${icon('chart-column', 22)}</span><label>Statistiques des visites</label>${s.hasGc ? `<span class="ok-pill">${icon('check', 16)} Actif</span>` : ''}</div>
+      <p class="help">Compte gratuit sur goatcounter.com. Le code est le début de l’adresse : <b>lina</b>.goatcounter.com.</p>
+      <label class="mini"><span>Code GoatCounter</span><div class="unit"><input data-field="gcCode" value="${esc(s.gcCode)}" placeholder="lina" autocapitalize="off" spellcheck="false"></div></label>
+      <label class="mini wide"><span>Clé API (lecture)</span><div class="unit"><input type="password" data-field="gcKey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.gcKey)}" placeholder="${s.hasGc ? '•••••••• (déjà enregistrée)' : 'Clé API'}"></div></label>
+      <button class="btn primary" data-act="save-gc">${icon('check', 22)} Enregistrer</button>
+    </section>
+
+    <button class="btn danger-ghost" data-act="logout">${icon('log-out', 22)} Se déconnecter</button>
+  </main>`;
+}
+
+/* ---- Vérifier / corriger les traductions ---- */
+export function trlist(state){
+  const arts = state.list.filter(a => a.category !== 'triptyques');
+  const ok = (x) => x ? `<span class="chip good">✓</span>` : `<span class="chip wait">—</span>`;
+  return `${back('Traductions')}
+  <main class="screen">
+    <ul class="cards">${arts.map(a => `
+      <li class="card" data-act="tr-edit" data-id="${esc(a.id)}" role="button" tabindex="0">
+        <span class="meta"><strong>${esc(a.titleFr || a.id)}</strong>
+          <span class="langs"><small>EN</small>${ok(a.titleEn && a.descEn !== undefined && (a.titleEn))}<small>AR</small>${ok(a.titleAr)}</span></span>
+        <span class="round pen">${icon('pencil', 22)}</span></li>`).join('')}</ul>
+  </main>`;
+}
+
+export function tredit(state){
+  const t = state.trDraft;
+  return `${back('Traduction').replace('data-act="go-list"', 'data-act="go-trlist"')}
+  <main class="screen form">
+    <section class="sec fr"><div class="sec-h"><label>Français</label></div><strong class="frt">${esc(t.titleFr)}</strong><p class="frd">${esc(t.descFr)}</p></section>
+    <button class="btn primary" data-act="tr-auto">${icon('sparkles', 22)} Retraduire automatiquement</button>
+    <section class="sec">
+      <div class="sec-h"><span class="sec-ic">${icon('languages', 22)}</span><label>English</label><span class="pen-badge">${icon('pencil', 18)}</span></div>
+      <input class="big-input" data-field="titleEn" value="${esc(t.titleEn)}" placeholder="Title" dir="ltr">
+      <textarea class="big-input area" data-field="descEn" rows="6" placeholder="Description" dir="ltr">${esc(t.descEn)}</textarea>
+    </section>
+    <section class="sec">
+      <div class="sec-h"><span class="sec-ic">${icon('languages', 22)}</span><label>العربية</label><span class="pen-badge">${icon('pencil', 18)}</span></div>
+      <input class="big-input ar" data-field="titleAr" value="${esc(t.titleAr)}" placeholder="العنوان" dir="rtl">
+      <textarea class="big-input area ar" data-field="descAr" rows="6" placeholder="الوصف" dir="rtl">${esc(t.descAr)}</textarea>
+    </section>
+  </main>
+  <footer class="cta"><button class="btn ok" data-act="tr-save">${icon('check', 24)} Enregistrer</button></footer>`;
+}
+
+/* ---- Visites ---- */
+export function stats(state){
+  const s = state.stats;
+  let body;
+  if(!state.settings.hasGc){
+    body = `<div class="empty">${icon('chart-column', 56)}<h2 class="display">Pas encore de statistiques</h2>
+      <p class="muted">Créez un compte gratuit sur goatcounter.com, puis entrez le code dans les réglages.</p>
+      <button class="btn primary" data-act="go-settings">${icon('settings', 22)} Ouvrir les réglages</button></div>`;
+  }else if(s.loading){
+    body = `<div class="empty"><i class="spin"></i><p class="muted">Chargement…</p></div>`;
+  }else if(s.error){
+    body = `<div class="empty">${icon('circle-alert', 56)}<h2 class="display">Chiffres indisponibles</h2>
+      <p class="muted">${esc(s.error)}</p>
+      <a class="btn primary" href="https://${esc(s.code)}.goatcounter.com" target="_blank" rel="noopener">${icon('external-link', 22)} Ouvrir mes statistiques</a>
+      <button class="btn ghost" data-act="stats-reload">Réessayer</button></div>`;
+  }else{
+    const max = Math.max(1, ...s.days.map(d => d.n));
+    body = `
+      <div class="kpis">
+        <div class="kpi"><b>${s.today}</b><span>Aujourd’hui</span></div>
+        <div class="kpi"><b>${s.week}</b><span>7 jours</span></div>
+        <div class="kpi"><b>${s.month}</b><span>30 jours</span></div>
+      </div>
+      <section class="sec"><div class="sec-h"><span class="sec-ic">${icon('chart-column', 22)}</span><label>Visiteurs par jour</label></div>
+        <div class="bars">${s.days.map(d => `<i title="${esc(d.day)} : ${d.n}" style="height:${Math.max(3, Math.round(d.n / max * 100))}%"></i>`).join('')}</div></section>
+      ${s.top.length ? `<section class="sec"><div class="sec-h"><span class="sec-ic">${icon('eye', 22)}</span><label>Tableaux les plus vus</label></div>
+        <ol class="rank">${s.top.map(t => `<li><span>${esc(t.title)}</span><b>${t.n}</b></li>`).join('')}</ol></section>` : ''}
+      <a class="btn ghost" href="https://${esc(s.code)}.goatcounter.com" target="_blank" rel="noopener">${icon('external-link', 22)} Tous les détails</a>`;
+  }
+  return `<header class="top"><div class="top-in"><h1 class="display">Visites</h1>${state.settings.hasGc ? `<button class="round light" aria-label="Actualiser" data-act="stats-reload">${icon('refresh-cw', 22)}</button>` : ''}</div></header>
+  <main class="screen with-tabs">${body}</main>${tabbar('stats')}`;
+}

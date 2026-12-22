@@ -94,3 +94,27 @@ export async function updateArtworks(token, message, mutate){
     }
   }
 }
+
+/* Publie des fichiers quelconques en une seule fois (texte : { path, text } ; image : { path, blob }) */
+export async function commitFiles(token, message, files){
+  for(let attempt = 0; attempt < 3; attempt++){
+    const head = await getHead(token);
+    const entries = [];
+    for(const f of files){
+      const b = f.text !== undefined
+        ? await api(token, 'POST', '/git/blobs', { content: f.text, encoding: 'utf-8' })
+        : await api(token, 'POST', '/git/blobs', { content: await blobToBase64(f.blob), encoding: 'base64' });
+      entries.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+    }
+    const tree = await api(token, 'POST', '/git/trees', { base_tree: head.treeSha, tree: entries });
+    const commit = await api(token, 'POST', '/git/commits', { message, tree: tree.sha, parents: [head.commitSha] });
+    try{ await api(token, 'PATCH', `/git/refs/heads/${BRANCH}`, { sha: commit.sha }); return; }
+    catch(e){ if((e.status === 422 || e.status === 409) && attempt < 2) continue; throw e; }
+  }
+}
+
+/* Lit un fichier JSON du dépôt (null s'il n'existe pas encore) */
+export async function readJsonOrNull(token, path){
+  try{ return JSON.parse(await rawText(token, path, BRANCH)); }
+  catch(e){ if(e.status === 404) return null; throw e; }
+}

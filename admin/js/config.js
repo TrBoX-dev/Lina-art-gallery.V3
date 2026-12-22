@@ -14,3 +14,8 @@ export const CATEGORIES = [
   { id: 'paysages',   emoji: '🌊', label: 'Paysages' },
   { id: 'moderne',    emoji: '👩', label: 'Portraits' }
 ];
+
+/* Clés propres à chaque appareil (jamais envoyées sur GitHub) */
+export const GEMINI_KEY_STORE = 'lina_admin_gemini';
+export const GC_KEY_STORE = 'lina_admin_gc_key';
+export const SETTINGS_PATH = 'data/settings.json';

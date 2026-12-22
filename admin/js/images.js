@@ -39,7 +39,7 @@ async function pickFormat(canvas){
 
 export async function processPhoto(file){
   const img = await loadImage(file);
-  const big = scaled(img, img.naturalWidth, img.naturalHeight, 0, 1600);
+  const big = scaled(img, img.naturalWidth, img.naturalHeight, 0, 1200);
   const ext = await pickFormat(big);
   const thumb = scaled(big, big.width, big.height, 600, 0);
   const [bigBlob, thumbBlob] = await Promise.all([encode(big, ext), encode(thumb, ext)]);
