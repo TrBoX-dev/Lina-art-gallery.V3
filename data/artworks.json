@@ -484,16 +484,17 @@
   },
   {
     "id": "sahara-silhouette",
-    "category": "desert",
+    "category": "patrimoine",
     "img": "images/paintings/sahara-silhouette.webp",
     "thumb": "images/paintings/thumbs/sahara-silhouette.webp",
     "titleEn": "Traditional Musical Evening in the Lounge",
     "titleFr": "Séance de Musique Traditionnelle Dans le Salon",
     "titleAr": "جلسة أنس موسيقية بالزي التقليدي",
-    "dims": "90 x 70 cm",
+    "dims": "90 × 70 cm",
     "price": "1 199 DT",
     "descEn": "Original painting depicting a warm traditional interior scene, featuring two women in historic attire playing the oud. Signed at the bottom left with a gold frame.",
     "descFr": "Peinture originale capturant une scène d'intérieur traditionnelle chaleureuse, avec deux femmes en tenue d'époque jouant du oud. Signée en bas à gauche avec un cadre doré.",
-    "descAr": "AR: لوحة زيتية أصلية تجسد الأجواء التراثية الدافئة داخل صالون تقليدي، حيث تعزف امرأة على العود برفقة أخرى بالأزياء التونسية التقليدية والستائر الفاخرة. موقعة في أسفل اليسار ومؤطرة بإطار ذهبي أنيق."
+    "descAr": "AR: لوحة زيتية أصلية تجسد الأجواء التراثية الدافئة داخل صالون تقليدي، حيث تعزف امرأة على العود برفقة أخرى بالأزياء التونسية التقليدية والستائر الفاخرة. موقعة في أسفل اليسار ومؤطرة بإطار ذهبي أنيق.",
+    "sold": false
   }
 ]
