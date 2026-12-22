@@ -123,11 +123,12 @@
     "titleEn": "The Woman in Sefseri",
     "titleFr": "La Femme au Sefseri",
     "titleAr": "المرأة بالسفساري",
-    "dims": "80 × 100cm",
+    "dims": "80 × 100 cm",
     "price": "2 499 DT",
     "descEn": "Wrapped in the traditional white Sefseri veil, a woman's silhouette embodies the quiet elegance and heritage of Tunisian dress.",
     "descFr": "Enveloppée dans le sefseri blanc traditionnel, la silhouette d'une femme incarne l'élégance discrète et le patrimoine du vêtement tunisien.",
-    "descAr": "ملتفة بالسفساري الأبيض التقليدي، تجسد ظلال امرأة الأناقة الهادئة وتراث اللباس التونسي."
+    "descAr": "ملتفة بالسفساري الأبيض التقليدي، تجسد ظلال امرأة الأناقة الهادئة وتراث اللباس التونسي.",
+    "sold": false
   },
   {
     "id": "desert-camel-woman",
