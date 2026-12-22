@@ -42,21 +42,6 @@
     "descAr": "اللوحة الثالثة من الثلاثية — أناقة برتقالية بزخارف هندسية، تحمل بيدها زهرة لسان الثور البيضاء بلطف."
   },
   {
-    "id": "au-cur-de-la-medina",
-    "category": "patrimoine",
-    "img": "images/paintings/au-cur-de-la-medina.jpg",
-    "thumb": "images/paintings/thumbs/au-cur-de-la-medina.jpg",
-    "titleEn": "In the Heart of the Medina",
-    "titleFr": "Au cœur de la médina",
-    "titleAr": "في قلب المدينة العتيقة",
-    "dims": "80 × 100 cm",
-    "price": "999 DT",
-    "descEn": "This artwork depicts a traditional alleyway with oriental accents, brought to life by two women dressed in traditional attire. In the foreground, the cobblestones, ochre facades, colorful fabrics, and artisanal storefronts compose an authentic setting. In the background, the archways, lush vegetation, and the green-roofed minaret stand out against a luminous blue sky. The harmony of warm colors and architectural details evokes the richness of Tunisian heritage, tradition, and the gentleness of daily life.",
-    "descFr": "Cette œuvre représente une ruelle traditionnelle aux accents orientaux, animée par la présence de deux femmes vêtues d’habits traditionnels. Au premier plan, les pavés, les façades ocre, les étoffes colorées et les devantures artisanales composent un décor authentique. À l’arrière-plan, les arcades, la végétation luxuriante et le minaret à toiture verte se détachent sur un ciel bleu lumineux. L’harmonie des couleurs chaudes et des détails architecturaux évoque la richesse du patrimoine tunisien, la tradition et la douceur de la vie quotidienne.",
-    "descAr": "تجسد هذه اللوحة زقاقاً تقليدياً بلمسات شرقية، تضفي عليه الحيوية امرأتان مرتديتان أزياء تقليدية. في المقدمة، تشكل الأحجار المرصوفة، والواجهات ذات اللون الأصفر الترابي، والأقمشة الملونة، واجهات الحرفيين مشهداً أصيلاً. وفي الخلفية، تبرز الأقواس، والنباتات الكثيفة، والمئذنة ذات السقف الأخضر بوضوح أمام سماء زرقاء مشحونة بالضوء. يجسد انسجام الألوان الدافئة والتفاصيل المعمارية ثراء التراث التونسي وعراقة التقاليد وروعة الحياة اليومية وهدوءها.",
-    "sold": false
-  },
-  {
     "id": "l-art-du-tissage",
     "category": "patrimoine",
     "img": "images/paintings/l-art-du-tissage.webp",
@@ -69,6 +54,35 @@
     "descEn": "This painting depicts a Tunisian woman dressed in traditional attire, weaving a rug on a wooden loom. Around her, baskets filled with balls of wool and colorful rugs decorate the scene. In the background, the blue doors, arches, and tiles evoke traditional Tunisian architecture. This artwork highlights the beauty of Tunisian heritage and the expertise of its artisans.",
     "descFr": "Ce tableau représente une femme tunisienne vêtue d’une tenue traditionnelle, en train de tisser un tapis sur un métier en bois. Autour d’elle, des paniers remplis de pelotes de laine et des tapis colorés décorent la scène. À l’arrière-plan, les portes bleues, les arches et les faïences rappellent l’architecture traditionnelle tunisienne. Cette œuvre met en valeur la beauté du patrimoine tunisien et le savoir-faire des artisans.",
     "descAr": "تجسد هذه اللوحة امرأة تونسية ترتدي زيّاً تقليدياً وهي تنسج زربية على منوال خشبي. وتحيط بها سلال ممتلئة بكرات الصوف وزرابٍ ملونة تزين المشهد. وفي الخلفية، تذكرنا الأبواب الزرقاء والقباب والسراميك بالعمارة التونسية التقليدية. تسلط هذه العمل الفني الضوء على جمال التراث التونسي وبراعة الحرفيين.",
+    "sold": false
+  },
+  {
+    "id": "desert-rider",
+    "category": "desert",
+    "img": "images/paintings/desert-rider.webp",
+    "thumb": "images/paintings/thumbs/desert-rider.webp",
+    "titleEn": "The Caravan Rider",
+    "titleFr": "L'Esprit du Sahara",
+    "titleAr": "فارس القافلة",
+    "dims": "80 × 60 cm",
+    "price": "1 399 DT",
+    "descEn": "A rider in a white turban leads his caravan across golden dunes, a proud silhouette against a deep blue sky.",
+    "descFr": "Un cavalier au turban blanc mène sa caravane à travers les dunes dorées, silhouette fière face à un ciel bleu profond.",
+    "descAr": "فارس بعمامة بيضاء يقود قافلته عبر الكثبان الذهبية، بقامة شامخة أمام سماء زرقاء صافية."
+  },
+  {
+    "id": "au-cur-de-la-medina",
+    "category": "patrimoine",
+    "img": "images/paintings/au-cur-de-la-medina.jpg",
+    "thumb": "images/paintings/thumbs/au-cur-de-la-medina.jpg",
+    "titleEn": "In the Heart of the Medina",
+    "titleFr": "Au cœur de la médina",
+    "titleAr": "في قلب المدينة العتيقة",
+    "dims": "80 × 100 cm",
+    "price": "999 DT",
+    "descEn": "This artwork depicts a traditional alleyway with oriental accents, brought to life by two women dressed in traditional attire. In the foreground, the cobblestones, ochre facades, colorful fabrics, and artisanal storefronts compose an authentic setting. In the background, the archways, lush vegetation, and the green-roofed minaret stand out against a luminous blue sky. The harmony of warm colors and architectural details evokes the richness of Tunisian heritage, tradition, and the gentleness of daily life.",
+    "descFr": "Cette œuvre représente une ruelle traditionnelle aux accents orientaux, animée par la présence de deux femmes vêtues d’habits traditionnels. Au premier plan, les pavés, les façades ocre, les étoffes colorées et les devantures artisanales composent un décor authentique. À l’arrière-plan, les arcades, la végétation luxuriante et le minaret à toiture verte se détachent sur un ciel bleu lumineux. L’harmonie des couleurs chaudes et des détails architecturaux évoque la richesse du patrimoine tunisien, la tradition et la douceur de la vie quotidienne.",
+    "descAr": "تجسد هذه اللوحة زقاقاً تقليدياً بلمسات شرقية، تضفي عليه الحيوية امرأتان مرتديتان أزياء تقليدية. في المقدمة، تشكل الأحجار المرصوفة، والواجهات ذات اللون الأصفر الترابي، والأقمشة الملونة، واجهات الحرفيين مشهداً أصيلاً. وفي الخلفية، تبرز الأقواس، والنباتات الكثيفة، والمئذنة ذات السقف الأخضر بوضوح أمام سماء زرقاء مشحونة بالضوء. يجسد انسجام الألوان الدافئة والتفاصيل المعمارية ثراء التراث التونسي وعراقة التقاليد وروعة الحياة اليومية وهدوءها.",
     "sold": false
   },
   {
@@ -102,6 +116,20 @@
     "sold": false
   },
   {
+    "id": "femme-au-sefseri",
+    "category": "patrimoine",
+    "img": "images/paintings/femme-au-sefseri.webp",
+    "thumb": "images/paintings/thumbs/femme-au-sefseri.webp",
+    "titleEn": "The Woman in Sefseri",
+    "titleFr": "La Femme au Sefseri",
+    "titleAr": "المرأة بالسفساري",
+    "dims": "80 × 100cm",
+    "price": "2 499 DT",
+    "descEn": "Wrapped in the traditional white Sefseri veil, a woman's silhouette embodies the quiet elegance and heritage of Tunisian dress.",
+    "descFr": "Enveloppée dans le sefseri blanc traditionnel, la silhouette d'une femme incarne l'élégance discrète et le patrimoine du vêtement tunisien.",
+    "descAr": "ملتفة بالسفساري الأبيض التقليدي، تجسد ظلال امرأة الأناقة الهادئة وتراث اللباس التونسي."
+  },
+  {
     "id": "desert-camel-woman",
     "category": "desert",
     "img": "images/paintings/desert-camel-woman.webp",
@@ -116,18 +144,32 @@
     "descAr": "امرأة صحراوية ملتفة بأوشحتها، تقود جملها المزيّن تحت سماء ليلية تزينها خطوط زرقاء متموجة."
   },
   {
-    "id": "desert-rider",
-    "category": "desert",
-    "img": "images/paintings/desert-rider.webp",
-    "thumb": "images/paintings/thumbs/desert-rider.webp",
-    "titleEn": "The Caravan Rider",
-    "titleFr": "L'Esprit du Sahara",
-    "titleAr": "فارس القافلة",
+    "id": "free-gallop",
+    "category": "chevaux",
+    "img": "images/paintings/free-gallop.webp",
+    "thumb": "images/paintings/thumbs/free-gallop.webp",
+    "titleEn": "Powerful River Horse",
+    "titleFr": "Cheval Blanc Fort sur la Rivière",
+    "titleAr": "حصان النهر القوي",
+    "dims": "130 x 100 cm",
+    "price": "3 599 DT",
+    "descEn": "A unique, original oil painting capturing a majestic white horse rearing above a flowing river. The dynamic pose captures strength and freedom, set against a lush natural landscape with a forest and a clear blue sky. Signed and dated by the artist MAITHE in 2023. Presented in a classic, decorative silver frame.",
+    "descFr": "Une peinture à l'huile originale et unique capturant un majestueux cheval blanc cabré au-dessus d'une rivière en mouvement. La pose dynamique exprime la force et la liberté, se déroulant dans un paysage naturel luxuriant avec une forêt et un ciel bleu clair. Signée et datée par l'artiste MAITHE en 2023. Présentée dans un cadre argenté classique.",
+    "descAr": "لوحة زيتية أصلية لحصان أبيض مهيب بجانب نهر جاري. موقعة من الفنانة مايثي (2026) مع إطار فضي."
+  },
+  {
+    "id": "medina-marchand",
+    "category": "patrimoine",
+    "img": "images/paintings/medina-marchand.webp",
+    "thumb": "images/paintings/thumbs/medina-marchand.webp",
+    "titleEn": "The Artisan of the Medina",
+    "titleFr": "L’Artisan de la Médina",
+    "titleAr": "حرفيُّ المدينة",
     "dims": "80 × 60 cm",
-    "price": "1 399 DT",
-    "descEn": "A rider in a white turban leads his caravan across golden dunes, a proud silhouette against a deep blue sky.",
-    "descFr": "Un cavalier au turban blanc mène sa caravane à travers les dunes dorées, silhouette fière face à un ciel bleu profond.",
-    "descAr": "فارس بعمامة بيضاء يقود قافلته عبر الكثبان الذهبية، بقامة شامخة أمام سماء زرقاء صافية."
+    "price": "1 499 DT",
+    "descEn": "An elderly craftsman in a red chechia sits cross-legged in his tiled shop, working leather by hand beneath a wrought-iron archway open to the medina.",
+    "descFr": "Un artisan âgé coiffé d'une chéchia rouge, assis en tailleur dans son échoppe carrelée, travaille le cuir à la main sous une arcade en fer forgé ouverte sur la médina.",
+    "descAr": "حرفي مسن يرتدي الشاشية الحمراء، جالساً على الأرض المزخرفة بالزليج في دكانه، يشتغل الجلد بيديه تحت قوس من الحديد المطاوع يطل على المدينة العتيقة."
   },
   {
     "id": "bedouin-grinding",
@@ -144,6 +186,34 @@
     "descAr": "داخل الخيمة التقليدية، تطحن امرأة بدوية متزينة بالحلي الذهبية الحَبّ بحركة موروثة، محاطة بجرار من الفخار."
   },
   {
+    "id": "rearing-horse",
+    "category": "chevaux",
+    "img": "images/paintings/rearing-horse.webp",
+    "thumb": "images/paintings/thumbs/rearing-horse.webp",
+    "titleEn": "Flight of the Wild One",
+    "titleFr": "La Force et l’Élégance",
+    "titleAr": "انطلاقة الجواد",
+    "dims": "130 × 100 cm",
+    "price": "3 599 DT",
+    "descEn": "A chestnut horse rears gracefully amid dry grasses, mane in the wind, capturing a moment of pure energy.",
+    "descFr": "Un cheval alezan se cabre avec grâce dans les herbes sèches, crinière au vent, capturant un instant de pure énergie.",
+    "descAr": "جواد كستنائي ينتصب برشاقة وسط الأعشاب الجافة، وعرفه يتطاير مع الريح، في لحظة طاقة خالصة."
+  },
+  {
+    "id": "veiled-gold-arch",
+    "category": "patrimoine",
+    "img": "images/paintings/veiled-gold-arch.webp",
+    "thumb": "images/paintings/thumbs/veiled-gold-arch.webp",
+    "titleEn": "Veiled in Gold",
+    "titleFr": "Voilées d'Or",
+    "titleAr": "متشحتان بالذهب",
+    "dims": "80 × 60 cm",
+    "price": "1 199 DT",
+    "descEn": "Two figures wrapped in traditional white veils pass beneath a monumental golden archway, their silhouettes dissolving into warm desert light.",
+    "descFr": "Deux silhouettes enveloppées de voiles blancs traditionnels passent sous une arche monumentale dorée, se fondant dans une chaude lumière désertique.",
+    "descAr": "سيدتان ملتفتان بأوشحة بيضاء تقليدية تعبران تحت قوس ذهبي ضخم، وتذوب ظلالهما في ضوء صحراوي دافئ."
+  },
+  {
     "id": "medina-camels",
     "category": "patrimoine",
     "img": "images/paintings/medina-camels.webp",
@@ -156,20 +226,6 @@
     "descEn": "A lively scene before a mashrabiya gate of the medina, camels and merchants animating the rhythm of the old quarter.",
     "descFr": "Une scène animée devant une porte moucharabieh de la médina, chameaux et marchands rythmant la vie du quartier ancien.",
     "descAr": "مشهد نابض بالحياة أمام باب مشربية بالمدينة العتيقة، حيث تُثري الجمال والتجار إيقاع الحي القديم."
-  },
-  {
-    "id": "medina-marchand",
-    "category": "patrimoine",
-    "img": "images/paintings/medina-marchand.webp",
-    "thumb": "images/paintings/thumbs/medina-marchand.webp",
-    "titleEn": "The Artisan of the Medina",
-    "titleFr": "L’Artisan de la Médina",
-    "titleAr": "حرفيُّ المدينة",
-    "dims": "80 × 60 cm",
-    "price": "1 499 DT",
-    "descEn": "An elderly craftsman in a red chechia sits cross-legged in his tiled shop, working leather by hand beneath a wrought-iron archway open to the medina.",
-    "descFr": "Un artisan âgé coiffé d'une chéchia rouge, assis en tailleur dans son échoppe carrelée, travaille le cuir à la main sous une arcade en fer forgé ouverte sur la médina.",
-    "descAr": "حرفي مسن يرتدي الشاشية الحمراء، جالساً على الأرض المزخرفة بالزليج في دكانه، يشتغل الجلد بيديه تحت قوس من الحديد المطاوع يطل على المدينة العتيقة."
   },
   {
     "id": "medina-artisanes",
@@ -198,20 +254,6 @@
     "descEn": "Three horses galloping, kicking up golden dust beneath a stormy sky — an ode to freedom and animal power.",
     "descFr": "Trois chevaux au galop soulevant la poussière dorée sous un ciel d'orage — une ode à la liberté et à la puissance animale.",
     "descAr": "ثلاثة خيول تعدو رافعة الغبار الذهبي تحت سماء عاصفة — تمجيد للحرية والقوة الحيوانية."
-  },
-  {
-    "id": "rearing-horse",
-    "category": "chevaux",
-    "img": "images/paintings/rearing-horse.webp",
-    "thumb": "images/paintings/thumbs/rearing-horse.webp",
-    "titleEn": "Flight of the Wild One",
-    "titleFr": "La Force et l’Élégance",
-    "titleAr": "انطلاقة الجواد",
-    "dims": "130 × 100 cm",
-    "price": "3 599 DT",
-    "descEn": "A chestnut horse rears gracefully amid dry grasses, mane in the wind, capturing a moment of pure energy.",
-    "descFr": "Un cheval alezan se cabre avec grâce dans les herbes sèches, crinière au vent, capturant un instant de pure énergie.",
-    "descAr": "جواد كستنائي ينتصب برشاقة وسط الأعشاب الجافة، وعرفه يتطاير مع الريح، في لحظة طاقة خالصة."
   },
   {
     "id": "alley-blue-door",
@@ -312,20 +354,6 @@
     "descAr": "متشحة بصدرية مطرزة بعناية وتنورة أرجوانية منسدلة، تشعل امرأة المبخرة تحت قوس أندلسي مخطط."
   },
   {
-    "id": "veiled-gold-arch",
-    "category": "patrimoine",
-    "img": "images/paintings/veiled-gold-arch.webp",
-    "thumb": "images/paintings/thumbs/veiled-gold-arch.webp",
-    "titleEn": "Veiled in Gold",
-    "titleFr": "Voilées d'Or",
-    "titleAr": "متشحتان بالذهب",
-    "dims": "80 × 60 cm",
-    "price": "1 199 DT",
-    "descEn": "Two figures wrapped in traditional white veils pass beneath a monumental golden archway, their silhouettes dissolving into warm desert light.",
-    "descFr": "Deux silhouettes enveloppées de voiles blancs traditionnels passent sous une arche monumentale dorée, se fondant dans une chaude lumière désertique.",
-    "descAr": "سيدتان ملتفتان بأوشحة بيضاء تقليدية تعبران تحت قوس ذهبي ضخم، وتذوب ظلالهما في ضوء صحراوي دافئ."
-  },
-  {
     "id": "spice-grinder",
     "category": "patrimoine",
     "img": "images/paintings/spice-grinder.webp",
@@ -368,20 +396,6 @@
     "descAr": "بائع متجول يقف بفخر بجانب عربته المليئة بالدلاع الناضج، في مشهد مألوف من أسواق الصيف التونسية بألوان دافئة مشمسة."
   },
   {
-    "id": "femme-au-sefseri",
-    "category": "patrimoine",
-    "img": "images/paintings/femme-au-sefseri.webp",
-    "thumb": "images/paintings/thumbs/femme-au-sefseri.webp",
-    "titleEn": "The Woman in Sefseri",
-    "titleFr": "La Femme au Sefseri",
-    "titleAr": "المرأة بالسفساري",
-    "dims": "80 × 100cm",
-    "price": "2 499 DT",
-    "descEn": "Wrapped in the traditional white Sefseri veil, a woman's silhouette embodies the quiet elegance and heritage of Tunisian dress.",
-    "descFr": "Enveloppée dans le sefseri blanc traditionnel, la silhouette d'une femme incarne l'élégance discrète et le patrimoine du vêtement tunisien.",
-    "descAr": "ملتفة بالسفساري الأبيض التقليدي، تجسد ظلال امرأة الأناقة الهادئة وتراث اللباس التونسي."
-  },
-  {
     "id": "preparation-couscous",
     "category": "patrimoine",
     "img": "images/paintings/preparation-couscous.webp",
@@ -422,20 +436,6 @@
     "descEn": "Original painting celebrating Tunisian heritage, depicting an oud player in traditional attire in a classic courtyard. Signed by LINA.TR (2022) with a gold frame.",
     "descFr": "Peinture originale célébrant le patrimoine tunisien, représentant un joueur de oud en tenue traditionnelle dans un patio traditionnel. Signée par LINA.TR (2022) avec un cadre doré.",
     "descAr": "لوحة أصلية تجسد التراث التونسي لعازف عود بالزي التقليدي (الجبة والشاشية) داخل فناء تقليدي مزين بالزليج والأزهار. موقعة من الفنانة LINA.TR (2022) ومؤطرة بإطار ذهبي."
-  },
-  {
-    "id": "free-gallop",
-    "category": "chevaux",
-    "img": "images/paintings/free-gallop.webp",
-    "thumb": "images/paintings/thumbs/free-gallop.webp",
-    "titleEn": "Powerful River Horse",
-    "titleFr": "Cheval Blanc Fort sur la Rivière",
-    "titleAr": "حصان النهر القوي",
-    "dims": "130 x 100 cm",
-    "price": "3 599 DT",
-    "descEn": "A unique, original oil painting capturing a majestic white horse rearing above a flowing river. The dynamic pose captures strength and freedom, set against a lush natural landscape with a forest and a clear blue sky. Signed and dated by the artist MAITHE in 2023. Presented in a classic, decorative silver frame.",
-    "descFr": "Une peinture à l'huile originale et unique capturant un majestueux cheval blanc cabré au-dessus d'une rivière en mouvement. La pose dynamique exprime la force et la liberté, se déroulant dans un paysage naturel luxuriant avec une forêt et un ciel bleu clair. Signée et datée par l'artiste MAITHE en 2023. Présentée dans un cadre argenté classique.",
-    "descAr": "لوحة زيتية أصلية لحصان أبيض مهيب بجانب نهر جاري. موقعة من الفنانة مايثي (2026) مع إطار فضي."
   },
   {
     "id": "gaze-of-africa",
