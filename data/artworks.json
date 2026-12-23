@@ -90,9 +90,9 @@
     "category": "patrimoine",
     "img": "images/paintings/charme-de-sidi-bou-said-2.jpg",
     "thumb": "images/paintings/thumbs/charme-de-sidi-bou-said-2.jpg",
-    "titleEn": "The Charm of Sidi Bou Said",
-    "titleFr": "Charme de Sidi Bou Saïd'..",
-    "titleAr": "سحر سيدي بوسعيد",
+    "titleEn": "",
+    "titleFr": "L’Éclat Bleu de Sidi Bou Saïd",
+    "titleAr": "",
     "dims": "70 × 90 cm",
     "price": "949 DT",
     "descEn": "This artwork depicts a traditional Mediterranean alleyway, lined with whitewashed houses adorned with intricately crafted blue doors and windows. In the foreground, two figures in traditional attire bring the scene to life, surrounded by flowerpots and lush vegetation. In the background, the facades, sculpted balconies, and blossoming trees compose a harmonious setting. Dominated by blue, white, and ochre, the palette evokes a gentle way of life, the authenticity of architectural heritage, and the serenity of Tunisian villages.",
@@ -101,7 +101,8 @@
     "sold": false,
     "categories": [
       "patrimoine"
-    ]
+    ],
+    "needsTranslation": true
   },
   {
     "id": "charme-de-sidi-bou-said",
