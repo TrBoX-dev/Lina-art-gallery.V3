@@ -91,14 +91,17 @@
     "img": "images/paintings/charme-de-sidi-bou-said-2.jpg",
     "thumb": "images/paintings/thumbs/charme-de-sidi-bou-said-2.jpg",
     "titleEn": "The Charm of Sidi Bou Said",
-    "titleFr": "Charme de Sidi Bou Saïd",
+    "titleFr": "Charme de Sidi Bou Saïd'..",
     "titleAr": "سحر سيدي بوسعيد",
     "dims": "70 × 90 cm",
     "price": "949 DT",
     "descEn": "This artwork depicts a traditional Mediterranean alleyway, lined with whitewashed houses adorned with intricately crafted blue doors and windows. In the foreground, two figures in traditional attire bring the scene to life, surrounded by flowerpots and lush vegetation. In the background, the facades, sculpted balconies, and blossoming trees compose a harmonious setting. Dominated by blue, white, and ochre, the palette evokes a gentle way of life, the authenticity of architectural heritage, and the serenity of Tunisian villages.",
     "descFr": "Cette œuvre représente une ruelle traditionnelle aux accents méditerranéens, bordée de maisons blanchies à la chaux, ornées de portes et de fenêtres bleues finement travaillées. Au premier plan, deux personnages en tenue traditionnelle animent la scène, entourés de pots de fleurs et d’une végétation luxuriante. À l’arrière-plan, les façades, les balcons sculptés et les arbres fleuris composent un décor harmonieux. Dominée par le bleu, le blanc et l’ocre, la palette évoque la douceur de vivre, l’authenticité du patrimoine architectural et la sérénité des villages tunisiens.",
     "descAr": "تجسد هذه اللوحة زقاقاً تقليدياً بلمسات متوسطية، تصطف على جانبيه بيوت بيضاء مطلية بالجير، تزيّنها أبواب ونوافذ زرقاء دقيقة الصنع. وفي المقدمة، تبث شخصيتان بزي تقليدي الحياة في المشهد، تحيط بهما أصص الزهور والنباتات الوارفة. وفي الخلفية، تتناغم الواجهات والشرفات المنحوتة والأشجار المزهرة لتشكل مشهداً متكاملاً. تطغى على اللوحة درجات الأزرق والأبيض والأصفر المغرة، لتستحضر سحر العيش الهادئ، وأصالة التراث المعماري، وسكينة القرى التونسية.",
-    "sold": false
+    "sold": false,
+    "categories": [
+      "patrimoine"
+    ]
   },
   {
     "id": "charme-de-sidi-bou-said",
