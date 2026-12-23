@@ -2,6 +2,11 @@
 import { DEFAULT_LANG } from './config.js';
 
 let translations = {};
+let vars = { price: '' };
+
+/* Valeurs insérées dans les textes ({price} = prix du triptyque, modifiable depuis l'administration) */
+export const setVars = (v) => { vars = { ...vars, ...v }; };
+export const priceText = () => (currentLang === 'ar' ? String(vars.price || '').replace(/\s*DT$/i, ' د.ت') : String(vars.price || ''));
 let currentLang = DEFAULT_LANG;
 
 export const getLang = () => currentLang;
@@ -19,7 +24,7 @@ export function applyTranslations(){
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const val = translations[currentLang][el.getAttribute('data-i18n')];
-    if(val !== undefined) el.innerHTML = val;
+    if(val !== undefined) el.innerHTML = String(val).replace(/\{price\}/g, priceText());
   });
 
   document.querySelectorAll('.lang-btn').forEach(btn => {

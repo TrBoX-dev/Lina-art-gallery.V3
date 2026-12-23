@@ -3,6 +3,7 @@ import { WHATSAPP_NUMBER } from './config.js';
 import { getLang, langKey, t } from './i18n.js';
 import { revealObserver } from './ui.js';
 import { createIcons } from './icons.js';
+import { catsOf, catLabel, getCategories } from './categories.js';
 
 /* Les 3 panneaux du triptyque, dans l'ordre d'affichage */
 const TRIPTYCH_IDS = ["tp1", "tp2", "tp3"];
@@ -15,7 +16,7 @@ const arClass = () => getLang() === 'ar' ? '-ar' : '';
 function activeFilter(){
   return document.querySelector('#filterTabs .tab-pill.active')?.dataset.filter || 'all';
 }
-const matchesFilter = (category, filter) => filter === 'all' || category === filter;
+const matchesFilter = (cats, filter) => filter === 'all' || String(cats).split(' ').includes(filter);
 
 /* ---------- Triptyque ---------- */
 function renderTriptychCards(){
@@ -69,9 +70,9 @@ function renderGallery(){
     const title = titleOf(art);
     const card = document.createElement('div');
     card.className = 'gallery-item reveal in cursor-pointer group';
-    card.dataset.category = art.category;
+    card.dataset.category = catsOf(art).join(' ');
     card.dataset.artId = art.id;
-    if(!matchesFilter(art.category, filter)) card.classList.add('hide');
+    if(!matchesFilter(catsOf(art).join(' '), filter)) card.classList.add('hide');
     card.innerHTML = `
       <div class="frame-zoom rounded-2xl overflow-hidden painting-shadow relative">
         <img src="${art.thumb || art.img}" alt="${title}" loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover">
@@ -106,6 +107,24 @@ function updateCardTitles(){
   });
 }
 
+/* Les boutons de catégories viennent de data/categories.json (une catégorie sans tableau n'est pas affichée) */
+function renderFilterTabs(){
+  const wrap = document.getElementById('filterTabs');
+  wrap.querySelectorAll('[data-dyn]').forEach(b => b.remove());
+  const used = new Set(artworks.flatMap(catsOf));
+  getCategories().forEach(c => {
+    if(!used.has(c.id)) return;
+    const b = document.createElement('button');
+    b.className = 'tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase';
+    b.dataset.filter = c.id; b.dataset.dyn = '1';
+    b.textContent = catLabel(c.id);
+    wrap.appendChild(b);
+  });
+}
+function updateTabLabels(){
+  document.querySelectorAll('#filterTabs [data-dyn]').forEach(b => { b.textContent = catLabel(b.dataset.filter); });
+}
+
 function initFilters(){
   document.querySelectorAll('#filterTabs .tab-pill').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -125,9 +144,11 @@ export function initGallery(data){
   renderTriptychCards();
   updateTriptychWhatsappLink();
   renderGallery();
+  renderFilterTabs();
   updateTriptychSectionVisibility(activeFilter());
   initFilters();
   document.addEventListener('langchange', () => {
+    updateTabLabels();
     updateCardTitles();
     updateTriptychWhatsappLink();
   });

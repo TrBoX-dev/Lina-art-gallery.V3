@@ -2,9 +2,13 @@
 import * as gh from './github.js';
 import { processPhoto } from './images.js';
 import * as V from './views.js';
-import { TOKEN_KEY, SETTINGS_PATH } from './config.js';
+import { TOKEN_KEY, SETTINGS_PATH, CATEGORIES_PATH, DEFAULT_CATEGORIES } from './config.js';
 import { translate, getKey, setKey, getLastInfo } from './translate.js';
 import { loadStats, getGcKey, setGcKey } from './stats.js';
+import { slugify, normKey, dupIn, catsOf, num, fmtNum, fmtPrice, uniqueId } from './util.js';
+import { sharePageHtml, sharePagePath, shareImgPath, shareUrl, makeShareImage } from './share.js';
+import { SITE_BASE } from './config.js';
+import { initDnd } from './dnd.js';
 
 const root = document.getElementById('app');
 const store = {
@@ -16,21 +20,26 @@ const store = {
 try{ localStorage.setItem('skipgc', 't'); }catch(_){}
 
 const state = {
-  token: store.get(), list: [], view: 'list', order: null, draft: null, initial: '', priceEdit: null, step: 0, done: null,
-  busy: '', abort: null, confirm: null, toast: null, thumbs: {}, trDraft: null,
+  token: store.get(), list: [], categories: DEFAULT_CATEGORIES, view: 'list', filterCat: 'all',
+  order: null, orderInitial: [], orderDirty: false, barShown: false, barAnim: false,
+  draft: null, initial: '', priceEdit: null, step: 0, done: null,
+  busy: '', abort: null, confirm: null, toast: null, thumbs: {}, trDraft: null, catDraft: null,
+  dups: new Set(), triPrice: '999 DT', triPriceDraft: '999',
   settings: { gemini: '', gcCode: '', gcKey: '', hasGemini: !!getKey(), hasGc: false },
   stats: { code: '', loading: false, error: '', today: 0, week: 0, month: 0, days: [], top: [] }
 };
 const refreshFlags = () => { state.settings.hasGemini = !!getKey(); state.settings.hasGc = !!(state.settings.gcCode && getGcKey()); state.stats.code = state.settings.gcCode; };
+const recomputeDups = () => {
+  const m = new Map();
+  state.list.forEach(a => { const k = normKey(a.titleFr || ''); if(k){ (m.get(k) || m.set(k, []).get(k)).push(a.id); } });
+  state.dups = new Set([...m.values()].filter(ids => ids.length > 1).flat());
+};
+const setList = (l) => { state.list = l; recomputeDups(); };
 
-/* ---------- utilitaires ---------- */
-const slugify = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '-').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '') || 'tableau';
-const uniqueId = (base, list) => { let id = base, n = 2; while(list.some(a => a.id === id)) id = `${base}-${n++}`; return id; };
-const num = (v) => String(v).replace(',', '.').replace(/[^\d.]/g, '');
-const fmtNum = (v) => { const n = parseFloat(num(v)); return Number.isInteger(n) ? String(n) : String(n).replace('.', ','); };
-const fmtPrice = (v) => String(parseInt(String(v).replace(/\D/g, ''), 10)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DT';
-
+/* ---------- messages ---------- */
 function friendly(e){
+  if(e && e.duplicate) return `Ce nom existe déjà : « ${e.title} ». Choisissez un nom différent.`;
+  if(e && e.noCat) return `« ${e.title} » n’aurait plus aucune catégorie. Ajoutez-lui d’abord une autre catégorie.`;
   if(e && e.offline) return 'Pas de connexion internet. Réessayez.';
   if(e && e.status === 401) return 'Le code d’accès est invalide ou a expiré.';
   if(e && (e.status === 403 || e.status === 404)) return 'Accès refusé. Vérifiez le code d’accès.';
@@ -43,7 +52,6 @@ function friendlyTr(e){
   if(e && e.status === 429) return 'Limite gratuite atteinte. Réessayez plus tard.';
   return 'La traduction n’a pas fonctionné. Réessayez.';
 }
-
 function showToast(text, kind, ms = 4500){
   state.toast = { text, kind };
   render();
@@ -57,6 +65,9 @@ function screen(){
   if(state.draft) return state.draft.isNew ? V.wizard(state) : V.editForm(state);
   switch(state.view){
     case 'settings': return V.settings(state);
+    case 'cats': return V.cats(state);
+    case 'catedit': return V.catedit(state);
+    case 'tri': return V.tri(state);
     case 'trlist': return V.trlist(state);
     case 'tredit': return V.tredit(state);
     case 'stats': return V.stats(state);
@@ -64,32 +75,62 @@ function screen(){
   }
 }
 function render(){
+  // La barre « Enregistrer l'ordre » n'apparaît (avec animation) que lorsque l'ordre a vraiment changé
+  if(state.order){
+    state.orderDirty = JSON.stringify(state.order) !== JSON.stringify(state.orderInitial);
+    state.barAnim = state.orderDirty && !state.barShown;
+    state.barShown = state.orderDirty;
+  }
   const html = screen()
     + (state.priceEdit ? V.priceModal(state.priceEdit) : '') + (state.busy ? V.busy(state.busy, !!state.abort) : '')
     + (state.confirm ? V.confirmBox(state.confirm) : '') + (state.toast ? V.toast(state.toast) : '');
   root.innerHTML = html;
-  syncNext();
+  syncNext(); syncCat();
   if(state.priceEdit){ const q = document.getElementById('quickPrice'); if(q){ q.focus(); q.select(); } }
 }
 
+/* ---------- validation (titre unique, champs obligatoires) ---------- */
+function titleDup(){
+  const d = state.draft; if(!d) return null;
+  const t = d.titleFr.trim(); if(t.length < 2) return null;
+  if(!d.isNew){ const old = state.list.find(a => a.id === d.id); if(old && normKey(old.titleFr || '') === normKey(t)) return null; }
+  return dupIn(state.list, t, d.id);
+}
 function stepValid(){
   const d = state.draft; if(!d) return false;
-  if(!d.isNew) return !!(d.photo || d.existing) && d.titleFr.trim().length >= 2 && parseFloat(num(d.width)) > 0 && parseFloat(num(d.height)) > 0 && parseInt(String(d.price).replace(/\D/g, ''), 10) > 0 && !!d.category;
+  const photo = !!(d.photo || d.existing), title = d.titleFr.trim().length >= 2 && !titleDup();
+  const size = parseFloat(num(d.width)) > 0 && parseFloat(num(d.height)) > 0 && parseInt(String(d.price).replace(/\D/g, ''), 10) > 0;
+  if(!d.isNew) return d.tri ? (photo && title) : (photo && title && size && d.categories.length > 0);
   switch(V.STEPS[state.step].key){
-    case 'photo': return !!(d.photo || d.existing);
-    case 'title': return d.titleFr.trim().length >= 2;
-    case 'size':  return parseFloat(num(d.width)) > 0 && parseFloat(num(d.height)) > 0 && parseInt(String(d.price).replace(/\D/g, ''), 10) > 0;
-    case 'cat':   return !!d.category;
+    case 'photo': return photo;
+    case 'title': return title;
+    case 'size':  return size;
+    case 'cat':   return d.categories.length > 0;
     default:      return true;
   }
 }
-function syncNext(){ const b = document.getElementById('nextBtn'); if(b) b.disabled = !stepValid(); }
+function syncNext(){
+  const b = document.getElementById('nextBtn'); if(b) b.disabled = !stepValid();
+  const msg = document.getElementById('dupMsg');
+  if(msg){ const dup = titleDup(); msg.hidden = !dup; if(dup) msg.textContent = `Ce nom existe déjà : « ${dup.titleFr} ». Choisissez un nom différent.`; }
+}
+function catDup(){
+  const c = state.catDraft; if(!c) return null;
+  const k = normKey(c.fr); if(!k) return null;
+  return state.categories.find(x => x.id !== c.id && normKey(x.fr) === k) || null;
+}
+function syncCat(){
+  const b = document.getElementById('catSave'); if(!b) return;
+  const dup = catDup(), msg = document.getElementById('catDup');
+  if(msg){ msg.hidden = !dup; if(dup) msg.textContent = `Cette catégorie existe déjà : « ${dup.fr} ».`; }
+  b.disabled = state.catDraft.fr.trim().length < 2 || !!dup;
+}
 
 /* ---------- chargement ---------- */
 async function loadList(){
   state.busy = 'Chargement…'; render();
   try{
-    state.list = await gh.loadArtworks(state.token);
+    setList(await gh.loadArtworks(state.token));
   }catch(e){
     if(e.status === 401){ store.del(); state.token = ''; }
     state.busy = ''; render(); showToast(friendly(e)); return;
@@ -97,6 +138,9 @@ async function loadList(){
   try{
     const s = await gh.readJsonOrNull(state.token, SETTINGS_PATH);
     state.settings.gcCode = (s && s.goatcounter) || '';
+    state.triPrice = (s && s.triptychPrice) || '999 DT';
+    const c = await gh.readJsonOrNull(state.token, CATEGORIES_PATH);
+    if(Array.isArray(c) && c.length) state.categories = c;
   }catch(_){}
   refreshFlags();
   state.busy = ''; render();
@@ -106,25 +150,26 @@ async function loadList(){
 /* Traduit en arrière-plan les tableaux restés « en attente » (si la clé Gemini est enregistrée sur cet appareil) */
 async function translatePending(){
   const key = getKey(); if(!key) return;
-  const todo = state.list.filter(a => a.needsTranslation && a.category !== 'triptyques' && a.titleFr).slice(0, 8);
+  const todo = state.list.filter(a => a.needsTranslation && a.titleFr).slice(0, 8);
   if(!todo.length) return;
   state.busy = 'Traduction en cours…'; render();
   const results = {};
   for(const a of todo){
     const need = { title: a.titleFr }; if(a.descFr) need.desc = a.descFr;
     try{ results[a.id] = { r: await translate(key, need), fr: [a.titleFr, a.descFr || ''] }; }
-    catch(e){ if([400, 401, 403, 429].includes(e.status) || e instanceof TypeError) break; }
+    catch(e){ if([400, 401, 403].includes(e.status) || e instanceof TypeError) break; }
   }
   const ids = Object.keys(results);
   try{
     if(ids.length){
-      state.list = await gh.updateArtworks(state.token, 'Admin : traductions automatiques', (cur) => ({
+      const out = await gh.updateArtworks(state.token, 'Admin : traductions automatiques', (cur) => ({
         list: cur.map(x => {
           const r = results[x.id];
           if(!r || x.titleFr !== r.fr[0] || (x.descFr || '') !== r.fr[1]) return x;
           const y = { ...x, ...r.r }; delete y.needsTranslation; return y;
         }), files: []
       }));
+      setList(out.list);
     }
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); return; }
   state.busy = ''; render();
@@ -134,16 +179,17 @@ async function translatePending(){
 /* ---------- brouillon ---------- */
 function startNew(){
   state.toast = null; state.done = null; state.order = null; state.view = 'list';
-  state.draft = { isNew: true, id: null, titleFr: '', descFr: '', width: '', height: '', price: '', category: '', sold: false, photo: null, existing: null };
+  state.draft = { isNew: true, id: null, tri: false, titleFr: '', descFr: '', width: '', height: '', price: '', categories: [], sold: false, photo: null, existing: null };
   state.step = 0; render();
 }
-const snapshot = () => JSON.stringify([state.draft.titleFr, state.draft.descFr, state.draft.width, state.draft.height, state.draft.price, state.draft.category, state.draft.sold]);
+const snapshot = () => JSON.stringify([state.draft.titleFr, state.draft.descFr, state.draft.width, state.draft.height, state.draft.price, state.draft.categories, state.draft.sold]);
 const dirty = () => !!state.draft && (!!state.draft.photo || snapshot() !== state.initial);
 function startEdit(id){
   state.toast = null;
   const a = state.list.find(x => x.id === id); if(!a) return;
   const m = String(a.dims || '').match(/(\d+(?:[.,]\d+)?)\s*[×xX]\s*(\d+(?:[.,]\d+)?)/);
-  state.draft = { isNew: false, id: a.id, titleFr: a.titleFr || '', descFr: a.descFr || '', width: m ? m[1] : '', height: m ? m[2] : '', price: String(a.price || '').replace(/\D/g, ''), category: a.category, sold: !!a.sold, photo: null, existing: { img: a.img, thumb: a.thumb } };
+  const ids = new Set(state.categories.map(c => c.id));
+  state.draft = { isNew: false, id: a.id, tri: a.category === 'triptyques', titleFr: a.titleFr || '', descFr: a.descFr || '', width: m ? m[1] : '', height: m ? m[2] : '', price: String(a.price || '').replace(/\D/g, ''), categories: catsOf(a).filter(c => ids.has(c)), sold: !!a.sold, photo: null, existing: { img: a.img, thumb: a.thumb } };
   state.step = 0; state.initial = snapshot(); render(); window.scrollTo(0, 0);
 }
 const draftTouched = () => { const d = state.draft; return !!(d && (d.photo || d.titleFr || d.descFr || d.width || d.price)); };
@@ -152,7 +198,7 @@ const draftTouched = () => { const d = state.draft; return !!(d && (d.photo || d
 async function publish(){
   const d = state.draft, photo = d.photo;
   const title = d.titleFr.trim(), desc = d.descFr.trim();
-  const dims = `${fmtNum(d.width)} × ${fmtNum(d.height)} cm`, price = fmtPrice(d.price);
+  const dims = `${fmtNum(d.width)} × ${fmtNum(d.height)} cm`, price = d.price ? fmtPrice(d.price) : '';
   const old = d.isNew ? null : state.list.find(a => a.id === d.id);
 
   // 1) Traduction automatique des textes nouveaux ou modifiés (avant la publication, pour tout envoyer d'un coup)
@@ -168,22 +214,28 @@ async function publish(){
 
   state.busy = 'Publication en cours…'; render();
   try{
+    let shareBlob = null;
+    if(photo && !d.tri){ try{ shareBlob = await makeShareImage(photo.big); }catch(_){} }
     let finalId = d.id;
-    const list = await gh.updateArtworks(state.token, d.isNew ? `Admin : ajout « ${title} »` : `Admin : modification « ${title} »`, (cur) => {
+    const out = await gh.updateArtworks(state.token, d.isNew ? `Admin : ajout « ${title} »` : `Admin : modification « ${title} »`, (cur) => {
       const files = []; const list = cur.slice();
       if(d.isNew){
+        if(dupIn(cur, title, null)){ const e = new Error('dup'); e.duplicate = true; e.title = dupIn(cur, title, null).titleFr; throw e; }
         const id = uniqueId(slugify(title), cur); finalId = id;
-        const art = { id, category: d.category, img: `images/paintings/${id}.${photo.ext}`, thumb: `images/paintings/thumbs/${id}.${photo.ext}`,
+        const art = { id, category: d.categories[0], categories: d.categories.slice(), img: `images/paintings/${id}.${photo.ext}`, thumb: `images/paintings/thumbs/${id}.${photo.ext}`,
           titleEn: (tr && tr.titleEn) || '', titleFr: title, titleAr: (tr && tr.titleAr) || '', dims, price,
           descEn: (tr && tr.descEn) || '', descFr: desc, descAr: (tr && tr.descAr) || '', sold: d.sold };
         if(pending) art.needsTranslation = true;
-        files.push({ path: art.img, blob: photo.big }, { path: art.thumb, blob: photo.thumb });
+        files.push({ path: art.img, blob: photo.big }, { path: art.thumb, blob: photo.thumb }, { path: sharePagePath(id), text: sharePageHtml(art) });
+        if(shareBlob) files.push({ path: shareImgPath(id), blob: shareBlob });
         const at = list.findIndex(a => a.category !== 'triptyques');
         list.splice(at < 0 ? list.length : at, 0, art);
       }else{
         const i = list.findIndex(a => a.id === d.id); if(i < 0) throw new Error('missing');
         const cur0 = list[i];
-        const art = { ...cur0, category: d.category, titleFr: title, descFr: desc, dims, price, sold: d.sold };
+        if(normKey(cur0.titleFr || '') !== normKey(title)){ const dd = dupIn(cur, title, cur0.id); if(dd){ const e = new Error('dup'); e.duplicate = true; e.title = dd.titleFr; throw e; } }
+        const art = d.tri ? { ...cur0, titleFr: title, descFr: desc }
+                          : { ...cur0, category: d.categories[0], categories: d.categories.slice(), titleFr: title, descFr: desc, dims, price, sold: d.sold };
         if(cur0.titleFr !== title){ art.titleEn = (tr && tr.titleEn) || ''; art.titleAr = (tr && tr.titleAr) || ''; }
         if((cur0.descFr || '') !== desc){ art.descEn = (tr && tr.descEn) || ''; art.descAr = (tr && tr.descAr) || ''; }
         if(pending) art.needsTranslation = true; else if(Object.keys(need).length) delete art.needsTranslation;
@@ -192,16 +244,20 @@ async function publish(){
           files.push({ path: art.img, blob: photo.big }, { path: art.thumb, blob: photo.thumb });
           if(cur0.img !== art.img) files.push({ path: cur0.img, remove: true }, { path: cur0.thumb, remove: true });
         }
+        if(!d.tri){
+          files.push({ path: sharePagePath(art.id), text: sharePageHtml(art) });
+          if(shareBlob) files.push({ path: shareImgPath(art.id), blob: shareBlob });
+        }
         list[i] = art;
       }
       return { list, files };
     });
-    state.list = list;
+    setList(out.list);
     if(photo) state.thumbs[finalId] = photo.previewUrl;
     state.done = { message: d.isNew ? 'Tableau publié !' : 'Modifications enregistrées !', sub: 'Il sera visible sur le site dans environ une minute.', again: d.isNew };
-    state.draft = null; state.view = 'list';
+    state.draft = null; state.view = d.tri ? 'tri' : 'list';
   }catch(e){
-    state.busy = ''; render(); showToast(friendly(e)); return;
+    state.busy = ''; render(); showToast(friendly(e), '', 6000); return;
   }
   state.busy = ''; render();
 }
@@ -212,7 +268,17 @@ async function savePrice(){
   const price = fmtPrice(n);
   state.priceEdit = null; state.busy = 'Enregistrement…'; render();
   try{
-    state.list = await gh.updateArtworks(state.token, 'Admin : nouveau prix', (cur) => ({ list: cur.map(x => x.id === p.id ? { ...x, price } : x), files: [] }));
+    const out = await gh.updateArtworks(state.token, 'Admin : nouveau prix', (cur) => {
+      const files = [];
+      const list = cur.map(x => {
+        if(x.id !== p.id) return x;
+        const y = { ...x, price };
+        if(x.category !== 'triptyques') files.push({ path: sharePagePath(y.id), text: sharePageHtml(y) });
+        return y;
+      });
+      return { list, files };
+    });
+    setList(out.list);
     state.busy = ''; render(); showToast('Prix modifié : ' + price, 'ok');
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
 }
@@ -220,31 +286,148 @@ async function savePrice(){
 async function removeArt(id){
   state.busy = 'Suppression…'; render();
   try{
-    state.list = await gh.updateArtworks(state.token, 'Admin : suppression d’un tableau', (cur) => {
+    const out = await gh.updateArtworks(state.token, 'Admin : suppression d’un tableau', (cur) => {
       const a = cur.find(x => x.id === id);
-      return { list: cur.filter(x => x.id !== id), files: a ? [{ path: a.img, remove: true }, { path: a.thumb, remove: true }] : [] };
+      return { list: cur.filter(x => x.id !== id), files: a ? [{ path: a.img, remove: true }, { path: a.thumb, remove: true }, { path: sharePagePath(id), remove: true }, { path: shareImgPath(id), remove: true }] : [] };
     });
+    setList(out.list);
     state.draft = null; state.view = 'list';
     state.done = { message: 'Tableau supprimé', sub: 'Il disparaîtra du site dans environ une minute.', again: false };
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); return; }
   state.busy = ''; render();
 }
 
+/* ---------- ordre des tableaux ---------- */
+function startOrder(){
+  state.filterCat = 'all';
+  state.order = state.list.filter(a => a.category !== 'triptyques').map(a => a.id);
+  state.orderInitial = state.order.slice(); state.barShown = false; render();
+}
+function exitOrder(){ state.order = null; state.orderInitial = []; state.barShown = false; render(); }
 async function saveOrder(){
   state.busy = 'Enregistrement…'; render();
   const ids = state.order.slice();
   try{
-    state.list = await gh.updateArtworks(state.token, 'Admin : nouvel ordre des tableaux', (cur) => {
+    const out = await gh.updateArtworks(state.token, 'Admin : nouvel ordre des tableaux', (cur) => {
       const tri = cur.filter(a => a.category === 'triptyques');
       const pos = new Map(ids.map((id, i) => [id, i]));
       const others = cur.filter(a => a.category !== 'triptyques').sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : -1) - (pos.has(b.id) ? pos.get(b.id) : -1));
       return { list: [...tri, ...others], files: [] };
     });
-    state.order = null; state.busy = ''; render(); showToast('Ordre enregistré', 'ok');
+    setList(out.list); state.busy = ''; exitOrder(); showToast('Ordre enregistré', 'ok');
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
+}
+initDnd(root, {
+  active: () => !!state.order,
+  onDrop: (id, idx) => {
+    if(!state.order) return;
+    const from = state.order.indexOf(id); if(from < 0) return;
+    state.order.splice(from, 1); state.order.splice(idx, 0, id); render();
+  }
+});
+
+/* ---------- catégories ---------- */
+function openCat(id){
+  const c = state.categories.find(x => x.id === id);
+  const members = new Set(state.list.filter(a => a.category !== 'triptyques' && catsOf(a).includes(id)).map(a => a.id));
+  state.catDraft = c ? { isNew: false, id: c.id, emoji: c.emoji || '🖼', fr: c.fr, en: c.en || '', ar: c.ar || '', members, was: c.fr }
+                     : { isNew: true, id: null, emoji: '🌿', fr: '', en: '', ar: '', members: new Set(), was: '' };
+  state.view = 'catedit'; render(); window.scrollTo(0, 0);
+}
+async function saveCat(){
+  const c = state.catDraft, fr = c.fr.trim();
+  if(fr.length < 2 || catDup()) return;
+  let en = c.en, ar = c.ar;
+  if(getKey() && (c.isNew || fr !== c.was || !en || !ar)){
+    state.busy = 'Traduction en cours…'; render();
+    try{ const r = await translate(getKey(), { title: fr }, { deadline: 30000, perCall: 15000 }); en = r.titleEn; ar = r.titleAr; }catch(_){ if(fr !== c.was){ en = ''; ar = ''; } }
+  }
+  state.busy = 'Enregistrement…'; render();
+  try{
+    const out = await gh.updateArtworks(state.token, c.isNew ? `Admin : nouvelle catégorie « ${fr} »` : `Admin : catégorie « ${fr} »`, (cur, extra) => {
+      const cats = (extra.categories && extra.categories.length ? extra.categories : state.categories).map(x => ({ ...x }));
+      let id = c.id;
+      if(!id){ id = slugify(fr).replace(/-/g, ''); while(cats.some(x => x.id === id) || ['all', 'triptyques'].includes(id)) id += '2'; }
+      const entry = { id, emoji: c.emoji, fr, en, ar };
+      const at = cats.findIndex(x => x.id === id);
+      if(at >= 0) cats[at] = entry; else cats.push(entry);
+      const list = cur.map(a => {
+        if(a.category === 'triptyques') return a;
+        const before = catsOf(a); const has = before.includes(id), want = c.members.has(a.id);
+        if(has === want) return a;
+        const next = want ? [...before, id] : before.filter(x => x !== id);
+        if(!next.length){ const e = new Error('nocat'); e.noCat = true; e.title = a.titleFr; throw e; }
+        return { ...a, categories: next, category: next[0] };
+      });
+      return { list, files: [], categories: cats };
+    });
+    setList(out.list); if(out.categories) state.categories = out.categories;
+    state.busy = ''; state.view = 'cats'; render(); showToast('Catégorie enregistrée', 'ok');
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e), '', 7000); }
+}
+async function deleteCat(){
+  const c = state.catDraft;
+  state.busy = 'Suppression…'; render();
+  try{
+    const out = await gh.updateArtworks(state.token, `Admin : suppression de la catégorie « ${c.fr} »`, (cur, extra) => {
+      const cats = (extra.categories && extra.categories.length ? extra.categories : state.categories).filter(x => x.id !== c.id);
+      const list = cur.map(a => {
+        if(a.category === 'triptyques' || !catsOf(a).includes(c.id)) return a;
+        const next = catsOf(a).filter(x => x !== c.id);
+        if(!next.length){ const e = new Error('nocat'); e.noCat = true; e.title = a.titleFr; throw e; }
+        return { ...a, categories: next, category: next[0] };
+      });
+      return { list, files: [], categories: cats };
+    });
+    setList(out.list); state.categories = out.categories || state.categories;
+    state.busy = ''; state.view = 'cats'; render(); showToast('Catégorie supprimée', 'ok');
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e), '', 7000); }
+}
+
+/* ---------- triptyque ---------- */
+async function saveTriPrice(){
+  const n = parseInt(String(state.triPriceDraft).replace(/\D/g, ''), 10);
+  if(!(n > 0)){ showToast('Entrez un prix valide.'); return; }
+  state.busy = 'Enregistrement…'; render();
+  try{
+    const cur = (await gh.readJsonOrNull(state.token, SETTINGS_PATH)) || {};
+    cur.triptychPrice = fmtPrice(n);
+    await gh.commitFiles(state.token, 'Admin : prix du triptyque', [{ path: SETTINGS_PATH, text: JSON.stringify(cur, null, 2) + '\n' }]);
+    state.triPrice = cur.triptychPrice; state.triPriceDraft = String(n);
+    state.busy = ''; render(); showToast('Prix du triptyque : ' + state.triPrice, 'ok');
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
 }
 
-/* ---------- réglages : traduction ---------- */
+/* ---------- partage ---------- */
+async function shareOne(id){
+  const a = state.list.find(x => x.id === id); if(!a) return;
+  const url = shareUrl(id);
+  try{
+    if(navigator.share){ await navigator.share({ title: a.titleFr, url }); return; }
+  }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(url); showToast('Lien copié', 'ok'); }
+  catch(_){ showToast(url, '', 9000); }
+}
+async function generateShare(){
+  const arts = state.list.filter(a => a.category !== 'triptyques');
+  const files = [];
+  let n = 0;
+  for(const a of arts){
+    n++; state.busy = `Aperçus de partage… ${n}/${arts.length}`; render();
+    try{
+      const blob = await (await fetch(SITE_BASE + a.img, { cache: 'no-cache' })).blob();
+      files.push({ path: shareImgPath(a.id), blob: await makeShareImage(blob) });
+    }catch(_){}
+    files.push({ path: sharePagePath(a.id), text: sharePageHtml(a) });
+  }
+  state.busy = 'Publication…'; render();
+  try{
+    await gh.commitFiles(state.token, 'Admin : pages de partage', files);
+    state.busy = ''; render(); showToast('Pages de partage créées', 'ok', 6000);
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
+}
+
+/* ---------- réglages : traduction & statistiques ---------- */
 async function saveGemini(){
   const key = state.settings.gemini.trim();
   if(!key){ showToast(state.settings.hasGemini ? 'La clé est déjà enregistrée.' : 'Collez la clé Gemini.'); return; }
@@ -265,20 +448,19 @@ async function saveGemini(){
     showToast(friendlyTr(e) + detail, '', 10000);
   }
 }
-
-/* ---------- réglages : statistiques ---------- */
 async function saveGc(){
   const code = state.settings.gcCode.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, '');
   if(!/^[a-z0-9-]{2,}$/.test(code)){ showToast('Le code ne doit contenir que des lettres et des chiffres.'); return; }
   const key = state.settings.gcKey.trim();
   state.busy = 'Enregistrement…'; render();
   try{
-    await gh.commitFiles(state.token, 'Admin : statistiques de visites', [{ path: SETTINGS_PATH, text: JSON.stringify({ goatcounter: code }, null, 2) + '\n' }]);
+    const cur = (await gh.readJsonOrNull(state.token, SETTINGS_PATH)) || {};
+    cur.goatcounter = code;
+    await gh.commitFiles(state.token, 'Admin : statistiques de visites', [{ path: SETTINGS_PATH, text: JSON.stringify(cur, null, 2) + '\n' }]);
     state.settings.gcCode = code; if(key) setGcKey(key); state.settings.gcKey = ''; refreshFlags();
     state.busy = ''; render(); showToast('Statistiques enregistrées', 'ok');
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
 }
-
 async function loadStatsNow(){
   if(!state.settings.hasGc){ render(); return; }
   state.stats.loading = true; state.stats.error = ''; render();
@@ -308,10 +490,10 @@ async function saveTr(){
   const t = state.trDraft;
   state.busy = 'Enregistrement…'; render();
   try{
-    state.list = await gh.updateArtworks(state.token, 'Admin : correction des traductions', (cur) => ({
+    const out = await gh.updateArtworks(state.token, 'Admin : correction des traductions', (cur) => ({
       list: cur.map(x => { if(x.id !== t.id) return x; const y = { ...x, titleEn: t.titleEn.trim(), titleAr: t.titleAr.trim(), descEn: t.descEn.trim(), descAr: t.descAr.trim() }; delete y.needsTranslation; return y; }), files: []
     }));
-    state.busy = ''; state.view = 'trlist'; render(); showToast('Traduction enregistrée', 'ok');
+    setList(out.list); state.busy = ''; state.view = 'trlist'; render(); showToast('Traduction enregistrée', 'ok');
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
 }
 
@@ -319,6 +501,7 @@ async function saveTr(){
 root.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-act]'); if(!el) return;
   const act = el.dataset.act, id = el.dataset.id;
+  if(state.order && !['order-cancel', 'order-save', 'confirm-yes', 'confirm-no', 'cancel-busy'].includes(act)) return;   // en mode « ordre », seuls ces boutons réagissent
   if(act === 'connect'){
     const v = (document.getElementById('tokenInput').value || '').trim();
     if(!v){ showToast('Entrez le code d’accès.'); return; }
@@ -326,15 +509,27 @@ root.addEventListener('click', async (ev) => {
     try{ await gh.checkToken(v); store.set(v); state.token = v; state.busy = ''; await loadList(); }
     catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
   }
-  else if(act === 'logout'){ state.confirm = { text: 'Se déconnecter ?', yes: 'Oui, me déconnecter', no: 'Non', danger: false, run: () => { store.del(); state.token = ''; state.list = []; state.view = 'list'; render(); } }; render(); }
+  else if(act === 'logout'){ state.confirm = { text: 'Se déconnecter ?', yes: 'Oui, me déconnecter', no: 'Non', danger: false, run: () => { store.del(); state.token = ''; setList([]); state.view = 'list'; render(); } }; render(); }
   else if(act === 'go-list'){ state.done = null; state.draft = null; state.view = 'list'; render(); }
-  else if(act === 'go-settings'){ state.view = 'settings'; state.draft = null; state.done = null; refreshFlags(); render(); }
-  else if(act === 'go-trlist'){ state.view = 'trlist'; render(); }
+  else if(act === 'go-settings'){ state.view = 'settings'; state.draft = null; state.done = null; refreshFlags(); render(); window.scrollTo(0, 0); }
+  else if(act === 'go-cats'){ state.view = 'cats'; render(); window.scrollTo(0, 0); }
+  else if(act === 'go-tri'){ state.view = 'tri'; state.triPriceDraft = String(state.triPrice).replace(/\D/g, ''); render(); window.scrollTo(0, 0); }
+  else if(act === 'go-trlist'){ state.view = 'trlist'; render(); window.scrollTo(0, 0); }
   else if(act === 'go-stats'){ state.done = null; state.draft = null; state.view = 'stats'; loadStatsNow(); }
+  else if(act === 'filter'){ state.filterCat = id; render(); }
   else if(act === 'stats-reload') loadStatsNow();
-  else if(act === 'cancel-busy'){ if(state.abort) state.abort.abort(); }
   else if(act === 'save-gemini') saveGemini();
   else if(act === 'save-gc') saveGc();
+  else if(act === 'gen-share') generateShare();
+  else if(act === 'share') shareOne(id);
+  else if(act === 'tri-save') saveTriPrice();
+  else if(act === 'cat-edit') openCat(id);
+  else if(act === 'cat-new') openCat(null);
+  else if(act === 'cat-emoji'){ state.catDraft.emoji = id; render(); }
+  else if(act === 'cat-member'){ const m = state.catDraft.members; m.has(id) ? m.delete(id) : m.add(id); render(); }
+  else if(act === 'cat-save') saveCat();
+  else if(act === 'cat-delete'){ state.confirm = { text: `Supprimer la catégorie « ${state.catDraft.fr} » ? Les tableaux ne seront pas supprimés.`, yes: 'Oui, supprimer', no: 'Non', danger: true, run: deleteCat }; render(); }
+  else if(act === 'cancel-busy'){ if(state.abort) state.abort.abort(); }
   else if(act === 'tr-edit') openTr(id);
   else if(act === 'tr-auto') autoTr();
   else if(act === 'tr-save') saveTr();
@@ -345,33 +540,34 @@ root.addEventListener('click', async (ev) => {
   else if(act === 'edit') startEdit(id);
   else if(act === 'back'){
     if(state.draft && !state.draft.isNew){
-      if(dirty()){ state.confirm = { text: 'Abandonner les modifications ?', yes: 'Oui, abandonner', no: 'Non, continuer', danger: true, run: () => { state.draft = null; render(); } }; render(); }
-      else { state.draft = null; render(); }
+      const goTo = state.draft.tri ? 'tri' : 'list';
+      if(dirty()){ state.confirm = { text: 'Abandonner les modifications ?', yes: 'Oui, abandonner', no: 'Non, continuer', danger: true, run: () => { state.draft = null; state.view = goTo; render(); } }; render(); }
+      else { state.draft = null; state.view = goTo; render(); }
     }
     else if(state.step > 0){ state.step--; render(); }
     else if(draftTouched() && state.draft.isNew){ state.confirm = { text: 'Abandonner ce tableau ?', yes: 'Oui, abandonner', no: 'Non, continuer', danger: true, run: () => { state.draft = null; render(); } }; render(); }
     else { state.draft = null; render(); }
   }
   else if(act === 'next'){ if(!stepValid()) return; if(state.draft && !state.draft.isNew){ publish(); return; } if(state.step < V.STEPS.length - 1){ state.step++; render(); window.scrollTo(0, 0); } else publish(); }
-  else if(act === 'cat'){ state.draft.category = id; render(); }
+  else if(act === 'cat'){ const cs = state.draft.categories; const i = cs.indexOf(id); i >= 0 ? cs.splice(i, 1) : cs.push(id); render(); }
   else if(act === 'sold'){ state.draft.sold = !state.draft.sold; render(); }
   else if(act === 'delete'){ state.confirm = { text: 'Supprimer définitivement ce tableau ?', yes: 'Oui, supprimer', no: 'Non', danger: true, run: () => removeArt(state.draft.id) }; render(); }
   else if(act === 'confirm-yes'){ const c = state.confirm; state.confirm = null; render(); c && c.run && c.run(); }
   else if(act === 'confirm-no'){ state.confirm = null; render(); }
-  else if(act === 'order-start'){ state.order = state.list.filter(a => a.category !== 'triptyques').map(a => a.id); render(); }
-  else if(act === 'order-cancel'){ state.order = null; render(); }
-  else if(act === 'order-save') saveOrder();
-  else if(act === 'up' || act === 'down'){
-    const i = state.order.indexOf(id), j = act === 'up' ? i - 1 : i + 1;
-    if(i < 0 || j < 0 || j >= state.order.length) return;
-    [state.order[i], state.order[j]] = [state.order[j], state.order[i]]; render();
+  else if(act === 'order-start') startOrder();
+  else if(act === 'order-cancel'){
+    if(state.orderDirty){ state.confirm = { text: 'Abandonner le nouvel ordre ?', yes: 'Oui, abandonner', no: 'Non, continuer', danger: true, run: exitOrder }; render(); }
+    else exitOrder();
   }
+  else if(act === 'order-save') saveOrder();
 });
 
 root.addEventListener('input', (ev) => {
   const f = ev.target.dataset && ev.target.dataset.field; if(!f) return;
   if(f === 'quickPrice'){ if(state.priceEdit) state.priceEdit.value = ev.target.value; return; }
   if(f === 'gemini' || f === 'gcCode' || f === 'gcKey'){ state.settings[f] = ev.target.value; return; }
+  if(f === 'triPrice'){ state.triPriceDraft = ev.target.value; return; }
+  if(f === 'catFr'){ state.catDraft.fr = ev.target.value; syncCat(); return; }
   if(state.view === 'tredit' && state.trDraft && f in state.trDraft && !state.draft){ state.trDraft[f] = ev.target.value; return; }
   if(!state.draft || f === 'photo' || f === 'token') return;
   state.draft[f] = ev.target.value; syncNext();

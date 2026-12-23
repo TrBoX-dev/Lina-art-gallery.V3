@@ -5,6 +5,9 @@ const BASE = 'https://generativelanguage.googleapis.com/v1beta';
 /* Ordre d'essai : d'abord les modèles stables ouverts au quota gratuit, puis les plus légers, puis les alias « latest ».
    Chaque modèle a son propre quota : si l'un est épuisé, on passe au suivant. */
 const PREFERRED = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+const MODEL_STORE = 'lina_admin_gemini_model';
+const savedModel = () => { try{ return localStorage.getItem(MODEL_STORE) || ''; }catch(_){ return ''; } };
+const saveModel = (m) => { try{ localStorage.setItem(MODEL_STORE, m); }catch(_){} };
 let working = null;
 let lastInfo = { model: '', ms: 0 };
 export const getLastInfo = () => lastInfo;
@@ -93,7 +96,7 @@ export async function translate(key, fields, opts = {}){
   if(!Object.keys(input).length) return {};
 
   const tried = new Set();
-  let list = working ? [working, ...PREFERRED] : [...PREFERRED];
+  let list = [working || savedModel(), ...PREFERRED].filter(Boolean);   // on commence par le modèle qui a déjà fonctionné sur cet appareil
   let discovered = false, lastErr = null;
   for(let i = 0; i < list.length; i++){
     const model = list[i];
@@ -104,7 +107,7 @@ export async function translate(key, fields, opts = {}){
       const out = parse(await generate(key, model, input, signal, Math.min(perCall, left)));
       if(input.titleFr && (!/[\u0600-\u06FF]/.test(out.titleAr || '') || !(out.titleEn || '').trim())) throw new Error('bad-title');
       if(input.descFr && (!/[\u0600-\u06FF]/.test(out.descAr || '') || !(out.descEn || '').trim())) throw new Error('bad-desc');
-      working = model; lastInfo = { model, ms: Date.now() - t0 };
+      working = model; saveModel(model); lastInfo = { model, ms: Date.now() - t0 };
       const r = {};
       if(input.titleFr){ r.titleEn = out.titleEn.trim(); r.titleAr = out.titleAr.trim(); }
       if(input.descFr){ r.descEn = out.descEn.trim(); r.descAr = out.descAr.trim(); }

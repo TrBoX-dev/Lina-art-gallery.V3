@@ -1,6 +1,7 @@
 /* Fenêtre de zoom d'un tableau + liens directs (?artwork=identifiant) pour les QR codes */
 import { WHATSAPP_NUMBER, SITE_NAME } from './config.js';
 import { getLang, langKey, t } from './i18n.js';
+import { catsOf, catLabel } from './categories.js';
 
 let artworks = [];
 let currentArt = null;
@@ -57,7 +58,7 @@ function refreshContent(art){
   const img = document.getElementById('lbImage');
   img.src = art.img;
   img.alt = title;
-  document.getElementById('lbCategory').textContent = t('filter.' + art.category) || '';
+  document.getElementById('lbCategory').textContent = catsOf(art).map(catLabel).filter(Boolean).join(' · ');
   const titleEl = document.getElementById('lbTitle');
   titleEl.textContent = title;
   titleEl.className = `font-display${lang === 'ar' ? '-ar' : ''} italic text-2xl gold-text mb-5`;

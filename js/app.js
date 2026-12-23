@@ -1,39 +1,59 @@
 /* Point d'entrée du site : charge les données puis démarre chaque module */
-import { loadTranslations, applyTranslations, initLanguageButtons } from './i18n.js';
+import { loadTranslations, applyTranslations, initLanguageButtons, setVars, priceText } from './i18n.js';
+import { setCategories } from './categories.js';
 import { createIcons } from './icons.js';
 import { initUI } from './ui.js';
 import { initGallery } from './gallery.js';
 import { initLightbox } from './lightbox.js';
 
+const DEFAULT_CATEGORIES = [
+  { id: 'patrimoine', fr: 'Patrimoine Tunisien', en: 'Tunisian Heritage', ar: 'التراث التونسي' },
+  { id: 'desert', fr: 'Désert & Nomades', en: 'Desert & Nomads', ar: 'الصحراء والبدو' },
+  { id: 'chevaux', fr: 'Chevaux & Nature', en: 'Horses & Nature', ar: 'الخيول والطبيعة' },
+  { id: 'paysages', fr: 'Paysages & Bord de Mer', en: 'Landscapes & Seascapes', ar: 'المناظر الطبيعية وسواحل البحر' },
+  { id: 'moderne', fr: 'Portraits Modernes', en: 'Modern Portraits', ar: 'بورتريهات عصرية' }
+];
+
+const getJson = (url, fallback) => fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : fallback).catch(() => fallback);
+
 /* Statistiques de visites (GoatCounter) : activées depuis l'administration, le code est dans data/settings.json */
-async function loadAnalytics(){
-  try{
-    const res = await fetch('data/settings.json', { cache: 'no-cache' });
-    const s = res.ok ? await res.json() : null;
-    if(s && /^[a-z0-9-]+$/.test(s.goatcounter || '')){
-      const sc = document.createElement('script');
-      sc.async = true;
-      sc.dataset.goatcounter = `https://${s.goatcounter}.goatcounter.com/count`;
-      sc.src = 'https://gc.zgo.at/count.js';
-      document.head.appendChild(sc);
-    }
-  }catch(_){ /* sans statistiques, le site fonctionne normalement */ }
+function loadAnalytics(settings){
+  if(/^[a-z0-9-]+$/.test(settings.goatcounter || '')){
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.dataset.goatcounter = `https://${settings.goatcounter}.goatcounter.com/count`;
+    sc.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(sc);
+  }
 }
 
 async function start(){
-  const [artworks] = await Promise.all([
+  const [artworks, categories, settings] = await Promise.all([
     fetch('data/artworks.json', { cache: 'no-cache' }).then(r => r.json()),
+    getJson('data/categories.json', DEFAULT_CATEGORIES),
+    getJson('data/settings.json', {}),
     loadTranslations()
   ]);
 
+  setCategories(categories);
+  setVars({ price: settings.triptychPrice || '999 DT' });
+  // Le compteur « œuvres exposées » suit le nombre réel de tableaux
+  const counter = document.querySelector('.counter');
+  if(counter) counter.dataset.target = String(artworks.length);
+
   initLanguageButtons();
   applyTranslations();
+  const priceEl = document.getElementById('triptychPrice');
+  const showPrice = () => { if(priceEl) priceEl.textContent = priceText(); };
+  showPrice();
+  document.addEventListener('langchange', showPrice);
+
   initGallery(artworks);
   initLightbox(artworks);
   initUI();
   createIcons();
   document.addEventListener('langchange', () => createIcons());
-  loadAnalytics();
+  loadAnalytics(settings);
 }
 
 start().catch(err => {

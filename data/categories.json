@@ -1,0 +1,37 @@
+[
+  {
+    "id": "patrimoine",
+    "emoji": "🕌",
+    "fr": "Patrimoine Tunisien",
+    "en": "Tunisian Heritage",
+    "ar": "التراث التونسي"
+  },
+  {
+    "id": "desert",
+    "emoji": "🐪",
+    "fr": "Désert & Nomades",
+    "en": "Desert & Nomads",
+    "ar": "الصحراء والبدو"
+  },
+  {
+    "id": "chevaux",
+    "emoji": "🐎",
+    "fr": "Chevaux & Nature",
+    "en": "Horses & Nature",
+    "ar": "الخيول والطبيعة"
+  },
+  {
+    "id": "paysages",
+    "emoji": "🌊",
+    "fr": "Paysages & Bord de Mer",
+    "en": "Landscapes & Seascapes",
+    "ar": "المناظر الطبيعية وسواحل البحر"
+  },
+  {
+    "id": "moderne",
+    "emoji": "👩",
+    "fr": "Portraits Modernes",
+    "en": "Modern Portraits",
+    "ar": "بورتريهات عصرية"
+  }
+]

@@ -183,3 +183,49 @@ ol.rank b{color:#9a7b12}
 .empty .display{color:var(--charcoal);font-size:30px}
 .empty .btn{max-width:340px;text-decoration:none}
 .form a.btn{text-decoration:none}
+
+/* ---- filtres par catégorie, doublons ---- */
+.fchips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.fchip b{font-weight:700;color:var(--ink2);font-size:13px}
+.fchip.on{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.fchip.on b{color:var(--gold)}
+.chip.warn{display:inline-flex;align-items:center;gap:4px;background:#fdeceb;color:var(--danger);border:1px solid #f0b8b1}
+.err{margin:10px 2px 0;color:var(--danger);font-weight:600;font-size:15px}
+.err[hidden]{display:none}
+.card.tri{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.card.tri .meta small{color:var(--gold-soft)}
+.tri-thumbs{display:flex;flex:none;width:96px}
+.tri-thumbs img{width:32px;height:84px;object-fit:cover;background:#2a2a2a}
+.tri-thumbs img:first-child{border-radius:10px 0 0 10px}
+.tri-thumbs img:last-child{border-radius:0 10px 10px 0}
+.subhead{font:600 24px/1 "Cormorant Garamond",Georgia,serif;margin:22px 2px 12px}
+
+/* ---- catégories ---- */
+.catemo{flex:none;width:60px;height:60px;border-radius:18px;background:var(--ivory-deep);display:grid;place-items:center;font-size:32px}
+.emoji-row{display:flex;flex-wrap:wrap;gap:8px}
+.emo{width:52px;height:52px;border-radius:16px;background:var(--ivory-deep);font-size:28px;border:2px solid transparent}
+.emo.on{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px var(--gold-soft)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--ivory);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px;min-height:76px}
+.chk .thumb{width:54px;height:62px}
+.chk .box{flex:none;width:32px;height:32px;border-radius:10px;border:2px solid #cfc9bb;display:grid;place-items:center;color:transparent;background:#fff;transition:all .18s}
+.chk.on{border-color:var(--gold);background:#fff}
+.chk.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.count{display:inline-block;font:600 14px/1 -apple-system,sans-serif;background:var(--gold);color:var(--charcoal);border-radius:99px;padding:3px 8px;vertical-align:middle}
+
+/* ---- ordre : glisser-déposer ---- */
+.cards.ordering .card.order{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.cards.sorting .card{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+.card.dragging{position:relative;z-index:30;transition:none!important;background:#fffdf6;border-color:var(--gold);box-shadow:0 20px 44px rgba(18,18,18,.32),0 0 0 3px var(--gold-soft);cursor:grabbing}
+.no-select,.no-select *{-webkit-user-select:none;user-select:none}
+.grip{flex:none;color:#b9b3a3;display:grid;place-items:center;width:40px}
+
+/* ---- barre « Enregistrer l'ordre » : n'apparaît que si l'ordre a changé ---- */
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:25;max-width:520px;margin:0 auto;padding:14px 18px calc(var(--sab) + 14px);background:linear-gradient(to top,var(--ivory) 70%,rgba(250,249,246,0));transform:translateY(130%);opacity:0;pointer-events:none}
+.savebar.on{transform:none;opacity:1;pointer-events:auto}
+.savebar.on.pop{animation:barIn .6s cubic-bezier(.2,1.15,.3,1) both}
+.savebar.on.pop .btn{animation:glow 1.3s ease-out .45s 1}
+@keyframes barIn{0%{transform:translateY(130%) scale(.94);opacity:0}55%{transform:translateY(-10px) scale(1.01);opacity:1}100%{transform:none;opacity:1}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(47,125,79,.55)}100%{box-shadow:0 0 0 22px rgba(47,125,79,0)}}

@@ -6,6 +6,16 @@
 <title>Lina Troudi Art Gallery — L'Élégance de l'Art Tunisien &amp; Africain</title>
 <meta name="description" content="Galerie d'art en ligne de Lina Troudi — peintures à l'huile originales célébrant le patrimoine tunisien et l'identité africaine. Tunis, Tunisie.">
 
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lina Troudi Art Gallery">
+<meta property="og:title" content="Lina Troudi Art Gallery — L'Élégance de l'Art Tunisien &amp; Africain">
+<meta property="og:description" content="Peintures à l'huile originales célébrant le patrimoine tunisien et l'identité africaine. Tunis, Tunisie.">
+<meta property="og:image" content="https://trbox-dev.github.io/Lina-art-gallery.V3/images/site/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://trbox-dev.github.io/Lina-art-gallery.V3/">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -134,11 +144,6 @@ if(location.protocol === 'file:'){
     <div class="reveal flex flex-wrap justify-center gap-3 mb-14" id="filterTabs">
       <button class="tab-pill active rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="all" data-i18n="filter.all">Tous</button>
       <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="triptyques" data-i18n="filter.triptyques">Triptyques &amp; Ensembles</button>
-      <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="patrimoine" data-i18n="filter.patrimoine">Patrimoine Tunisien</button>
-      <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="desert" data-i18n="filter.desert">Désert &amp; Nomades</button>
-      <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="chevaux" data-i18n="filter.chevaux">Chevaux &amp; Nature</button>
-      <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="paysages" data-i18n="filter.paysages">Paysages &amp; Bord de Mer</button>
-      <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="moderne" data-i18n="filter.moderne">Portraits Modernes</button>
     </div>
 
     <div id="triptyque" class="mb-20 md:mb-28">
@@ -176,7 +181,7 @@ if(location.protocol === 'file:'){
       <!-- Prix unique — affiché une seule fois pour l'ensemble -->
       <div class="relative flex flex-col items-center text-center gap-2">
         <span class="text-[10.5px] tracked uppercase text-charcoal/45" data-i18n="triptyque.setNote">Ensemble Indissociable (3 Pièces)</span>
-        <p class="font-display text-4xl md:text-5xl italic gold-text leading-none">999 DT</p>
+        <p id="triptychPrice" class="font-display text-4xl md:text-5xl italic gold-text leading-none">999 DT</p>
         <p class="text-[11px] tracked uppercase text-charcoal/50 max-w-sm" data-i18n="triptyque.priceNote">
           (Prix pour la collection complète des 3 pièces)
         </p>
