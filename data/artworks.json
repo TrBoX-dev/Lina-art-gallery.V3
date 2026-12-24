@@ -71,6 +71,20 @@
     "descAr": "فارس بعمامة بيضاء يقود قافلته عبر الكثبان الذهبية، بقامة شامخة أمام سماء زرقاء صافية."
   },
   {
+    "id": "sidi-bou-said-shore",
+    "category": "paysages",
+    "img": "images/paintings/sidi-bou-said-shore.webp",
+    "thumb": "images/paintings/thumbs/sidi-bou-said-shore.webp",
+    "titleEn": "Alleyways of Sidi Bou Said",
+    "titleFr": "Ruelle de Sidi Bou Saïd",
+    "titleAr": "أزقة سيدي بوسعيد الساحلية",
+    "dims": "120 x 100 cm",
+    "price": "2 399 DT",
+    "descEn": "The iconic blue and white cliffside village meets the shimmering Mediterranean, a serene coastal view bathed in soft afternoon light.",
+    "descFr": "Le célèbre village aux tons bleu et blanc surplombant la falaise rencontre la Méditerranée scintillante, une vue côtière sereine baignée d'une douce lumière d'après-midi.",
+    "descAr": "القرية الشهيرة بألوانها الزرقاء والبيضاء المطلة على المنحدر تلتقي بالبحر الأبيض المتوسط المتلألئ، في منظر ساحلي هادئ تغمره أضواء بعد الظهر الناعمة."
+  },
+  {
     "id": "au-cur-de-la-medina",
     "category": "patrimoine",
     "img": "images/paintings/au-cur-de-la-medina.jpg",
@@ -176,6 +190,21 @@
     "descAr": "حرفي مسن يرتدي الشاشية الحمراء، جالساً على الأرض المزخرفة بالزليج في دكانه، يشتغل الجلد بيديه تحت قوس من الحديد المطاوع يطل على المدينة العتيقة."
   },
   {
+    "id": "gaze-of-africa",
+    "category": "patrimoine",
+    "img": "images/paintings/gaze-of-africa.webp",
+    "thumb": "images/paintings/thumbs/gaze-of-africa.webp",
+    "titleEn": "The Soul of Sidi Bou Said",
+    "titleFr": "L'Ame de Sidi Bou Saïd",
+    "titleAr": "روح سيدي بوسعيد",
+    "dims": "90 × 70 cm",
+    "price": "899 DT",
+    "descEn": "Original painting capturing the enchanting atmosphere and traditional architecture of Sidi Bou Said's picturesque alleys. Signed by LINA.S with a wooden frame.",
+    "descFr": "Peinture originale capturant l'atmosphère enchanteresse et l'architecture typique des ruelles de Sidi Bou Saïd. Signée par LINA.S avec un cadre en bois.",
+    "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق.",
+    "sold": false
+  },
+  {
     "id": "bedouin-grinding",
     "category": "patrimoine",
     "img": "images/paintings/bedouin-grinding.webp",
@@ -258,20 +287,6 @@
     "descEn": "A woman's hands work the semolina with practiced care, capturing the timeless, communal ritual of preparing couscous by hand.",
     "descFr": "Les mains d'une femme travaillent la semoule avec un soin expert, capturant le rituel intemporel et communautaire de la préparation du couscous à la main.",
     "descAr": "يدا امرأة تعملان السميد بعناية متمرسة، لتجسدا الطقس الجماعي الخالد لتحضير الكسكسي باليد."
-  },
-  {
-    "id": "sidi-bou-said-shore",
-    "category": "paysages",
-    "img": "images/paintings/sidi-bou-said-shore.webp",
-    "thumb": "images/paintings/thumbs/sidi-bou-said-shore.webp",
-    "titleEn": "Alleyways of Sidi Bou Said",
-    "titleFr": "Ruelle de Sidi Bou Saïd",
-    "titleAr": "أزقة سيدي بوسعيد الساحلية",
-    "dims": "120 x 100 cm",
-    "price": "2 399 DT",
-    "descEn": "The iconic blue and white cliffside village meets the shimmering Mediterranean, a serene coastal view bathed in soft afternoon light.",
-    "descFr": "Le célèbre village aux tons bleu et blanc surplombant la falaise rencontre la Méditerranée scintillante, une vue côtière sereine baignée d'une douce lumière d'après-midi.",
-    "descAr": "القرية الشهيرة بألوانها الزرقاء والبيضاء المطلة على المنحدر تلتقي بالبحر الأبيض المتوسط المتلألئ، في منظر ساحلي هادئ تغمره أضواء بعد الظهر الناعمة."
   },
   {
     "id": "medina-camels",
@@ -454,21 +469,6 @@
     "descEn": "Original painting celebrating Tunisian heritage, depicting an oud player in traditional attire in a classic courtyard. Signed by LINA.TR (2022) with a gold frame.",
     "descFr": "Peinture originale célébrant le patrimoine tunisien, représentant un joueur de oud en tenue traditionnelle dans un patio traditionnel. Signée par LINA.TR (2022) avec un cadre doré.",
     "descAr": "لوحة أصلية تجسد التراث التونسي لعازف عود بالزي التقليدي (الجبة والشاشية) داخل فناء تقليدي مزين بالزليج والأزهار. موقعة من الفنانة LINA.TR (2022) ومؤطرة بإطار ذهبي.",
-    "sold": false
-  },
-  {
-    "id": "gaze-of-africa",
-    "category": "patrimoine",
-    "img": "images/paintings/gaze-of-africa.webp",
-    "thumb": "images/paintings/thumbs/gaze-of-africa.webp",
-    "titleEn": "The Soul of Sidi Bou Said",
-    "titleFr": "L'Ame de Sidi Bou Saïd",
-    "titleAr": "روح سيدي بوسعيد",
-    "dims": "90 × 70 cm",
-    "price": "899 DT",
-    "descEn": "Original painting capturing the enchanting atmosphere and traditional architecture of Sidi Bou Said's picturesque alleys. Signed by LINA.S with a wooden frame.",
-    "descFr": "Peinture originale capturant l'atmosphère enchanteresse et l'architecture typique des ruelles de Sidi Bou Saïd. Signée par LINA.S avec un cadre en bois.",
-    "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق.",
     "sold": false
   },
   {
