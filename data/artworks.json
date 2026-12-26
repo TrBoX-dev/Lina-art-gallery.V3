@@ -413,10 +413,14 @@
     "titleFr": "Le Chemin du Minaret",
     "titleAr": "طريق المئذنة",
     "dims": "80 × 60 cm",
-    "price": "499 DT",
+    "price": "399 DT",
     "descEn": "A sunbaked lane leads the eye toward a whitewashed minaret, its blue shutters and cascading bougainvillea framing the scene.",
     "descFr": "Une ruelle baignée de soleil guide le regard vers un minaret blanchi à la chaux, ses volets bleus et ses bougainvillées en cascade encadrant la scène.",
-    "descAr": "زقاق تحت الشمس يقود النظر نحو مئذنة بيضاء، تؤطرها نوافذ زرقاء وأزهار الجهنمية المتدلية."
+    "descAr": "زقاق تحت الشمس يقود النظر نحو مئذنة بيضاء، تؤطرها نوافذ زرقاء وأزهار الجهنمية المتدلية.",
+    "categories": [
+      "patrimoine"
+    ],
+    "sold": false
   },
   {
     "id": "sisterhood-colour",
