@@ -42,6 +42,21 @@
     "descAr": "اللوحة الثالثة من الثلاثية — أناقة برتقالية بزخارف هندسية، تحمل بيدها زهرة لسان الثور البيضاء بلطف."
   },
   {
+    "id": "l-art-du-tissage",
+    "category": "patrimoine",
+    "img": "images/paintings/l-art-du-tissage.webp",
+    "thumb": "images/paintings/thumbs/l-art-du-tissage.webp",
+    "titleEn": "The Art of Weaving",
+    "titleFr": "L’Art du Tissage",
+    "titleAr": "فن النسيج",
+    "dims": "100 × 120 cm",
+    "price": "1 799 DT",
+    "descEn": "This painting depicts a Tunisian woman dressed in traditional attire, weaving a rug on a wooden loom. Around her, baskets filled with balls of wool and colorful rugs decorate the scene. In the background, the blue doors, arches, and tiles evoke traditional Tunisian architecture. This artwork highlights the beauty of Tunisian heritage and the expertise of its artisans.",
+    "descFr": "Ce tableau représente une femme tunisienne vêtue d’une tenue traditionnelle, en train de tisser un tapis sur un métier en bois. Autour d’elle, des paniers remplis de pelotes de laine et des tapis colorés décorent la scène. À l’arrière-plan, les portes bleues, les arches et les faïences rappellent l’architecture traditionnelle tunisienne. Cette œuvre met en valeur la beauté du patrimoine tunisien et le savoir-faire des artisans.",
+    "descAr": "تجسد هذه اللوحة امرأة تونسية ترتدي زيّاً تقليدياً وهي تنسج زربية على منوال خشبي. وتحيط بها سلال ممتلئة بكرات الصوف وزرابٍ ملونة تزين المشهد. وفي الخلفية، تذكرنا الأبواب الزرقاء والقباب والسراميك بالعمارة التونسية التقليدية. تسلط هذه العمل الفني الضوء على جمال التراث التونسي وبراعة الحرفيين.",
+    "sold": false
+  },
+  {
     "id": "ruelle-de-sidi-bou-said-3",
     "category": "paysages",
     "categories": [
@@ -57,21 +72,6 @@
     "descEn": "This captivating canvas invites the viewer into a peaceful alleyway in Sidi Bou Said, bathed in the gentle warmth of Mediterranean light. In the foreground, traditional whitewashed walls contrast gracefully with the deep blue of a wooden window and the vibrant pink cascades of bougainvillea. The composition guides the eye along the luminous path toward a tranquil background, creating an atmosphere of serene timelessness. Through expressive brushstrokes and a luminous palette, Lina Troudi celebrates the poetic architecture and enduring charm of this iconic Tunisian village.",
     "descFr": "Tu es un expert en histoire de l’art et en analyse artistique.\n\nAnalyse attentivement le tableau que je t’envoie et rédige une description artistique professionnelle en français.\n\nTa description doit :\n- Présenter le sujet principal de l’œuvre.\n- Décrire les éléments au premier plan et à l’arrière-plan.\n- Mentionner les couleurs dominantes et l’ambiance générale.\n- Mettre en valeur les détails artistiques, culturels ou symboliques visibles.\n- Expliquer brièvement ce que l’œuvre évoque.\n\n**Consignes :**\n- Utilise un français élégant, naturel et accessible.\n- Rédige un seul paragraphe de 60 à 90 mots.\n- Adopte un style adapté à une exposition artistique ou à un catalogue de peintures.\n- N’invente aucune information sur l’artiste, la date ou la signification de l’œuvre.\n- Évite les répétitions et les descriptions trop longues.\n- Donne uniquement la description finale, sans introduction ni c",
     "descAr": "توجه هذه اللوحة الساحرة الناظر نحو زقاق هادئ في سيدي بوسعيد، غارق في دفء النور المتوسطي اللطيف. تبرز في المقدمة الجدران التقليدية المطلية باللون الأبيض لتعكس بانسجام تدرجات الزرقاء العميقة لنافذة خشبية وورود الجهنمية الوردية الزاهية. تقود التكوينات البصرية العين ببراعة على طول الممر المضيء نحو خلفية هادئة، مما يضفي أجواء من السكينة الخالدة. ومن خلال ضربات الفرشاة المعبرة والألوان المشرقة، تحتفي الفنانة لينا ترودي بالمعمار الشعري والجاذبية الأصيلة لهذه القرية التونسية العريقة.",
-    "sold": false
-  },
-  {
-    "id": "l-art-du-tissage",
-    "category": "patrimoine",
-    "img": "images/paintings/l-art-du-tissage.webp",
-    "thumb": "images/paintings/thumbs/l-art-du-tissage.webp",
-    "titleEn": "The Art of Weaving",
-    "titleFr": "L’Art du Tissage",
-    "titleAr": "فن النسيج",
-    "dims": "100 × 120 cm",
-    "price": "1 799 DT",
-    "descEn": "This painting depicts a Tunisian woman dressed in traditional attire, weaving a rug on a wooden loom. Around her, baskets filled with balls of wool and colorful rugs decorate the scene. In the background, the blue doors, arches, and tiles evoke traditional Tunisian architecture. This artwork highlights the beauty of Tunisian heritage and the expertise of its artisans.",
-    "descFr": "Ce tableau représente une femme tunisienne vêtue d’une tenue traditionnelle, en train de tisser un tapis sur un métier en bois. Autour d’elle, des paniers remplis de pelotes de laine et des tapis colorés décorent la scène. À l’arrière-plan, les portes bleues, les arches et les faïences rappellent l’architecture traditionnelle tunisienne. Cette œuvre met en valeur la beauté du patrimoine tunisien et le savoir-faire des artisans.",
-    "descAr": "تجسد هذه اللوحة امرأة تونسية ترتدي زيّاً تقليدياً وهي تنسج زربية على منوال خشبي. وتحيط بها سلال ممتلئة بكرات الصوف وزرابٍ ملونة تزين المشهد. وفي الخلفية، تذكرنا الأبواب الزرقاء والقباب والسراميك بالعمارة التونسية التقليدية. تسلط هذه العمل الفني الضوء على جمال التراث التونسي وبراعة الحرفيين.",
     "sold": false
   },
   {
@@ -115,6 +115,21 @@
     "descEn": "This artwork depicts a traditional alleyway with oriental accents, brought to life by two women dressed in traditional attire. In the foreground, the cobblestones, ochre facades, colorful fabrics, and artisanal storefronts compose an authentic setting. In the background, the archways, lush vegetation, and the green-roofed minaret stand out against a luminous blue sky. The harmony of warm colors and architectural details evokes the richness of Tunisian heritage, tradition, and the gentleness of daily life.",
     "descFr": "Cette œuvre représente une ruelle traditionnelle aux accents orientaux, animée par la présence de deux femmes vêtues d’habits traditionnels. Au premier plan, les pavés, les façades ocre, les étoffes colorées et les devantures artisanales composent un décor authentique. À l’arrière-plan, les arcades, la végétation luxuriante et le minaret à toiture verte se détachent sur un ciel bleu lumineux. L’harmonie des couleurs chaudes et des détails architecturaux évoque la richesse du patrimoine tunisien, la tradition et la douceur de la vie quotidienne.",
     "descAr": "تجسد هذه اللوحة زقاقاً تقليدياً بلمسات شرقية، تضفي عليه الحيوية امرأتان مرتديتان أزياء تقليدية. في المقدمة، تشكل الأحجار المرصوفة، والواجهات ذات اللون الأصفر الترابي، والأقمشة الملونة، واجهات الحرفيين مشهداً أصيلاً. وفي الخلفية، تبرز الأقواس، والنباتات الكثيفة، والمئذنة ذات السقف الأخضر بوضوح أمام سماء زرقاء مشحونة بالضوء. يجسد انسجام الألوان الدافئة والتفاصيل المعمارية ثراء التراث التونسي وعراقة التقاليد وروعة الحياة اليومية وهدوءها.",
+    "sold": false
+  },
+  {
+    "id": "gaze-of-africa",
+    "category": "patrimoine",
+    "img": "images/paintings/gaze-of-africa.webp",
+    "thumb": "images/paintings/thumbs/gaze-of-africa.webp",
+    "titleEn": "The Soul of Sidi Bou Said",
+    "titleFr": "L'Ame de Sidi Bou Saïd",
+    "titleAr": "روح سيدي بوسعيد",
+    "dims": "90 × 70 cm",
+    "price": "899 DT",
+    "descEn": "Original painting capturing the enchanting atmosphere and traditional architecture of Sidi Bou Said's picturesque alleys. Signed by LINA.S with a wooden frame.",
+    "descFr": "Peinture originale capturant l'atmosphère enchanteresse et l'architecture typique des ruelles de Sidi Bou Saïd. Signée par LINA.S avec un cadre en bois.",
+    "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق.",
     "sold": false
   },
   {
@@ -206,21 +221,6 @@
     "descEn": "An elderly craftsman in a red chechia sits cross-legged in his tiled shop, working leather by hand beneath a wrought-iron archway open to the medina.",
     "descFr": "Un artisan âgé coiffé d'une chéchia rouge, assis en tailleur dans son échoppe carrelée, travaille le cuir à la main sous une arcade en fer forgé ouverte sur la médina.",
     "descAr": "حرفي مسن يرتدي الشاشية الحمراء، جالساً على الأرض المزخرفة بالزليج في دكانه، يشتغل الجلد بيديه تحت قوس من الحديد المطاوع يطل على المدينة العتيقة."
-  },
-  {
-    "id": "gaze-of-africa",
-    "category": "patrimoine",
-    "img": "images/paintings/gaze-of-africa.webp",
-    "thumb": "images/paintings/thumbs/gaze-of-africa.webp",
-    "titleEn": "The Soul of Sidi Bou Said",
-    "titleFr": "L'Ame de Sidi Bou Saïd",
-    "titleAr": "روح سيدي بوسعيد",
-    "dims": "90 × 70 cm",
-    "price": "899 DT",
-    "descEn": "Original painting capturing the enchanting atmosphere and traditional architecture of Sidi Bou Said's picturesque alleys. Signed by LINA.S with a wooden frame.",
-    "descFr": "Peinture originale capturant l'atmosphère enchanteresse et l'architecture typique des ruelles de Sidi Bou Saïd. Signée par LINA.S avec un cadre en bois.",
-    "descAr": "لوحة أصلية تجسد الأجواء الساحرة والأصالة المعمارية في أزقة سيدي بوسعيد بين الأبواب الزرقاء واللمسات التراثية. موقعة من الفنانة LINA.S ومؤطرة بإطار خشبي أنيق.",
-    "sold": false
   },
   {
     "id": "bedouin-grinding",
