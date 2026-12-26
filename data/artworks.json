@@ -42,6 +42,24 @@
     "descAr": "اللوحة الثالثة من الثلاثية — أناقة برتقالية بزخارف هندسية، تحمل بيدها زهرة لسان الثور البيضاء بلطف."
   },
   {
+    "id": "ruelle-de-sidi-bou-said-3",
+    "category": "paysages",
+    "categories": [
+      "paysages"
+    ],
+    "img": "images/paintings/ruelle-de-sidi-bou-said-3.jpg",
+    "thumb": "images/paintings/thumbs/ruelle-de-sidi-bou-said-3.jpg",
+    "titleEn": "Alley in Sidi Bou Said 3",
+    "titleFr": "Ruelle de Sidi Bou Saïd 3",
+    "titleAr": "زقاق في سيدي بوسعيد 3",
+    "dims": "80 × 100 cm",
+    "price": "799 DT",
+    "descEn": "This captivating canvas invites the viewer into a peaceful alleyway in Sidi Bou Said, bathed in the gentle warmth of Mediterranean light. In the foreground, traditional whitewashed walls contrast gracefully with the deep blue of a wooden window and the vibrant pink cascades of bougainvillea. The composition guides the eye along the luminous path toward a tranquil background, creating an atmosphere of serene timelessness. Through expressive brushstrokes and a luminous palette, Lina Troudi celebrates the poetic architecture and enduring charm of this iconic Tunisian village.",
+    "descFr": "Tu es un expert en histoire de l’art et en analyse artistique.\n\nAnalyse attentivement le tableau que je t’envoie et rédige une description artistique professionnelle en français.\n\nTa description doit :\n- Présenter le sujet principal de l’œuvre.\n- Décrire les éléments au premier plan et à l’arrière-plan.\n- Mentionner les couleurs dominantes et l’ambiance générale.\n- Mettre en valeur les détails artistiques, culturels ou symboliques visibles.\n- Expliquer brièvement ce que l’œuvre évoque.\n\n**Consignes :**\n- Utilise un français élégant, naturel et accessible.\n- Rédige un seul paragraphe de 60 à 90 mots.\n- Adopte un style adapté à une exposition artistique ou à un catalogue de peintures.\n- N’invente aucune information sur l’artiste, la date ou la signification de l’œuvre.\n- Évite les répétitions et les descriptions trop longues.\n- Donne uniquement la description finale, sans introduction ni c",
+    "descAr": "توجه هذه اللوحة الساحرة الناظر نحو زقاق هادئ في سيدي بوسعيد، غارق في دفء النور المتوسطي اللطيف. تبرز في المقدمة الجدران التقليدية المطلية باللون الأبيض لتعكس بانسجام تدرجات الزرقاء العميقة لنافذة خشبية وورود الجهنمية الوردية الزاهية. تقود التكوينات البصرية العين ببراعة على طول الممر المضيء نحو خلفية هادئة، مما يضفي أجواء من السكينة الخالدة. ومن خلال ضربات الفرشاة المعبرة والألوان المشرقة، تحتفي الفنانة لينا ترودي بالمعمار الشعري والجاذبية الأصيلة لهذه القرية التونسية العريقة.",
+    "sold": false
+  },
+  {
     "id": "l-art-du-tissage",
     "category": "patrimoine",
     "img": "images/paintings/l-art-du-tissage.webp",
