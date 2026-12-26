@@ -42,6 +42,25 @@
     "descAr": "اللوحة الثالثة من الثلاثية — أناقة برتقالية بزخارف هندسية، تحمل بيدها زهرة لسان الثور البيضاء بلطف."
   },
   {
+    "id": "l-elegance-du-sefsari-tunisien",
+    "category": "patrimoine",
+    "categories": [
+      "patrimoine"
+    ],
+    "img": "images/paintings/l-elegance-du-sefsari-tunisien.jpg",
+    "thumb": "images/paintings/thumbs/l-elegance-du-sefsari-tunisien.jpg",
+    "titleEn": "",
+    "titleFr": "L’élégance du Sefsari tunisien",
+    "titleAr": "",
+    "dims": "80 × 100 cm",
+    "price": "799 DT",
+    "descEn": "",
+    "descFr": "Cette œuvre met en scène une femme tunisienne vêtue d’une robe traditionnelle rouge richement brodée de fils dorés, enveloppée dans un élégant sefseri blanc qu’elle soulève délicatement d’un geste gracieux. Son visage finement maquillé et sa parure raffinée soulignent sa féminité et sa prestance. À l’arrière-plan, des arabesques végétales, des fleurs stylisées et des motifs géométriques aux couleurs vives composent un décor ornemental. Le tableau célèbre l’élégance féminine et la richesse du patrimoine vestimentaire tunisien.",
+    "descAr": "",
+    "sold": false,
+    "needsTranslation": true
+  },
+  {
     "id": "l-art-du-tissage",
     "category": "patrimoine",
     "img": "images/paintings/l-art-du-tissage.webp",
