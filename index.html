@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
+<link rel="icon" type="image/png" href="images/site/favicon.png">
+<link rel="apple-touch-icon" href="images/site/apple-touch-icon.png">
 <link rel="preload" as="image" href="images/site/hero.webp">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tailwind.css">
@@ -37,8 +39,6 @@ if(location.protocol === 'file:'){
 }
 </script>
 
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
 <!-- ============ NAV ============ -->
 <header id="siteNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
@@ -50,7 +50,7 @@ if(location.protocol === 'file:'){
 
     <nav class="hidden lg:flex items-center gap-9 text-sm">
       <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Galerie</a>
-      <a href="#triptyque" class="nav-link" data-i18n="nav.triptyque">Collection Triptyque</a>
+      <a href="#sets" class="nav-link" data-i18n="nav.triptyque">Collection Triptyque</a>
       <a href="#about" class="nav-link" data-i18n="nav.about">À Propos</a>
       <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -73,7 +73,7 @@ if(location.protocol === 'file:'){
   <!-- mobile menu -->
   <div id="mobileMenu" class="hidden lg:hidden glass mx-3 mt-2 rounded-3xl px-6 py-6 flex flex-col gap-5 text-sm">
     <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Galerie</a>
-    <a href="#triptyque" class="nav-link" data-i18n="nav.triptyque">Collection Triptyque</a>
+    <a href="#sets" class="nav-link" data-i18n="nav.triptyque">Collection Triptyque</a>
     <a href="#about" class="nav-link" data-i18n="nav.about">À Propos</a>
     <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
     <div id="langSwitchMobile" class="flex items-center gap-2 pt-1">
@@ -87,7 +87,7 @@ if(location.protocol === 'file:'){
 
 <!-- ============ HERO ============ -->
 <section id="top" class="relative min-h-[100svh] flex items-end overflow-hidden bg-[var(--charcoal)]">
-  <div id="heroBg" class="absolute inset-0 bg-cover bg-center scale-110" style="background-image:url('images/site/hero.webp'); filter:saturate(0.85) brightness(0.55);"></div>
+  <div id="heroBg" class="absolute inset-0 bg-cover bg-center" style="background-image:url('images/site/hero.webp'); filter:saturate(0.85) brightness(0.55);"></div>
   <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(18,18,18,0.55) 0%, rgba(18,18,18,0.35) 35%, rgba(18,18,18,0.92) 100%);"></div>
   <div class="absolute inset-0" style="background:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.18), transparent 45%);"></div>
 
@@ -108,7 +108,7 @@ if(location.protocol === 'file:'){
 
     <div class="reveal in reveal-delay-3 hairline my-10 opacity-30"></div>
 
-    <div class="reveal in reveal-delay-3 grid grid-cols-3 max-w-lg gap-6 text-[var(--ivory)]">
+    <div class="reveal in reveal-delay-3 grid grid-cols-2 max-w-sm gap-6 text-[var(--ivory)]">
       <div>
         <p class="font-display text-3xl md:text-4xl gold-text"><span class="counter" data-target="24">0</span>+</p>
         <p class="text-[11px] mt-1 text-ivory/55 leading-snug" data-i18n="hero.stat1">Œuvres Exposées</p>
@@ -116,10 +116,6 @@ if(location.protocol === 'file:'){
       <div>
         <p class="font-display text-3xl md:text-4xl gold-text">100%</p>
         <p class="text-[11px] mt-1 text-ivory/55 leading-snug" data-i18n="hero.stat2">Huile sur Toile</p>
-      </div>
-      <div>
-        <p class="font-display text-3xl md:text-4xl gold-text flex items-center gap-1"><i data-lucide="globe" class="w-7 h-7"></i></p>
-        <p class="text-[11px] mt-1 text-ivory/55 leading-snug" data-i18n="hero.stat3">Livraison Mondiale</p>
       </div>
     </div>
   </div>
@@ -130,73 +126,70 @@ if(location.protocol === 'file:'){
   </div>
 </section>
 
+<!-- ============ LA FRANÇAISE : bandeau artiste (juste après l'accueil) ============ -->
+<section id="about" class="bg-[var(--ivory)] py-12 md:py-16">
+  <div id="aboutBox" class="max-w-[1100px] mx-auto px-6 md:px-10">
+    <div class="reveal flex flex-col sm:flex-row items-center sm:items-start gap-6 md:gap-10">
+      <div class="shrink-0 relative">
+        <div class="absolute -inset-2 rounded-full border border-gold/50 pointer-events-none"></div>
+        <img src="images/site/artist.webp" alt="Lina Troudi dans son atelier" loading="lazy" decoding="async" class="relative w-28 h-28 md:w-36 md:h-36 rounded-full object-cover object-top painting-shadow">
+      </div>
+      <div class="text-center sm:text-left">
+        <span class="tracked uppercase text-[11px] text-[var(--terracotta)] block mb-2" data-i18n="about.kicker">L'Artiste</span>
+        <h2 class="font-display text-2xl md:text-4xl mb-3"><span class="italic" data-i18n="about.title">À Propos de Lina Troudi</span></h2>
+        <p class="about-text text-[14.5px] md:text-[15px] leading-relaxed text-charcoal/70" data-i18n="about.desc">Depuis son atelier de Tunis, Lina Troudi peint à l'huile des scènes où se croisent le désert tunisien, ses caravanes et ses artisanes, et la silhouette élégante de l'Afrique. Sa touche réaliste et sa palette texturée transforment chaque toile en un hommage vibrant à l'identité et au patrimoine.</p>
+        <div class="about-extra mt-5 grid grid-cols-3 gap-4 max-w-md mx-auto sm:mx-0">
+          <div><p class="font-display text-xl gold-text">100%</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat1">Réalisme &amp; Texture</p></div>
+          <div><p class="font-display text-xl gold-text">TN · AFR</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat2">Double Identité</p></div>
+          <div><p class="font-display text-xl gold-text" data-i18n="about.stat3label">Atelier</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat3">Tunis, Tunisie</p></div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3 justify-center sm:justify-start">
+          <button id="aboutMore" type="button" class="btn-gold rounded-full px-6 py-3 text-[11px] tracked uppercase"><span class="more-label" data-i18n="about.more">Lire mon histoire</span><span class="less-label" data-i18n="about.less">Réduire</span></button>
+          <a href="#contact" class="rounded-full px-6 py-3 text-[11px] tracked uppercase border border-charcoal/20 hover:border-[var(--gold)] transition-colors" data-i18n="about.cta">Prendre Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ============ GALLERY ============ -->
-<section id="gallery" class="bg-[var(--ivory-deep)] py-24 md:py-32">
+<section id="gallery" class="bg-[var(--ivory-deep)] py-12 md:py-24">
   <div class="max-w-[1400px] mx-auto px-6 md:px-10">
 
-    <div class="reveal flex flex-col items-center text-center mb-14">
-      <span class="tracked uppercase text-[11px] text-[var(--terracotta)] mb-4" data-i18n="gallery.kicker">La Collection Complète</span>
+    <div class="reveal flex flex-col items-center text-center mb-6 md:mb-10">
+      <span class="tracked uppercase text-[11px] text-[var(--terracotta)] mb-3" data-i18n="gallery.kicker">La Collection Complète</span>
       <h2 class="font-display text-3xl md:text-5xl">
         <span class="italic gold-text" data-i18n="gallery.title">La Galerie</span>
       </h2>
     </div>
 
-    <div class="reveal flex flex-wrap justify-center gap-3 mb-14" id="filterTabs">
-      <button class="tab-pill active rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="all" data-i18n="filter.all">Tous</button>
-      <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="triptyques" data-i18n="filter.triptyques">Triptyques &amp; Ensembles</button>
-    </div>
-
-    <div id="triptyque" class="mb-20 md:mb-28">
-    <div class="reveal flex flex-col items-center text-center mb-12">
-      <span class="tracked uppercase text-[11px] text-[var(--terracotta)] mb-4" data-i18n="triptyque.kicker">Collection Signature</span>
-      <h2 class="font-display text-3xl md:text-5xl">
-        <span class="italic gold-text" data-i18n="triptyque.title">Triptyque Africain de Luxe</span>
-      </h2>
-      <p class="max-w-2xl mt-6 text-sm md:text-base text-charcoal/65 leading-relaxed" data-i18n="triptyque.desc">
-        Un triptyque monumental à l'huile célébrant l'élégance et la richesse culturelle africaine — trois toiles pensées comme une seule œuvre, à accrocher ensemble pour révéler toute leur harmonie.
-      </p>
-    </div>
-
-    <!-- Écrin du triptyque : ivoire / anthracite / or -->
-    <div class="reveal relative rounded-[28px] md:rounded-[32px] border border-gold/25 bg-gradient-to-b from-[var(--ivory-deep)] to-[var(--ivory)] px-5 py-9 md:px-10 md:py-12 overflow-hidden">
-
-      <!-- Filet doré décoratif -->
-      <div class="pointer-events-none absolute inset-0 rounded-[28px] md:rounded-[32px] border border-gold/10"></div>
-
-      <!-- Badge : ensemble indissociable -->
-      <div class="relative flex justify-center mb-8 md:mb-10">
-        <span class="inline-flex items-center gap-2 rounded-full border border-[var(--gold)] px-5 py-2 text-[10.5px] md:text-[11px] tracked uppercase gold-text bg-[var(--charcoal)] shadow-[0_10px_26px_-14px_rgba(212,175,55,0.7)]">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span data-i18n="triptyque.badge">Ensemble indissociable — 3 pièces</span>
-        </span>
-      </div>
-
-      <!-- 3 tableaux côte à côte -->
-      <div id="triptychCards" class="relative grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-7">
-        <!-- injected by JS -->
-      </div>
-
-      <div class="hairline my-9 md:my-11"></div>
-
-      <!-- Prix unique — affiché une seule fois pour l'ensemble -->
-      <div class="relative flex flex-col items-center text-center gap-2">
-        <span class="text-[10.5px] tracked uppercase text-charcoal/45" data-i18n="triptyque.setNote">Ensemble Indissociable (3 Pièces)</span>
-        <p id="triptychPrice" class="font-display text-4xl md:text-5xl italic gold-text leading-none">999 DT</p>
-        <p class="text-[11px] tracked uppercase text-charcoal/50 max-w-sm" data-i18n="triptyque.priceNote">
-          (Prix pour la collection complète des 3 pièces)
-        </p>
-
-        <a id="triptychWhatsapp" href="#" target="_blank" rel="noopener" class="btn-whatsapp rounded-full px-8 py-4 mt-5 text-xs tracked uppercase inline-flex items-center gap-2">
-          <i data-lucide="message-circle"></i>
-          <span data-i18n="triptyque.orderBtn">Commander le triptyque (999)</span>
-        </a>
+    <div id="filterBar" class="filter-bar sticky top-[68px] md:top-[78px] z-30 -mx-6 md:mx-0 px-6 md:px-0 py-3">
+      <div id="filterTabs" class="flex gap-2 md:gap-3 overflow-x-auto md:overflow-visible md:flex-wrap md:justify-center no-scrollbar">
+        <button class="tab-pill active rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="all" data-i18n="filter.all">Tous</button>
+        <button class="tab-pill rounded-full px-5 py-2.5 text-[12px] tracked uppercase" data-filter="triptyques" data-i18n="filter.triptyques">Triptyques &amp; Ensembles</button>
       </div>
     </div>
+
+    <div class="flex items-center justify-between gap-4 mt-4 mb-6 md:mb-8">
+      <p id="resultCount" class="text-[12px] md:text-[13px] text-charcoal/55"></p>
+      <label class="flex items-center gap-2 text-[12px] text-charcoal/60">
+        <span data-i18n="sort.label">Trier</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="default" data-i18n="sort.default">Notre sélection</option>
+          <option value="priceAsc" data-i18n="sort.priceAsc">Prix croissant</option>
+          <option value="priceDesc" data-i18n="sort.priceDesc">Prix décroissant</option>
+          <option value="sizeDesc" data-i18n="sort.sizeDesc">Plus grandes d'abord</option>
+        </select>
+      </label>
     </div>
 
-    <div id="galleryGrid" class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div id="galleryGrid" class="relative grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-7 md:gap-x-8 md:gap-y-12">
       <!-- injected by JS -->
     </div>
+
+    <!-- Ensembles : plusieurs tableaux vendus ensemble (triptyque…) — construits par JS -->
+    <div id="sets" class="mt-16 md:mt-28"></div>
   </div>
 </section>
 
@@ -205,8 +198,11 @@ if(location.protocol === 'file:'){
   <div id="lbOverlay" class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm"></div>
   <div class="lb-panel glass relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl md:rounded-[28px] grid md:grid-cols-2">
     <button id="lbClose" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[var(--charcoal)] text-[var(--ivory)] flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-    <div id="lbImageWrap" class="bg-[var(--charcoal)] flex items-center justify-center p-6 md:p-10">
+    <div id="lbImageWrap" class="relative bg-[var(--charcoal)] flex items-center justify-center p-6 md:p-10">
       <img id="lbImage" src="" alt="" class="max-h-[46vh] md:max-h-[70vh] w-auto object-contain painting-shadow rounded-[2px]">
+      <span id="lbCount" class="absolute left-4 top-4 text-[11px] tracking-[0.2em] text-ivory/70"></span>
+      <button id="lbPrev" type="button" aria-label="Précédent" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-ivory/90 text-[var(--charcoal)] flex items-center justify-center"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="lbNext" type="button" aria-label="Suivant" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-ivory/90 text-[var(--charcoal)] flex items-center justify-center"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
     </div>
     <div class="p-7 md:p-10 flex flex-col">
       <span id="lbCategory" class="tracked uppercase text-[10px] text-[var(--terracotta)] mb-3"></span>
@@ -233,51 +229,26 @@ if(location.protocol === 'file:'){
 
       <p id="lbDesc" class="text-[13.5px] leading-relaxed text-charcoal/70 mb-7"></p>
 
-      <a id="lbWhatsapp" href="#" target="_blank" rel="noopener" class="mt-auto btn-whatsapp rounded-full px-6 py-3.5 text-[11px] tracked uppercase text-center inline-flex items-center justify-center gap-2">
+      <ul class="mb-6 space-y-2 text-[12.5px] text-charcoal/65">
+        <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 gold-text shrink-0"></i><span data-i18n="lightbox.trust1">Peinture à l'huile originale, pièce unique</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 gold-text shrink-0"></i><span data-i18n="lightbox.trust2">Peinte à la main et signée par l'artiste</span></li>
+      </ul>
+      <div class="mt-auto flex gap-3">
+        <a id="lbWhatsapp" href="#" target="_blank" rel="noopener" class="flex-1 btn-whatsapp rounded-full px-6 py-3.5 text-[11px] tracked uppercase text-center inline-flex items-center justify-center gap-2">
         <i data-lucide="message-circle" class="w-4 h-4"></i> <span data-i18n="lightbox.askPrice">طلب اللوحة عبر واتساب</span>
       </a>
+        <button id="lbShare" type="button" class="shrink-0 rounded-full px-5 py-3.5 text-[11px] tracked uppercase border border-charcoal/25 hover:border-[var(--gold)] transition-colors inline-flex items-center gap-2"><i data-lucide="share-2" class="w-4 h-4"></i><span id="lbShareLabel" data-i18n="lightbox.share">Partager</span></button>
+      </div>
+      <div id="lbMore" class="mt-8 pt-6 border-t border-[var(--line)] hidden">
+        <p class="tracked uppercase text-[10px] text-charcoal/45 mb-3" data-i18n="lightbox.more">À voir aussi</p>
+        <div id="lbMoreList" class="grid grid-cols-4 gap-2"></div>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- ============ ABOUT ARTIST ============ -->
-<section id="about" class="bg-[var(--ivory)] py-24 md:py-32">
-  <div class="max-w-[1400px] mx-auto px-6 md:px-10 grid lg:grid-cols-[0.85fr_1.15fr] gap-14 items-center">
 
-    <div class="reveal relative about-frame rounded-[24px]">
-      <div class="absolute -inset-4 md:-inset-6 border border-gold/40 rounded-[28px] pointer-events-none"></div>
-      <img src="images/site/artist.webp" alt="Lina Troudi dans son atelier" loading="lazy" decoding="async" class="relative w-full rounded-[24px] painting-shadow object-cover aspect-[4/5]">
-    </div>
-
-    <div class="reveal reveal-delay-1">
-      <span class="tracked uppercase text-[11px] text-[var(--terracotta)] mb-4 block" data-i18n="about.kicker">L'Artiste</span>
-      <h2 class="font-display text-3xl md:text-5xl mb-7">
-        <span class="italic" data-i18n="about.title">À Propos de Lina Troudi</span>
-      </h2>
-
-      <p class="text-[15px] leading-relaxed text-charcoal/70 mb-8" data-i18n="about.desc">
-        Depuis son atelier de Tunis, Lina Troudi peint à l'huile des scènes où se croisent le désert tunisien, ses caravanes et ses artisanes, et la silhouette élégante de l'Afrique. Sa touche réaliste et sa palette texturée transforment chaque toile en un hommage vibrant à l'identité et au patrimoine.
-      </p>
-
-      <div class="grid grid-cols-3 gap-6 mb-9">
-        <div>
-          <p class="font-display text-2xl gold-text">100%</p>
-          <p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat1">Réalisme &amp; Texture</p>
-        </div>
-        <div>
-          <p class="font-display text-2xl gold-text">TN · AFR</p>
-          <p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat2">Double Identité</p>
-        </div>
-        <div>
-          <p class="font-display text-2xl gold-text" data-i18n="about.stat3label">Atelier</p>
-          <p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat3">Tunis, Tunisie</p>
-        </div>
-      </div>
-
-      <a href="#contact" class="btn-gold inline-flex rounded-full px-7 py-3.5 text-xs tracked uppercase" data-i18n="about.cta">Prendre Contact</a>
-    </div>
-  </div>
-</section>
 
 <!-- ============ FOOTER ============ -->
 <footer id="contact" class="bg-[var(--charcoal)] text-[var(--ivory)] pt-20 pb-8">
@@ -295,7 +266,7 @@ if(location.protocol === 'file:'){
       <p class="tracked uppercase text-[11px] text-[var(--gold)] mb-5" data-i18n="footer.navHeading">Navigation</p>
       <ul class="space-y-3 text-[13.5px] text-ivory/60">
         <li><a href="#gallery" class="hover:text-[var(--gold)] transition-colors" data-i18n="nav.gallery">Galerie</a></li>
-        <li><a href="#triptyque" class="hover:text-[var(--gold)] transition-colors" data-i18n="nav.triptyque">Collection Triptyque</a></li>
+        <li><a href="#sets" class="hover:text-[var(--gold)] transition-colors" data-i18n="nav.triptyque">Collection Triptyque</a></li>
         <li><a href="#about" class="hover:text-[var(--gold)] transition-colors" data-i18n="nav.about">À Propos</a></li>
       </ul>
     </div>

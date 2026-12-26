@@ -45,8 +45,21 @@ export function setLanguage(lang){
   document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
 }
 
+/* Langue de départ : celle choisie auparavant, sinon celle du téléphone / navigateur (ar, en ou fr) */
+const LANG_KEY = 'lina_lang';
+export function initialLang(){
+  let saved = '';
+  try{ saved = localStorage.getItem(LANG_KEY) || ''; }catch(_){}
+  if(translations[saved]) return saved;
+  const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+  return translations[nav] ? nav : DEFAULT_LANG;
+}
+
 export function initLanguageButtons(){
   document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    btn.addEventListener('click', () => {
+      try{ localStorage.setItem(LANG_KEY, btn.dataset.lang); }catch(_){}
+      setLanguage(btn.dataset.lang);
+    });
   });
 }

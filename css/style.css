@@ -17,11 +17,6 @@
     color:var(--charcoal);
     font-family:'Cairo',sans-serif;
     overflow-x:hidden;
-    cursor:none;
-  }
-  @media (max-width: 900px), (hover:none){
-    body{cursor:auto;}
-    .cursor-dot,.cursor-ring{display:none !important;}
   }
 
   .font-display{font-family:'Cormorant Garamond',serif;}
@@ -33,16 +28,6 @@
   .gold-text{color:var(--gold);}
   .terracotta-text{color:var(--terracotta);}
 
-  /* Custom cursor */
-  .cursor-dot,.cursor-ring{
-    position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
-    border-radius:50%;
-    transform:translate(-50%,-50%);
-    mix-blend-mode:difference;
-  }
-  .cursor-dot{width:6px;height:6px;background:var(--gold);}
-  .cursor-ring{width:34px;height:34px;border:1px solid var(--gold);transition:width .25s,height .25s,border-color .25s,opacity .25s;}
-  .cursor-ring.grow{width:64px;height:64px;background:rgba(212,175,55,0.12);}
 
   /* Glassmorphism */
   .glass{
@@ -158,3 +143,23 @@
   [dir="rtl"] .nav-link::after{left:auto; right:0;}
   [dir="rtl"] #langSwitch{border-left:none; border-right:1px solid var(--line); padding-left:0; padding-right:1.25rem; margin-left:0; margin-right:0.5rem;}
   [dir="rtl"] .lb-panel{direction:rtl;}
+
+
+  /* ===== Refonte : filtres, tri, bandeau artiste, accueil ===== */
+  .no-scrollbar{scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .no-scrollbar::-webkit-scrollbar{display:none;}
+  .tab-pill{flex-shrink:0;white-space:nowrap;}
+  .filter-bar{background:rgba(241,236,225,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .sort-select{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--charcoal);cursor:pointer;}
+  .sort-select:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  #aboutBox .about-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  #aboutBox .about-extra{display:none;}
+  #aboutBox.open .about-text{display:block;-webkit-line-clamp:unset;overflow:visible;}
+  #aboutBox.open .about-extra{display:grid;}
+  #aboutBox .less-label{display:none;}
+  #aboutBox.open .more-label{display:none;}
+  #aboutBox.open .less-label{display:inline;}
+  /* Accueil sur grand écran : le tableau garde sa résolution (plus d'agrandissement flou) */
+  @media (min-width:1024px){
+    #heroBg{background-size:auto 100%;background-position:right center;background-repeat:no-repeat;background-color:var(--charcoal);filter:saturate(0.95) brightness(0.8) !important;}
+  }

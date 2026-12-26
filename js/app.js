@@ -1,5 +1,5 @@
 /* Point d'entrée du site : charge les données puis démarre chaque module */
-import { loadTranslations, applyTranslations, initLanguageButtons, setVars, priceText } from './i18n.js';
+import { loadTranslations, setLanguage, initialLang, initLanguageButtons } from './i18n.js';
 import { setCategories } from './categories.js';
 import { createIcons } from './icons.js';
 import { initUI } from './ui.js';
@@ -28,27 +28,23 @@ function loadAnalytics(settings){
 }
 
 async function start(){
-  const [artworks, categories, settings] = await Promise.all([
+  const [artworks, categories, settings, setsData] = await Promise.all([
     fetch('data/artworks.json', { cache: 'no-cache' }).then(r => r.json()),
     getJson('data/categories.json', DEFAULT_CATEGORIES),
     getJson('data/settings.json', {}),
+    getJson('data/sets.json', null),
     loadTranslations()
   ]);
 
   setCategories(categories);
-  setVars({ price: settings.triptychPrice || '999 DT' });
   // Le compteur « œuvres exposées » suit le nombre réel de tableaux
   const counter = document.querySelector('.counter');
   if(counter) counter.dataset.target = String(artworks.length);
 
   initLanguageButtons();
-  applyTranslations();
-  const priceEl = document.getElementById('triptychPrice');
-  const showPrice = () => { if(priceEl) priceEl.textContent = priceText(); };
-  showPrice();
-  document.addEventListener('langchange', showPrice);
+  setLanguage(initialLang());   // langue choisie auparavant, sinon celle du téléphone
 
-  initGallery(artworks);
+  initGallery(artworks, { settings, setsData });
   initLightbox(artworks);
   initUI();
   createIcons();
