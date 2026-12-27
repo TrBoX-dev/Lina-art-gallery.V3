@@ -49,7 +49,7 @@ function renderSets(){
   sets.forEach(s => {
     const n = s.panels.length, cols = Math.min(n, 4);
     const panels = s.panels.map(p => `
-      <div class="group cursor-pointer" data-art-id="${p.id}" data-group="set:${s.id}">
+      <div class="set-panel group cursor-pointer" style="flex:1 1 0%;min-width:0" data-art-id="${p.id}" data-group="set:${s.id}">
         <div class="frame-zoom rounded-lg md:rounded-2xl overflow-hidden painting-shadow">
           <img src="${p.thumb || p.img}" alt="${titleOf(p)}" loading="lazy" decoding="async" class="block w-full h-auto">
         </div>
@@ -71,7 +71,7 @@ function renderSets(){
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>${fmt('set.badge', { n })}</span>
           </span>
         </div>
-        <div class="relative grid gap-2 md:gap-7" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${panels}</div>
+        <div class="set-row relative ${n <= 4 ? 'flex items-start' : 'grid'} gap-2 md:gap-7" style="${n <= 4 ? '' : `grid-template-columns:repeat(${cols},minmax(0,1fr))`}">${panels}</div>
         <div class="hairline my-7 md:my-11"></div>
         <div class="relative flex flex-col items-center text-center gap-2">
           <span class="text-[10.5px] tracked uppercase text-charcoal/45">${fmt('set.note', { n })}</span>
@@ -83,6 +83,13 @@ function renderSets(){
         </div>
       </div>`;
     wrap.appendChild(block);
+    // Les panneaux ont la même hauteur : chaque panneau reçoit une largeur proportionnelle à sa forme réelle
+    if(n <= 4){
+      block.querySelectorAll('.set-panel img').forEach(img => {
+        const fit = () => { if(img.naturalWidth && img.naturalHeight) img.closest('.set-panel').style.flex = `${img.naturalWidth / img.naturalHeight} 1 0%`; };
+        if(img.complete) fit(); else img.addEventListener('load', fit);
+      });
+    }
   });
   createIcons(wrap);
 }

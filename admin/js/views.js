@@ -227,6 +227,7 @@ export function settings(state){
   const s = state.settings, pending = state.list.filter(a => a.needsTranslation).length;
   return `${back('Réglages')}
   <main class="screen form">
+    <button class="btn ghost big" data-act="go-about">${icon('user-round', 22)} Fiche de l’artiste</button>
     <button class="btn ghost big" data-act="go-cats">${icon('tags', 22)} Catégories <span class="count">${state.categories.length}</span></button>
 
     <section class="sec">
@@ -266,6 +267,7 @@ export function cats(state){
         <span class="meta"><strong>${esc(c.fr)}</strong><small>${base.filter(a => catsOf(a).includes(c.id)).length} tableau(x)</small></span>
         <span class="round pen">${icon('pencil', 22)}</span></li>`).join('')}</ul>
     <button class="btn primary" style="margin-top:16px" data-act="cat-new">${icon('circle-plus', 22)} Nouvelle catégorie</button>
+    ${state.categories.some(c => /sidibou/.test(String(c.fr || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''))) ? '' : `<button class="btn ghost" data-act="cat-sidi">${icon('sparkles', 22)} Créer « Sidi Bou Saïd » automatiquement</button>`}
   </main>`;
 }
 
@@ -287,6 +289,8 @@ export function catedit(state){
     </section>
     <section class="sec">
       <div class="sec-h"><span class="sec-ic">${icon('image', 22)}</span><label>Tableaux de cette catégorie <span class="count">${c.members.size}</span></label></div>
+      <p class="help">Astuce : écrivez un mot (ex. <b>sidi</b>) puis « Cocher » : tous les tableaux dont le nom contient ce mot sont cochés.</p>
+      <div class="kwrow"><input class="big-input" data-field="catKw" value="${esc(c.kw || '')}" placeholder="Mot à chercher" autocapitalize="off" autocomplete="off"><button class="btn primary" data-act="cat-kw">Cocher</button></div>
       <ul class="checks">${base.map(a => `
         <li><button class="chk ${c.members.has(a.id) ? 'on' : ''}" data-act="cat-member" data-id="${esc(a.id)}">
           ${thumbHtml(state, a)}<span class="meta"><strong>${esc(a.titleFr || a.id)}</strong><small>${esc(emojisOf(state, a))}</small></span>
@@ -380,4 +384,58 @@ export function stats(state){
   }
   return `<header class="top"><div class="top-in"><h1 class="display">Visites</h1>${state.settings.hasGc ? `<button class="round light" aria-label="Actualiser" data-act="stats-reload">${icon('refresh-cw', 22)}</button>` : ''}</div></header>
   <main class="screen with-tabs">${body}</main>${tabbar('stats')}`;
+}
+
+/* ---- Fiche de l'artiste : photo + textes dans les 3 langues ---- */
+const ABOUT_FIELDS = [
+  ['about.kicker', 'Petit titre', 'input'],
+  ['about.title', 'Titre', 'input'],
+  ['about.desc', 'Présentation', 'area'],
+  ['about.val1', 'Chiffre 1', 'input'], ['about.stat1', 'Légende 1', 'input'],
+  ['about.val2', 'Chiffre 2', 'input'], ['about.stat2', 'Légende 2', 'input'],
+  ['about.stat3label', 'Chiffre 3', 'input'], ['about.stat3', 'Légende 3', 'input']
+];
+const LANGS = [['fr', 'Français'], ['en', 'English'], ['ar', 'العربية']];
+
+export function about(state){
+  const a = state.about, L = a.lang, tx = a.texts[L] || {};
+  const dir = L === 'ar' ? 'rtl' : 'ltr';
+  return `${back('Fiche de l’artiste', 'go-settings')}
+  <main class="screen form">
+    <section class="sec avatar-sec">
+      <div class="avatar"><img src="${esc(a.photoPreview)}" alt="Photo de l’artiste"></div>
+      <div class="avatar-btns">
+        <input id="aboutFile" class="vh" type="file" accept="image/*" data-field="aboutFile">
+        <label for="aboutFile" class="btn primary">${icon('camera', 22)} Changer la photo</label>
+        <button class="btn ghost" data-act="about-recrop">${icon('pencil', 22)} Recadrer la photo</button>
+      </div>
+    </section>
+    <div class="seg" role="tablist">${LANGS.map(([k, n]) => `<button class="${L === k ? 'on' : ''}" data-act="about-lang" data-id="${k}">${n}</button>`).join('')}</div>
+    ${L !== 'fr' ? `<button class="btn primary" data-act="about-tr">${icon('sparkles', 22)} Traduire le titre et la présentation depuis le français</button>` : ''}
+    <section class="sec">
+      ${ABOUT_FIELDS.map(([key, label, kind]) => `
+        <label class="fld"><span>${label}</span>
+          ${kind === 'area'
+            ? `<textarea class="big-input area" data-field="ab:${key}" rows="7" dir="${dir}">${esc(tx[key] || '')}</textarea>`
+            : `<input class="big-input" data-field="ab:${key}" value="${esc(tx[key] || '')}" dir="${dir}">`}
+        </label>`).join('')}
+    </section>
+  </main>
+  <footer class="cta"><button class="btn ok" data-act="about-save">${icon('check', 24)} Enregistrer</button></footer>`;
+}
+
+/* ---- Recadrage de la photo (comme la photo de profil d'Instagram) ---- */
+export function crop(state){
+  return `${back('Recadrer la photo', 'crop-cancel')}
+  <main class="screen cropscreen">
+    <p class="help" style="text-align:center">Faites glisser la photo avec le doigt, et pincez (ou utilisez la barre) pour agrandir.</p>
+    <div class="cropstage" id="cropStage"><img id="cropImg" alt="" draggable="false"><div class="cropring"></div></div>
+    <div class="zoomrow">${icon('zoom-in', 22)}<input id="cropZoom" type="range" min="0" max="100" value="0" data-field="cropZoom" aria-label="Zoom"></div>
+    <div class="cropbtns">
+      <button class="btn ghost" data-act="crop-rotate">${icon('rotate-cw', 22)} Pivoter</button>
+      <input id="cropFile" class="vh" type="file" accept="image/*" data-field="cropFile">
+      <label for="cropFile" class="btn ghost">${icon('camera', 22)} Autre photo</label>
+    </div>
+  </main>
+  <footer class="cta"><button class="btn ok" data-act="crop-ok">${icon('check', 24)} Valider</button></footer>`;
 }

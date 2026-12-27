@@ -10,6 +10,9 @@ import { sharePageHtml, sharePagePath, shareImgPath, shareUrl, makeShareImage } 
 import { SITE_BASE } from './config.js';
 import { initDnd } from './dnd.js';
 
+const ABOUT_KEYS = ['about.kicker', 'about.title', 'about.desc', 'about.val1', 'about.stat1', 'about.val2', 'about.stat2', 'about.stat3label', 'about.stat3'];
+const ABOUT_PATH = 'data/about.json';
+
 const root = document.getElementById('app');
 const store = {
   get(){ try{ return localStorage.getItem(TOKEN_KEY) || ''; }catch(_){ return ''; } },
@@ -25,6 +28,8 @@ const state = {
   draft: null, initial: '', priceEdit: null, step: 0, done: null,
   busy: '', abort: null, confirm: null, toast: null, thumbs: {}, trDraft: null, catDraft: null,
   dups: new Set(), triPrice: '999 DT', triPriceDraft: '999',
+  about: { lang: 'fr', texts: { fr: {}, en: {}, ar: {} }, orig: {}, photoPath: 'images/site/artist.webp', photoPreview: SITE_BASE + 'images/site/artist.webp', photoBlob: null },
+  crop: null,
   settings: { gemini: '', gcCode: '', gcKey: '', hasGemini: !!getKey(), hasGc: false },
   stats: { code: '', loading: false, error: '', today: 0, week: 0, month: 0, days: [], top: [] }
 };
@@ -71,6 +76,8 @@ function screen(){
     case 'trlist': return V.trlist(state);
     case 'tredit': return V.tredit(state);
     case 'stats': return V.stats(state);
+    case 'about': return V.about(state);
+    case 'crop': return V.crop(state);
     default: return V.list(state);
   }
 }
@@ -86,6 +93,7 @@ function render(){
     + (state.confirm ? V.confirmBox(state.confirm) : '') + (state.toast ? V.toast(state.toast) : '');
   root.innerHTML = html;
   syncNext(); syncCat();
+  if(state.view === 'crop' && state.token) setupCrop();
   if(state.priceEdit){ const q = document.getElementById('quickPrice'); if(q){ q.focus(); q.select(); } }
 }
 
@@ -327,12 +335,23 @@ initDnd(root, {
 });
 
 /* ---------- catégories ---------- */
-function openCat(id){
+function openCat(id, preset){
   const c = state.categories.find(x => x.id === id);
   const members = new Set(state.list.filter(a => a.category !== 'triptyques' && catsOf(a).includes(id)).map(a => a.id));
   state.catDraft = c ? { isNew: false, id: c.id, emoji: c.emoji || '🖼', fr: c.fr, en: c.en || '', ar: c.ar || '', members, was: c.fr }
-                     : { isNew: true, id: null, emoji: '🌿', fr: '', en: '', ar: '', members: new Set(), was: '' };
+                     : { isNew: true, id: null, emoji: '🌿', fr: '', en: '', ar: '', members: new Set(), was: '', ...(preset || {}) };
+  if(preset && preset.kw) tickByKeyword();
   state.view = 'catedit'; render(); window.scrollTo(0, 0);
+}
+/* Coche tous les tableaux dont le nom contient le mot écrit (sans tenir compte des accents ni des espaces) */
+function tickByKeyword(){
+  const c = state.catDraft, k = normKey(c.kw || ''); if(!k) return 0;
+  let n = 0;
+  state.list.forEach(x => {
+    if(x.category === 'triptyques') return;
+    if(normKey(`${x.titleFr || ''} ${x.titleEn || ''} ${x.titleAr || ''}`).includes(k)){ c.members.add(x.id); n++; }
+  });
+  return n;
 }
 async function saveCat(){
   const c = state.catDraft, fr = c.fr.trim();
@@ -497,6 +516,140 @@ async function saveTr(){
   }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
 }
 
+
+/* ---------- fiche de l'artiste ---------- */
+async function loadAbout(){
+  state.busy = 'Chargement…'; render();
+  try{
+    const saved = await gh.readJsonOrNull(state.token, ABOUT_PATH);
+    let base = {};
+    try{ base = await (await fetch(SITE_BASE + 'data/translations.json', { cache: 'no-store' })).json(); }catch(_){}
+    const texts = {};
+    ['fr', 'en', 'ar'].forEach(l => {
+      texts[l] = {};
+      ABOUT_KEYS.forEach(k => { texts[l][k] = (saved && saved.texts && saved.texts[l] && saved.texts[l][k]) ?? (base[l] && base[l][k]) ?? ''; });
+    });
+    const photoPath = (saved && saved.photo) || 'images/site/artist.webp';
+    Object.assign(state.about, { lang: 'fr', texts, orig: JSON.parse(JSON.stringify(texts)), photoPath, photoPreview: SITE_BASE + photoPath, photoBlob: null });
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e)); return; }
+  state.busy = ''; render();
+}
+
+function loadImageEl(src){
+  return new Promise((resolve, reject) => {
+    const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error('img')); im.src = src;
+  });
+}
+async function openCropFromFile(file){
+  state.busy = 'Ouverture de la photo…'; render();
+  try{
+    const url = URL.createObjectURL(file);
+    const im = await loadImageEl(url);
+    state.busy = ''; startCrop(im);
+  }catch(_){ state.busy = ''; render(); showToast('Cette photo ne peut pas être lue. Essayez-en une autre.'); }
+}
+async function recropCurrent(){
+  state.busy = 'Ouverture de la photo…'; render();
+  try{
+    const u = state.about.photoPreview;
+    const im = await loadImageEl(u.startsWith('blob:') ? u : (u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now()));
+    state.busy = ''; startCrop(im);
+  }catch(_){ state.busy = ''; render(); showToast('Impossible d’ouvrir la photo actuelle.'); }
+}
+function startCrop(src){
+  const W = src.naturalWidth || src.width, H = src.naturalHeight || src.height, K = 280;
+  const minS = Math.max(K / W, K / H);
+  state.crop = { src, W, H, K, minS, s: minS, tx: 0, ty: 0, url: '' };
+  state.view = 'crop'; render();
+}
+function setupCrop(){
+  const c = state.crop; if(!c) return;
+  const stage = document.getElementById('cropStage'), img = document.getElementById('cropImg'), zoom = document.getElementById('cropZoom');
+  if(!stage || !img) return;
+  if(!c.url) c.url = (c.src instanceof HTMLCanvasElement) ? c.src.toDataURL('image/jpeg', 0.92) : c.src.src;
+  img.src = c.url; img.style.width = c.W + 'px'; img.style.height = c.H + 'px';
+  const apply = () => {
+    c.s = Math.min(c.minS * 4, Math.max(c.minS, c.s));
+    const mx = Math.max(0, (c.W * c.s - c.K) / 2), my = Math.max(0, (c.H * c.s - c.K) / 2);
+    c.tx = Math.min(mx, Math.max(-mx, c.tx)); c.ty = Math.min(my, Math.max(-my, c.ty));
+    img.style.transform = `translate(-50%,-50%) translate(${c.tx}px,${c.ty}px) scale(${c.s})`;
+    if(zoom) zoom.value = String(Math.round((c.s / c.minS - 1) / 3 * 100));
+  };
+  c.apply = apply; apply();
+  const pts = new Map(); let startDist = 0, startS = 0, startPos = null;
+  stage.addEventListener('pointerdown', (e) => {
+    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if(pts.size === 1) startPos = { tx: c.tx, ty: c.ty, x: e.clientX, y: e.clientY };
+    if(pts.size === 2){ const [p, q] = [...pts.values()]; startDist = Math.hypot(p.x - q.x, p.y - q.y) || 1; startS = c.s; }
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if(!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if(pts.size === 2){ const [p, q] = [...pts.values()]; c.s = startS * Math.hypot(p.x - q.x, p.y - q.y) / startDist; apply(); }
+    else if(pts.size === 1 && startPos){ c.tx = startPos.tx + (e.clientX - startPos.x); c.ty = startPos.ty + (e.clientY - startPos.y); apply(); }
+  });
+  const up = (e) => {
+    pts.delete(e.pointerId);
+    if(pts.size === 1){ const p = [...pts.values()][0]; startPos = { tx: c.tx, ty: c.ty, x: p.x, y: p.y }; }
+    if(pts.size === 0) startPos = null;
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); c.s *= e.deltaY < 0 ? 1.07 : 0.93; apply(); }, { passive: false });
+}
+function rotateCrop(){
+  const c = state.crop; if(!c) return;
+  const cv = document.createElement('canvas'); cv.width = c.H; cv.height = c.W;
+  const ctx = cv.getContext('2d'); ctx.translate(cv.width / 2, cv.height / 2); ctx.rotate(Math.PI / 2); ctx.drawImage(c.src, -c.W / 2, -c.H / 2);
+  startCrop(cv);
+}
+async function finishCrop(){
+  const c = state.crop; if(!c) return;
+  const out = document.createElement('canvas'); out.width = out.height = 800;
+  const ctx = out.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 800, 800);
+  const cx = c.W / 2 - c.tx / c.s, cy = c.H / 2 - c.ty / c.s, size = c.K / c.s;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(c.src, cx - size / 2, cy - size / 2, size, size, 0, 0, 800, 800);
+  const blob = await new Promise(r => out.toBlob(r, 'image/jpeg', 0.9));
+  state.about.photoBlob = blob; state.about.photoPreview = URL.createObjectURL(blob);
+  state.crop = null; state.view = 'about'; render();
+}
+async function saveAbout(){
+  const ab = state.about, fr = ab.texts.fr, o = ab.orig.fr || {};
+  const need = {};
+  if((fr['about.title'] || '') !== (o['about.title'] || '') && fr['about.title']) need.title = fr['about.title'];
+  if((fr['about.desc'] || '') !== (o['about.desc'] || '') && fr['about.desc']) need.desc = fr['about.desc'];
+  if(Object.keys(need).length && getKey()){
+    state.busy = 'Traduction en cours…'; render();
+    try{
+      const r = await translate(getKey(), need, { deadline: 35000, perCall: 18000 });
+      if(r.titleEn){ ab.texts.en['about.title'] = r.titleEn; ab.texts.ar['about.title'] = r.titleAr; }
+      if(r.descEn){ ab.texts.en['about.desc'] = r.descEn; ab.texts.ar['about.desc'] = r.descAr; }
+    }catch(_){}
+  }
+  state.busy = 'Enregistrement…'; render();
+  try{
+    const files = []; let photo = ab.photoPath;
+    if(ab.photoBlob){ files.push({ path: 'images/site/artist.jpg', blob: ab.photoBlob }); photo = `images/site/artist.jpg?v=${Date.now()}`; }
+    files.push({ path: ABOUT_PATH, text: JSON.stringify({ photo, texts: ab.texts }, null, 2) + '\n' });
+    await gh.commitFiles(state.token, 'Admin : fiche de l’artiste', files);
+    ab.photoPath = photo; ab.photoBlob = null; ab.orig = JSON.parse(JSON.stringify(ab.texts));
+    state.busy = ''; render(); showToast('Fiche enregistrée. Visible sur le site dans une minute.', 'ok', 6000);
+  }catch(e){ state.busy = ''; render(); showToast(friendly(e)); }
+}
+async function aboutTranslate(){
+  const ab = state.about, fr = ab.texts.fr;
+  if(!getKey()){ showToast('Activez d’abord la traduction dans les réglages.'); return; }
+  const need = {}; if(fr['about.title']) need.title = fr['about.title']; if(fr['about.desc']) need.desc = fr['about.desc'];
+  state.busy = 'Traduction en cours…'; render();
+  try{
+    const r = await translate(getKey(), need);
+    if(r.titleEn){ ab.texts.en['about.title'] = r.titleEn; ab.texts.ar['about.title'] = r.titleAr; }
+    if(r.descEn){ ab.texts.en['about.desc'] = r.descEn; ab.texts.ar['about.desc'] = r.descAr; }
+    state.busy = ''; render();
+  }catch(e){ state.busy = ''; render(); showToast(friendlyTr(e)); }
+}
+
 /* ---------- événements ---------- */
 root.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-act]'); if(!el) return;
@@ -516,6 +669,16 @@ root.addEventListener('click', async (ev) => {
   else if(act === 'go-tri'){ state.view = 'tri'; state.triPriceDraft = String(state.triPrice).replace(/\D/g, ''); render(); window.scrollTo(0, 0); }
   else if(act === 'go-trlist'){ state.view = 'trlist'; render(); window.scrollTo(0, 0); }
   else if(act === 'go-stats'){ state.done = null; state.draft = null; state.view = 'stats'; loadStatsNow(); }
+  else if(act === 'go-about'){ state.view = 'about'; loadAbout(); }
+  else if(act === 'about-lang'){ state.about.lang = id; render(); }
+  else if(act === 'about-tr') aboutTranslate();
+  else if(act === 'about-save') saveAbout();
+  else if(act === 'about-recrop') recropCurrent();
+  else if(act === 'crop-rotate') rotateCrop();
+  else if(act === 'crop-ok') finishCrop();
+  else if(act === 'crop-cancel'){ state.crop = null; state.view = 'about'; render(); }
+  else if(act === 'cat-kw'){ const n = tickByKeyword(); render(); showToast(n ? `${n} tableau(x) coché(s)` : 'Aucun tableau ne contient ce mot.', n ? 'ok' : ''); }
+  else if(act === 'cat-sidi') openCat(null, { fr: 'Sidi Bou Saïd', emoji: '⛵', kw: 'sidi bou' });
   else if(act === 'filter'){ state.filterCat = id; render(); }
   else if(act === 'stats-reload') loadStatsNow();
   else if(act === 'save-gemini') saveGemini();
@@ -568,13 +731,18 @@ root.addEventListener('input', (ev) => {
   if(f === 'gemini' || f === 'gcCode' || f === 'gcKey'){ state.settings[f] = ev.target.value; return; }
   if(f === 'triPrice'){ state.triPriceDraft = ev.target.value; return; }
   if(f === 'catFr'){ state.catDraft.fr = ev.target.value; syncCat(); return; }
+  if(f === 'catKw'){ state.catDraft.kw = ev.target.value; return; }
+  if(f.startsWith('ab:')){ state.about.texts[state.about.lang][f.slice(3)] = ev.target.value; return; }
+  if(f === 'cropZoom'){ const c = state.crop; if(c){ c.s = c.minS * (1 + Number(ev.target.value) / 100 * 3); c.apply && c.apply(); } return; }
   if(state.view === 'tredit' && state.trDraft && f in state.trDraft && !state.draft){ state.trDraft[f] = ev.target.value; return; }
   if(!state.draft || f === 'photo' || f === 'token') return;
   state.draft[f] = ev.target.value; syncNext();
 });
 
 root.addEventListener('change', async (ev) => {
-  if(!(ev.target.dataset && ev.target.dataset.field === 'photo')) return;
+  const fld = ev.target.dataset && ev.target.dataset.field;
+  if(fld === 'aboutFile' || fld === 'cropFile'){ const f = ev.target.files && ev.target.files[0]; if(f) openCropFromFile(f); return; }
+  if(fld !== 'photo') return;
   const file = ev.target.files && ev.target.files[0]; if(!file) return;
   state.busy = 'Préparation de la photo…'; render();
   try{ state.draft.photo = await processPhoto(file); }

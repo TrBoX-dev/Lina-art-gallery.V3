@@ -13,6 +13,16 @@ const lightbox = document.getElementById('lightbox');
 const DEFAULT_TITLE = document.title;
 
 const isOpen = () => !lightbox.classList.contains('hidden');
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const preload = (src) => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; if(im.complete) res(); });
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let navBusy = false;
+
+/* Les textes à droite réapparaissent en douceur à chaque changement de tableau */
+function swapInfo(){
+  const info = document.querySelector('.lb-info'); if(!info) return;
+  info.classList.remove('lb-swap'); void info.offsetWidth; info.classList.add('lb-swap');
+}
 const byId = (id) => artworks.find(a => a.id === id);
 
 /* ---------- Identifiants dans l'URL ---------- */
@@ -104,6 +114,8 @@ function refreshContent(art){
 
 function open(art, { updateHistory = true, replace = false, group } = {}){
   const wasOpen = isOpen();
+  const imgEl = document.getElementById('lbImage');
+  if(!wasOpen){ imgEl.style.transition = 'none'; imgEl.style.transform = 'none'; imgEl.style.opacity = '1'; }
   currentArt = art;
   if(group) currentGroup = group;
   navList = groupIds(currentGroup);
@@ -114,6 +126,7 @@ function open(art, { updateHistory = true, replace = false, group } = {}){
   lightbox.classList.add('flex');
   document.body.style.overflow = 'hidden';
   document.querySelector('.lb-panel').scrollTop = 0;
+  if(!wasOpen) swapInfo();
   if(updateHistory){ (wasOpen || replace) ? replaceArtworkURL(art) : pushArtworkURL(art); }
   // Statistiques : compte l'ouverture du tableau (si GoatCounter est actif)
   try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'tableau/' + art.id, title: art.titleFr || art.id, event: true }); }catch(_){}
@@ -128,11 +141,33 @@ function close({ updateHistory = true } = {}){
   if(updateHistory) resetArtworkURL();
 }
 
-function go(delta){
-  if(!currentArt || navList.length < 2) return;
+/* Passe au tableau suivant / précédent avec une animation : l'ancien glisse et s'efface, le nouveau arrive en douceur */
+async function go(delta){
+  if(!currentArt || navList.length < 2 || navBusy) return;
+  navBusy = true;
   const idx = navList.indexOf(currentArt.id);
   const art = byId(navList[(idx + delta + navList.length) % navList.length]);
-  if(art) open(art, { replace: true });
+  const img = document.getElementById('lbImage');
+  const dir = (delta > 0 ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1);   // sens visuel
+  if(!reduceMotion()){
+    img.style.transition = 'transform .24s cubic-bezier(.4,0,1,1), opacity .24s ease-in';
+    img.style.transform = `translateX(${-dir * 80}px) scale(.95)`;
+    img.style.opacity = '0';
+    await Promise.all([wait(220), preload(art.img)]);
+  }
+  open(art, { replace: true });
+  if(!reduceMotion()){
+    img.style.transition = 'none';
+    img.style.transform = `translateX(${dir * 80}px) scale(.95)`;
+    img.style.opacity = '0';
+    void img.offsetWidth;
+    img.style.transition = 'transform .55s cubic-bezier(.16,1,.3,1), opacity .4s ease-out';
+    img.style.transform = 'none';
+    img.style.opacity = '1';
+  }
+  swapInfo();
+  await wait(reduceMotion() ? 0 : 250);
+  navBusy = false;
 }
 
 /* ---------- Partage ---------- */
@@ -191,15 +226,30 @@ export function initLightbox(data){
     if(e.key === 'ArrowLeft') go(rtl ? 1 : -1);
   });
 
-  // Glisser le doigt sur l'image : tableau suivant / précédent
-  let sx = 0, sy = 0;
-  const wrap = document.getElementById('lbImageWrap');
-  wrap.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  // Glisser le doigt sur l'image : elle suit le doigt, puis le tableau suivant / précédent arrive
+  let sx = 0, sy = 0, dragging = false;
+  const wrap = document.getElementById('lbImageWrap'), imgEl = document.getElementById('lbImage');
+  wrap.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dragging = false; }, { passive: true });
+  wrap.addEventListener('touchmove', (e) => {
+    if(navBusy) return;
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if(!dragging && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) dragging = true;
+    if(dragging){
+      imgEl.style.transition = 'none';
+      imgEl.style.transform = `translateX(${dx * 0.8}px) scale(${1 - Math.min(0.05, Math.abs(dx) / 3000)})`;
+      imgEl.style.opacity = String(1 - Math.min(0.45, Math.abs(dx) / 450));
+    }
+  }, { passive: true });
   wrap.addEventListener('touchend', (e) => {
+    if(!dragging) return;
+    dragging = false;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5){
+    if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.4){
       const rtl = document.documentElement.dir === 'rtl';
       go((dx < 0) !== rtl ? 1 : -1);
+    } else {
+      imgEl.style.transition = 'transform .45s cubic-bezier(.16,1,.3,1), opacity .3s ease-out';   // retour en douceur
+      imgEl.style.transform = 'none'; imgEl.style.opacity = '1';
     }
   }, { passive: true });
 

@@ -9,6 +9,14 @@ export const setVars = (v) => { vars = { ...vars, ...v }; };
 export const priceText = () => (currentLang === 'ar' ? String(vars.price || '').replace(/\s*DT$/i, ' د.ت') : String(vars.price || ''));
 let currentLang = DEFAULT_LANG;
 
+/* Remplace certains textes (ex. la fiche de l'artiste modifiée depuis l'administration) */
+export const overrideTexts = (byLang) => {
+  Object.keys(byLang || {}).forEach(lang => {
+    if(!translations[lang]) translations[lang] = {};
+    Object.entries(byLang[lang]).forEach(([k, v]) => { if(String(v || '').trim()) translations[lang][k] = v; });
+  });
+};
+
 export const getLang = () => currentLang;
 export const langKey = (lang) => lang.charAt(0).toUpperCase() + lang.slice(1);
 export const t = (key) => (translations[currentLang] || {})[key];

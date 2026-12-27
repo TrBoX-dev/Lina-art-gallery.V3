@@ -1,5 +1,5 @@
 /* Point d'entrée du site : charge les données puis démarre chaque module */
-import { loadTranslations, setLanguage, initialLang, initLanguageButtons } from './i18n.js';
+import { loadTranslations, setLanguage, initialLang, initLanguageButtons, overrideTexts } from './i18n.js';
 import { setCategories } from './categories.js';
 import { createIcons } from './icons.js';
 import { initUI } from './ui.js';
@@ -28,11 +28,12 @@ function loadAnalytics(settings){
 }
 
 async function start(){
-  const [artworks, categories, settings, setsData] = await Promise.all([
+  const [artworks, categories, settings, setsData, about] = await Promise.all([
     fetch('data/artworks.json', { cache: 'no-cache' }).then(r => r.json()),
     getJson('data/categories.json', DEFAULT_CATEGORIES),
     getJson('data/settings.json', {}),
     getJson('data/sets.json', null),
+    getJson('data/about.json', null),
     loadTranslations()
   ]);
 
@@ -40,6 +41,13 @@ async function start(){
   // Le compteur « œuvres exposées » suit le nombre réel de tableaux
   const counter = document.querySelector('.counter');
   if(counter) counter.dataset.target = String(artworks.length);
+
+  // Fiche de l'artiste modifiée depuis l'administration (textes + photo)
+  if(about){
+    overrideTexts(about.texts);
+    const ph = document.getElementById('aboutPhoto');
+    if(ph && about.photo) ph.src = about.photo;
+  }
 
   initLanguageButtons();
   setLanguage(initialLang());   // langue choisie auparavant, sinon celle du téléphone

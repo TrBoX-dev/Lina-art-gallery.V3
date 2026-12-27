@@ -65,7 +65,9 @@
     "lightbox.trust1": "Original oil painting, one of a kind",
     "lightbox.trust2": "Hand-painted and signed by the artist",
     "about.more": "Read my story",
-    "about.less": "Show less"
+    "about.less": "Show less",
+    "about.val1": "100%",
+    "about.val2": "TN · AFR"
   },
   "fr": {
     "nav.gallery": "Galerie",
@@ -133,7 +135,9 @@
     "lightbox.trust1": "Peinture à l'huile originale, pièce unique",
     "lightbox.trust2": "Peinte à la main et signée par l'artiste",
     "about.more": "Lire mon histoire",
-    "about.less": "Réduire"
+    "about.less": "Réduire",
+    "about.val1": "100%",
+    "about.val2": "TN · AFR"
   },
   "ar": {
     "nav.gallery": "المعرض",
@@ -201,6 +205,8 @@
     "lightbox.trust1": "لوحة زيتية أصلية، قطعة فريدة",
     "lightbox.trust2": "مرسومة يدوياً وموقّعة من الفنانة",
     "about.more": "اقرأ قصتي",
-    "about.less": "إخفاء"
+    "about.less": "إخفاء",
+    "about.val1": "100%",
+    "about.val2": "TN · AFR"
   }
 }

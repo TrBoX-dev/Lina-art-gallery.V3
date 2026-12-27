@@ -91,7 +91,7 @@ if(location.protocol === 'file:'){
   <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(18,18,18,0.55) 0%, rgba(18,18,18,0.35) 35%, rgba(18,18,18,0.92) 100%);"></div>
   <div class="absolute inset-0" style="background:radial-gradient(circle at 15% 20%, rgba(212,175,55,0.18), transparent 45%);"></div>
 
-  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-10 pb-16 md:pb-24 pt-40">
+  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-10 pb-28 md:pb-24 pt-40">
     <p class="reveal in tracked uppercase text-[11px] text-[var(--gold-soft)] mb-6" data-i18n="hero.kicker">Peinture à l'huile — Tunis, Tunisie</p>
 
     <h1 class="text-[var(--ivory)] leading-[1.05]">
@@ -132,15 +132,15 @@ if(location.protocol === 'file:'){
     <div class="reveal flex flex-col sm:flex-row items-center sm:items-start gap-6 md:gap-10">
       <div class="shrink-0 relative">
         <div class="absolute -inset-2 rounded-full border border-gold/50 pointer-events-none"></div>
-        <img src="images/site/artist.webp" alt="Lina Troudi dans son atelier" loading="lazy" decoding="async" class="relative w-28 h-28 md:w-36 md:h-36 rounded-full object-cover object-top painting-shadow">
+        <img id="aboutPhoto" src="images/site/artist.webp" alt="Lina Troudi dans son atelier" loading="lazy" decoding="async" class="relative w-28 h-28 md:w-36 md:h-36 rounded-full object-cover object-top painting-shadow">
       </div>
       <div class="text-center sm:text-left">
         <span class="tracked uppercase text-[11px] text-[var(--terracotta)] block mb-2" data-i18n="about.kicker">L'Artiste</span>
         <h2 class="font-display text-2xl md:text-4xl mb-3"><span class="italic" data-i18n="about.title">À Propos de Lina Troudi</span></h2>
         <p class="about-text text-[14.5px] md:text-[15px] leading-relaxed text-charcoal/70" data-i18n="about.desc">Depuis son atelier de Tunis, Lina Troudi peint à l'huile des scènes où se croisent le désert tunisien, ses caravanes et ses artisanes, et la silhouette élégante de l'Afrique. Sa touche réaliste et sa palette texturée transforment chaque toile en un hommage vibrant à l'identité et au patrimoine.</p>
         <div class="about-extra mt-5 grid grid-cols-3 gap-4 max-w-md mx-auto sm:mx-0">
-          <div><p class="font-display text-xl gold-text">100%</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat1">Réalisme &amp; Texture</p></div>
-          <div><p class="font-display text-xl gold-text">TN · AFR</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat2">Double Identité</p></div>
+          <div><p class="font-display text-xl gold-text" data-i18n="about.val1">100%</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat1">Réalisme &amp; Texture</p></div>
+          <div><p class="font-display text-xl gold-text" data-i18n="about.val2">TN · AFR</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat2">Double Identité</p></div>
           <div><p class="font-display text-xl gold-text" data-i18n="about.stat3label">Atelier</p><p class="text-[11px] text-charcoal/50 mt-1" data-i18n="about.stat3">Tunis, Tunisie</p></div>
         </div>
         <div class="mt-5 flex flex-wrap gap-3 justify-center sm:justify-start">
@@ -200,11 +200,11 @@ if(location.protocol === 'file:'){
     <button id="lbClose" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[var(--charcoal)] text-[var(--ivory)] flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
     <div id="lbImageWrap" class="relative bg-[var(--charcoal)] flex items-center justify-center p-6 md:p-10">
       <img id="lbImage" src="" alt="" class="max-h-[46vh] md:max-h-[70vh] w-auto object-contain painting-shadow rounded-[2px]">
-      <span id="lbCount" class="absolute left-4 top-4 text-[11px] tracking-[0.2em] text-ivory/70"></span>
-      <button id="lbPrev" type="button" aria-label="Précédent" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-ivory/90 text-[var(--charcoal)] flex items-center justify-center"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-      <button id="lbNext" type="button" aria-label="Suivant" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-ivory/90 text-[var(--charcoal)] flex items-center justify-center"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      <span id="lbCount" class="lb-count"></span>
+      <button id="lbPrev" type="button" aria-label="Précédent" class="lb-arrow left-2 md:left-4"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="lbNext" type="button" aria-label="Suivant" class="lb-arrow right-2 md:right-4"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
     </div>
-    <div class="p-7 md:p-10 flex flex-col">
+    <div class="lb-info p-7 md:p-10 flex flex-col">
       <span id="lbCategory" class="tracked uppercase text-[10px] text-[var(--terracotta)] mb-3"></span>
       <h3 id="lbTitle" class="font-display italic text-2xl gold-text mb-5"></h3>
 

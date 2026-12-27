@@ -8,9 +8,45 @@ export const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 function initMenu(){
-  const menu = document.getElementById('mobileMenu');
-  document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('hidden'));
+  const menu = document.getElementById('mobileMenu'), btn = document.getElementById('menuBtn');
+  btn.addEventListener('click', () => menu.classList.toggle('hidden'));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+  // un toucher en dehors du menu le referme aussitôt (sans ouvrir ce qui se trouve dessous)
+  let swallow = false;
+  document.addEventListener('pointerdown', (e) => {
+    if(menu.classList.contains('hidden')) return;
+    if(menu.contains(e.target) || btn.contains(e.target)) return;
+    menu.classList.add('hidden');
+    swallow = true; setTimeout(() => { swallow = false; }, 450);
+  });
+  document.addEventListener('click', (e) => {
+    if(!swallow) return;
+    swallow = false; e.stopPropagation(); e.preventDefault();
+  }, true);
+}
+
+/* Barre du haut « intelligente » : elle se cache quand on descend, et revient dès qu'on remonte un peu */
+function initSmartNav(){
+  const nav = document.getElementById('siteNav'), menu = document.getElementById('mobileMenu');
+  let lastY = window.scrollY, ticking = false;
+  const hide = (v) => {
+    nav.classList.toggle('nav-hide', v);
+    document.documentElement.classList.toggle('nav-hidden', v);
+    if(v) menu.classList.add('hidden');
+  };
+  window.addEventListener('scroll', () => {
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.max(0, window.scrollY), dy = y - lastY;
+      if(Math.abs(dy) > 8){
+        if(dy > 0 && y > 140) hide(true);
+        else if(dy < 0) hide(false);
+        lastY = y;
+      }
+      if(y < 60) hide(false);
+      ticking = false;
+    });
+  }, { passive: true });
 }
 
 function initReveal(){
@@ -44,6 +80,7 @@ function initAbout(){
 
 export function initUI(){
   initMenu();
+  initSmartNav();
   initReveal();
   initCounters();
   initAbout();
